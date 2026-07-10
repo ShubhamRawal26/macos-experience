@@ -1,0 +1,1449 @@
+/* ==========================================
+   macOS Design System & Base Variables
+   ========================================== */
+
+:root {
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', Courier, monospace;
+
+  /* Theme variables (Light Mode default) */
+  --bg-menu-bar: rgba(255, 255, 255, 0.75);
+  --text-menu-bar: #1c1c1e;
+  --menu-hover: rgba(0, 0, 0, 0.08);
+  --bg-window: rgba(246, 246, 246, 0.85);
+  --bg-window-active: rgba(255, 255, 255, 0.95);
+  --border-window: rgba(0, 0, 0, 0.15);
+  --shadow-window: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --shadow-active: 0 20px 50px rgba(0, 0, 0, 0.3);
+  --bg-sidebar: rgba(235, 235, 235, 0.7);
+  --bg-active-item: rgba(0, 0, 0, 0.06);
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --text-inverted: #ffffff;
+  --accent-color: #007aff;
+  --accent-gradient: linear-gradient(135deg, #007aff, #0056b3);
+  --glass-blur: blur(25px);
+
+  /* Dock colors */
+  --bg-dock: rgba(255, 255, 255, 0.25);
+  --border-dock: rgba(255, 255, 255, 0.2);
+  --shadow-dock: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.dark-mode {
+  --bg-menu-bar: rgba(0, 0, 0, 0.4);
+  --text-menu-bar: #e5e5ea;
+  --menu-hover: rgba(255, 255, 255, 0.12);
+  --bg-window: rgba(30, 30, 30, 0.85);
+  --bg-window-active: rgba(40, 40, 40, 0.95);
+  --border-window: rgba(255, 255, 255, 0.08);
+  --shadow-window: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-active: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --bg-sidebar: rgba(45, 45, 45, 0.7);
+  --bg-active-item: rgba(255, 255, 255, 0.1);
+  --text-primary: #f5f5f7;
+  --text-secondary: #aeaeb2;
+  --text-inverted: #1d1d1f;
+  --accent-color: #0a84ff;
+  --accent-gradient: linear-gradient(135deg, #0a84ff, #0066cc);
+
+  --bg-dock: rgba(0, 0, 0, 0.4);
+  --border-dock: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================
+   Wallpapers & Background Gradients
+   ========================================== */
+
+.wp-default-bg {
+  /* Sequoia Flow style: dynamic abstract gradient */
+  background: radial-gradient(circle at 10% 20%, rgba(245, 63, 123, 0.9) 0%, transparent 60%),
+              radial-gradient(circle at 90% 80%, rgba(134, 33, 232, 0.9) 0%, transparent 60%),
+              radial-gradient(circle at 50% 50%, rgba(42, 8, 92, 1) 0%, rgba(10, 1, 42, 1) 100%);
+  background-size: 100% 100%;
+}
+
+.wp-monterey-bg {
+  background: radial-gradient(circle at 10% 80%, #7028e4 0%, transparent 50%),
+              radial-gradient(circle at 90% 20%, #db2c81 0%, transparent 50%),
+              #001150;
+  background-size: 100% 100%;
+}
+
+.wp-aurora-bg {
+  background: linear-gradient(135deg, #00c6ff, #0072ff 50%, #f7208b);
+  background-size: 100% 100%;
+}
+
+.wp-dark-abyss-bg {
+  background: radial-gradient(circle at 50% 50%, #1a1b2f 0%, #080911 100%);
+  background-size: 100% 100%;
+}
+
+/* Base Body Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-family);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  transition: background 0.5s ease;
+}
+
+#desktop-container {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ==========================================
+   Top Menu Bar
+   ========================================== */
+
+#menu-bar {
+  height: 25px;
+  background-color: var(--bg-menu-bar);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--text-menu-bar);
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 9999;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.menu-left, .menu-right {
+  display: flex;
+  align-items: center;
+}
+
+.menu-item {
+  padding: 0 10px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  cursor: default;
+  position: relative;
+  border-radius: 4px;
+}
+
+.menu-item:hover {
+  background-color: var(--menu-hover);
+}
+
+.menu-icon {
+  padding: 0 6px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  cursor: default;
+  border-radius: 4px;
+}
+
+.menu-icon:hover {
+  background-color: var(--menu-hover);
+}
+
+/* Apple Logo adjustment */
+.apple-menu {
+  padding-left: 6px;
+  padding-right: 8px;
+}
+
+.active-app-name {
+  font-weight: 700;
+}
+
+/* Menu Dropdowns */
+.dropdown-menu {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background-color: var(--bg-window-active);
+  border: 0.5px solid var(--border-window);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  padding: 4px 0;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  backdrop-filter: var(--glass-blur);
+  z-index: 10000;
+}
+
+.menu-item:hover > .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  padding: 6px 16px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 4px;
+  margin: 1px 4px;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.dropdown-menu hr {
+  border: none;
+  border-bottom: 0.5px solid var(--border-window);
+  margin: 4px 0;
+}
+
+/* ==========================================
+   Control Center Panel
+   ========================================== */
+
+#control-center-panel {
+  position: absolute;
+  top: 30px;
+  right: 12px;
+  width: 320px;
+  background-color: var(--bg-menu-bar);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--border-window);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9998;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#control-center-panel.hidden-panel {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+
+.cc-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.cc-tile {
+  background: var(--bg-window-active);
+  border: 0.5px solid rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.cc-double {
+  flex: 2;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.cc-single {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cc-subtile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cc-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.cc-icon.active {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+.cc-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cc-desc {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.cc-text-center {
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+
+/* Slider Tile Styling */
+.cc-slider-container {
+  padding: 12px 10px;
+  gap: 6px;
+}
+
+.cc-slider-container label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.slider-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.slider-wrapper input[type="range"] {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  outline: none;
+}
+
+.slider-wrapper input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.25);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+.dark-mode .slider-wrapper input[type="range"] {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Music Widget */
+.cc-now-playing {
+  background: var(--bg-window-active);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.music-art {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ff5e62, #ff9966);
+  flex-shrink: 0;
+}
+
+.music-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.music-title {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-artist {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.music-controls button {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   Desktop Workspace Area
+   ========================================== */
+
+#desktop-area {
+  flex: 1;
+  position: relative;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Desktop Icons / Shortcuts */
+.desktop-shortcut {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: default;
+  gap: 4px;
+}
+
+.desktop-shortcut:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.shortcut-icon {
+  width: 48px;
+  height: 48px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.shortcut-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  word-break: break-word;
+}
+
+/* ==========================================
+   Window Frame System
+   ========================================== */
+
+.window {
+  position: absolute;
+  min-width: 200px;
+  min-height: 150px;
+  background-color: var(--bg-window);
+  border: 0.5px solid var(--border-window);
+  border-radius: 10px;
+  box-shadow: var(--shadow-window);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.window.active-window {
+  background-color: var(--bg-window-active);
+  box-shadow: var(--shadow-active);
+}
+
+.window.hidden {
+  display: none !important;
+}
+
+/* Window Titlebar Header */
+.window-header {
+  height: 36px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: default;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+/* Colored window dots */
+.window-controls {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.win-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win-btn::after {
+  content: '';
+  font-size: 7px;
+  font-weight: 700;
+  display: none;
+  color: rgba(0,0,0,0.55);
+}
+
+.window-controls:hover .win-btn::after {
+  display: inline-block;
+}
+
+.win-btn.close {
+  background: #ff5f56;
+  border: 0.5px solid #e0443e;
+}
+.win-btn.close::after {
+  content: '×';
+}
+
+.win-btn.minimize {
+  background: #ffbd2e;
+  border: 0.5px solid #dfa123;
+}
+.win-btn.minimize::after {
+  content: '−';
+}
+
+.win-btn.maximize {
+  background: #27c93f;
+  border: 0.5px solid #1aab29;
+}
+.win-btn.maximize::after {
+  content: '＋';
+}
+
+.win-btn:disabled {
+  background: rgba(120, 120, 120, 0.3) !important;
+  border-color: rgba(120, 120, 120, 0.2) !important;
+  cursor: not-allowed;
+}
+
+.window-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Window Content Body */
+.window-body {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+/* Resizing handles */
+.resize-handle {
+  position: absolute;
+  z-index: 100;
+}
+.resize-handle.n { top: 0; left: 0; right: 0; height: 5px; cursor: ns-resize; }
+.resize-handle.s { bottom: 0; left: 0; right: 0; height: 5px; cursor: ns-resize; }
+.resize-handle.e { right: 0; top: 0; bottom: 0; width: 5px; cursor: ew-resize; }
+.resize-handle.w { left: 0; top: 0; bottom: 0; width: 5px; cursor: ew-resize; }
+.resize-handle.ne { top: 0; right: 0; width: 8px; height: 8px; cursor: nesw-resize; }
+.resize-handle.nw { top: 0; left: 0; width: 8px; height: 8px; cursor: nwse-resize; }
+.resize-handle.se { bottom: 0; right: 0; width: 8px; height: 8px; cursor: nwse-resize; }
+.resize-handle.sw { bottom: 0; left: 0; width: 8px; height: 8px; cursor: nesw-resize; }
+
+/* ==========================================
+   Built-in Application Layouts
+   ========================================== */
+
+/* ---------------- FINDER ---------------- */
+.finder-body {
+  display: flex;
+  height: 100%;
+}
+
+.finder-sidebar {
+  width: 150px;
+  background-color: var(--bg-sidebar);
+  border-right: 0.5px solid var(--border-window);
+  padding: 12px 6px;
+  flex-shrink: 0;
+}
+
+.sidebar-section h3 {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 6px;
+  padding-left: 8px;
+}
+
+.sidebar-section ul {
+  list-style: none;
+}
+
+.sidebar-item {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.sidebar-item:hover {
+  background-color: var(--bg-active-item);
+}
+
+.sidebar-item.active {
+  background-color: var(--bg-active-item);
+  font-weight: 600;
+}
+
+.finder-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-window-active);
+}
+
+.finder-toolbar {
+  height: 40px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+
+.toolbar-btn {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: var(--bg-active-item);
+}
+
+.toolbar-btn:disabled {
+  color: var(--text-secondary);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.current-path {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.finder-files {
+  flex: 1;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  grid-auto-rows: 90px;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.file-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: default;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.file-item:hover {
+  background: var(--bg-active-item);
+}
+
+.file-icon {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.file-name {
+  font-size: 11px;
+  color: var(--text-primary);
+  word-break: break-all;
+  line-height: 1.2;
+}
+
+/* ---------------- SAFARI ---------------- */
+.safari-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.safari-bar {
+  height: 42px;
+  background-color: var(--bg-sidebar);
+  border-bottom: 0.5px solid var(--border-window);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.safari-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.safari-nav-btn {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.safari-nav-btn:hover {
+  background: var(--bg-active-item);
+}
+
+.safari-search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.safari-search input {
+  width: 60%;
+  max-width: 500px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0.5px solid var(--border-window);
+  background-color: var(--bg-window-active);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.safari-viewport {
+  flex: 1;
+  background: #ffffff;
+  overflow: auto;
+  color: #333333;
+}
+
+/* Mock Homepage */
+.safari-homepage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 40px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+}
+
+.safari-hero h1 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #007aff, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.safari-hero p {
+  color: #86868b;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.safari-shortcuts {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.safari-shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #333333;
+  font-size: 12px;
+}
+
+.shortcut-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  color: #ffffff;
+}
+
+.google-logo { background: #4285f4; }
+.github-logo { background: #24292e; }
+.wiki-logo { background: #8f8f8f; }
+.apple-logo { background: #000000; font-size: 24px; }
+
+.safari-shortcut-item span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #3a3a3c;
+}
+
+.safari-search-box {
+  width: 100%;
+  max-width: 450px;
+}
+
+.safari-search-box input {
+  width: 100%;
+  height: 38px;
+  border-radius: 19px;
+  border: 1px solid #d1d1d6;
+  padding: 0 20px;
+  font-size: 13px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* Rendered Web Content inside browser */
+.safari-rendered-web {
+  padding: 24px;
+  background: #fafafa;
+  min-height: 100%;
+}
+
+.safari-rendered-web h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* ---------------- TERMINAL ---------------- */
+.terminal-body {
+  background-color: #1c1c1e;
+  color: #30d158;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-content {
+  flex: 1;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  margin-bottom: 8px;
+}
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+}
+
+.terminal-prompt {
+  color: #0a84ff;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.terminal-input-line input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.neofetch-container {
+  display: flex;
+  gap: 20px;
+}
+
+.neofetch-logo {
+  color: #ff3b30;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.neofetch-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- CALCULATOR ---------------- */
+.calculator-body {
+  background-color: #1c1c1e;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  height: 100%;
+}
+
+.calc-display {
+  flex: 1;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 10px;
+  word-break: break-all;
+  text-align: right;
+  min-height: 60px;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-key {
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #333333;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calc-key:active {
+  filter: brightness(1.3);
+}
+
+.calc-action {
+  background-color: #a5a5a5;
+  color: #000000;
+}
+
+.calc-op {
+  background-color: #ff9f0a;
+  color: #ffffff;
+}
+
+.calc-op.active {
+  background-color: #ffffff;
+  color: #ff9f0a;
+}
+
+.calc-zero {
+  grid-column: span 2;
+  border-radius: 20px;
+  justify-content: flex-start;
+  padding-left: 18px;
+}
+
+/* ---------------- TEXTEDIT ---------------- */
+.textedit-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-window-active);
+}
+
+.textedit-toolbar {
+  height: 36px;
+  border-bottom: 0.5px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  justify-content: space-between;
+  background-color: var(--bg-sidebar);
+}
+
+.textedit-toolbar input {
+  height: 24px;
+  border-radius: 4px;
+  border: 0.5px solid var(--border-window);
+  background: var(--bg-window-active);
+  padding: 0 8px;
+  font-size: 12px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.textedit-btn {
+  background: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.textedit-btn:hover {
+  filter: brightness(1.1);
+}
+
+#textedit-area {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 16px;
+  font-family: var(--font-family);
+  font-size: 14px;
+  background: transparent;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* ---------------- SYSTEM SETTINGS ---------------- */
+.settings-body {
+  display: flex;
+  height: 100%;
+}
+
+.settings-sidebar {
+  width: 160px;
+  background-color: var(--bg-sidebar);
+  border-right: 0.5px solid var(--border-window);
+  padding: 16px 8px;
+  flex-shrink: 0;
+}
+
+.settings-nav-item {
+  list-style: none;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: default;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.settings-nav-item:hover {
+  background-color: var(--bg-active-item);
+}
+
+.settings-nav-item.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.settings-content {
+  flex: 1;
+  background: var(--bg-window-active);
+  padding: 24px;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+
+.settings-pane {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-pane.active {
+  display: flex;
+}
+
+.settings-pane h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.settings-pane p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.wallpaper-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1.5px solid transparent;
+}
+
+.wallpaper-card:hover {
+  background: var(--bg-active-item);
+}
+
+.wallpaper-card.active {
+  border-color: var(--accent-color);
+  background: var(--bg-active-item);
+}
+
+.wp-preview {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.default-gradient {
+  background: radial-gradient(circle at 10% 20%, rgba(245, 63, 123, 0.9) 0%, transparent 60%),
+              radial-gradient(circle at 90% 80%, rgba(134, 33, 232, 0.9) 0%, transparent 60%),
+              radial-gradient(circle at 50% 50%, rgba(42, 8, 92, 1) 0%, rgba(10, 1, 42, 1) 100%);
+}
+.monterey-gradient {
+  background: radial-gradient(circle at 10% 80%, #7028e4 0%, transparent 50%),
+              radial-gradient(circle at 90% 20%, #db2c81 0%, transparent 50%),
+              #001150;
+}
+.aurora-gradient {
+  background: linear-gradient(135deg, #00c6ff, #0072ff 50%, #f7208b);
+}
+.abyss-gradient {
+  background: radial-gradient(circle at 50% 50%, #1a1b2f 0%, #080911 100%);
+}
+
+.wallpaper-card span {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.appearance-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.appearance-group label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.theme-picker {
+  display: flex;
+  gap: 16px;
+}
+
+.theme-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.theme-box.active {
+  border-color: var(--accent-color);
+}
+
+.theme-preview {
+  width: 50px;
+  height: 36px;
+  border-radius: 4px;
+  border: 0.5px solid var(--border-window);
+}
+
+.light-box .theme-preview {
+  background: #ffffff;
+}
+
+.dark-box .theme-preview {
+  background: #1c1c1e;
+}
+
+.theme-box span {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* About Mac layout */
+.about-mac-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 16px;
+}
+
+.about-mac-logo {
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.about-mac-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.about-mac-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.about-mac-specs {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 0.5px solid var(--border-window);
+  border-bottom: 0.5px solid var(--border-window);
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.spec-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.spec-value {
+  color: var(--text-secondary);
+}
+
+.about-mac-footer {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   Bottom Dock Bar
+   ========================================== */
+
+#dock-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 12px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  pointer-events: none; /* Let clicks pass through if not on dock */
+  z-index: 9999;
+}
+
+#dock {
+  background-color: var(--bg-dock);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--border-dock);
+  border-radius: 20px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto; /* Enable clicks on the dock itself */
+  box-shadow: var(--shadow-dock);
+  height: 68px; /* Managed dynamically via JS eventually */
+  transition: height 0.2s ease, padding 0.2s ease;
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 50px;
+  height: 50px;
+  cursor: default;
+  transition: width 0.15s ease-out, height 0.15s ease-out;
+  transform-origin: bottom center;
+}
+
+.dock-app-icon {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  pointer-events: none;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.2);
+  align-self: center;
+  margin: 0 4px;
+}
+
+.dark-mode .dock-divider {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* App open indicator lights */
+.dock-indicator {
+  width: 4px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.dark-mode .dock-indicator {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.dock-indicator.active-indicator {
+  opacity: 1;
+}
+
+/* Dock Tooltips */
+.dock-tooltip {
+  position: absolute;
+  bottom: 65px;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.dock-item:hover .dock-tooltip {
+  opacity: 1;
+}
+
+/* ==========================================
+   SVG App Icons (Finder, Safari, etc.)
+   ========================================== */
+
+/* General Class for Icons */
+.icon-finder { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%2368c0ff"/><stop offset="100%" stop-color="%230062ff"/></linearGradient></defs><rect width="90" height="90" x="5" y="5" rx="20" fill="url(%23g)"/><path d="M50 5v45h45v20c0 11-9 20-20 20H25C14 90 5 81 5 70V25c0-11 9-20 20-20h25z" fill="%23004bb3" opacity="0.35"/><path d="M50 5v45h45v15c0 10-8 18-18 18H33C23 83 15 75 15 65V20c0-10 8-18 18-18h17z" fill="%2394d5ff"/><path d="M50 50h45" stroke="%23004bb3" stroke-width="3" stroke-linecap="round"/><path d="M47 30a5 5 0 1 1-10 0 5 5 0 0 1 10 0zm26 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0z" fill="%23004bb3"/><path d="M35 55c5 8 25 8 30 0" stroke="%23004bb3" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M50 5v45" stroke="%23004bb3" stroke-width="3"/></svg>'); }
+.icon-finder-large { width: 48px; height: 48px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%2368c0ff"/><stop offset="100%" stop-color="%230062ff"/></linearGradient></defs><rect width="90" height="90" x="5" y="5" rx="20" fill="url(%23g)"/><path d="M50 5v45h45v20c0 11-9 20-20 20H25C14 90 5 81 5 70V25c0-11 9-20 20-20h25z" fill="%23004bb3" opacity="0.35"/><path d="M50 5v45h45v15c0 10-8 18-18 18H33C23 83 15 75 15 65V20c0-10 8-18 18-18h17z" fill="%2394d5ff"/><path d="M50 50h45" stroke="%23004bb3" stroke-width="3" stroke-linecap="round"/><path d="M47 30a5 5 0 1 1-10 0 5 5 0 0 1 10 0zm26 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0z" fill="%23004bb3"/><path d="M35 55c5 8 25 8 30 0" stroke="%23004bb3" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M50 5v45" stroke="%23004bb3" stroke-width="3"/></svg>'); }
+
+.icon-safari { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23e3e3e7"/></linearGradient><linearGradient id="comp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2300c6ff"/><stop offset="100%" stop-color="%230072ff"/></linearGradient><linearGradient id="nd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23ff3b30"/><stop offset="100%" stop-color="%23ff9500"/></linearGradient></defs><rect width="90" height="90" x="5" y="5" rx="20" fill="url(%23bg)" stroke="%23d1d1d6" stroke-width="0.5"/><circle cx="50" cy="50" r="32" fill="url(%23comp)"/><circle cx="50" cy="50" r="32" stroke="%23ffffff" stroke-width="2" fill="none"/><path d="M50 50L60 30L50 50L40 70L50 50z" fill="url(%23nd)"/><path d="M50 50L40 30L50 50L60 70L50 50z" fill="%23ffffff"/><circle cx="50" cy="50" r="3" fill="%23ffffff"/></svg>'); }
+
+.icon-terminal { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="90" height="90" x="5" y="5" rx="20" fill="%232c2c2e" stroke="%2348484a" stroke-width="2"/><path d="M25 35L45 50L25 65" stroke="%2330d158" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M50 65H75" stroke="%2330d158" stroke-width="6" stroke-linecap="round"/></svg>'); }
+
+.icon-calculator { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="90" height="90" x="5" y="5" rx="20" fill="%23ff9f0a"/><rect width="70" height="20" x="15" y="18" rx="5" fill="%23ffffff" opacity="0.9"/><path d="M25 55h12M25 67h12M63 50v14M56 57h14M27 80h10M63 80h10M25 55v12M37 55v12" stroke="%23ffffff" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="63" cy="57" r="1" fill="%23ffffff"/><path d="M56 80h14" stroke="%23ffffff" stroke-width="4" stroke-linecap="round"/></svg>'); }
+
+.icon-textedit { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23ffcc00"/><stop offset="100%" stop-color="%23ff9500"/></linearGradient></defs><rect width="70" height="85" x="15" y="8" rx="8" fill="%23ffffff" stroke="%23d1d1d6" stroke-width="2"/><path d="M25 25h40M25 40h40M25 55h40M25 70h30" stroke="%23007aff" stroke-width="4" stroke-linecap="round"/><path d="M75 15l10 10L50 85H40V75L75 15z" fill="url(%23p)" stroke="%23ff9500" stroke-width="1"/></svg>'); }
+.icon-textedit-large { width: 48px; height: 48px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23ffcc00"/><stop offset="100%" stop-color="%23ff9500"/></linearGradient></defs><rect width="70" height="85" x="15" y="8" rx="8" fill="%23ffffff" stroke="%23d1d1d6" stroke-width="2"/><path d="M25 25h40M25 40h40M25 55h40M25 70h30" stroke="%23007aff" stroke-width="4" stroke-linecap="round"/><path d="M75 15l10 10L50 85H40V75L75 15z" fill="url(%23p)" stroke="%23ff9500" stroke-width="1"/></svg>'); }
+
+.icon-settings { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%23a6a6aa"/><stop offset="100%" stop-color="%238e8e93"/></linearGradient></defs><rect width="90" height="90" x="5" y="5" rx="20" fill="url(%23s)"/><circle cx="50" cy="50" r="22" fill="none" stroke="%23ffffff" stroke-width="6"/><path d="M50 20v8M50 72v8M20 50h8M72 50h8M29 29l6 6M65 65l6 6M71 29l-6 6M35 65l-6 6" stroke="%23ffffff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="10" fill="%23ffffff"/></svg>'); }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .window {
+    width: 90% !important;
+    height: 70% !important;
+    top: 50px !important;
+    left: 5% !important;
+  }
+  
+  #dock {
+    height: 58px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  
+  .dock-item {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .desktop-shortcut {
+    right: 10px !important;
+  }
+  
+  .finder-sidebar, .settings-sidebar {
+    width: 110px;
+  }
+}
