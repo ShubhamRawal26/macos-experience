@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.4.0">
+  <link rel="stylesheet" href="styles.css?v=1.5.0">
 </head>
 <body class="dark-glass-mode">
   <!-- Shifting Flag Gradients (Vibrant) -->
@@ -103,14 +103,13 @@
         <div class="slide-header">
           <span class="slide-meta">Demographics Report (2016-2026)</span>
           <h1 class="slide-title">India's Population Snapshot</h1>
-          <p class="slide-desc">An interactive analysis tracing India's transition to the world's most populous nation. <strong>Click any card to open its personal detail section.</strong></p>
+          <p class="slide-desc">An interactive analysis tracing India's demographic parameters. <strong>Click any card to open its personal detail screen.</strong></p>
         </div>
 
-        <div class="stats-overview-grid">
-          <!-- Stat Widget 1: Total Population (Interactive) -->
+        <div class="stats-overview-grid six-grid">
+          <!-- Stat Widget 1: Total Population -->
           <div class="glass-card stat-card glow-blue interactive-card" data-detail-pane="population" title="Click to view detailed population metrics">
             <div class="stat-icon-container">
-              <!-- People Icon (SVG) -->
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                 <circle cx="9" cy="7" r="4"/>
@@ -123,14 +122,13 @@
               <span class="stat-value" id="count-population" data-target="1.442" data-suffix="B">0.000</span>
               <span class="stat-label">Billion</span>
             </div>
-            <p class="stat-note">Global rank: #1 • Click to explore demographics</p>
+            <p class="stat-note">Global rank: #1 • Overtook China in 2023</p>
             <div class="card-action-hint">Explore Details &rarr;</div>
           </div>
 
-          <!-- Stat Widget 2: Median Age (Interactive) -->
+          <!-- Stat Widget 2: Median Age -->
           <div class="glass-card stat-card glow-saffron interactive-card" data-detail-pane="age" title="Click to view demographic dividend metrics">
             <div class="stat-icon-container">
-              <!-- Calendar / Age Icon (SVG) -->
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12 6 12 12 16 14"/>
@@ -141,14 +139,13 @@
               <span class="stat-value" id="count-age" data-target="28.2" data-suffix="y">0.0y</span>
               <span class="stat-label">Years</span>
             </div>
-            <p class="stat-note">Demographic Dividend • Click to explore workforce</p>
+            <p class="stat-note">Demographic Dividend • Young workforce pool</p>
             <div class="card-action-hint">Explore Details &rarr;</div>
           </div>
 
-          <!-- Stat Widget 3: Fertility Rate (Interactive) -->
+          <!-- Stat Widget 3: Fertility Rate -->
           <div class="glass-card stat-card glow-green interactive-card" data-detail-pane="fertility" title="Click to view fertility rate variations">
             <div class="stat-icon-container">
-              <!-- Family / Growth Icon (SVG) -->
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/>
               </svg>
@@ -157,14 +154,13 @@
             <div class="stat-number-row">
               <span class="stat-value" id="count-fertility" data-target="2.0" data-suffix="">0.0</span>
             </div>
-            <p class="stat-note">Stabilizing population • Click to explore regional trends</p>
+            <p class="stat-note">Stabilizing population • Below replacement 2.1</p>
             <div class="card-action-hint">Explore Details &rarr;</div>
           </div>
 
-          <!-- Stat Widget 4: Urban Ratio (Interactive) -->
+          <!-- Stat Widget 4: Urban Ratio -->
           <div class="glass-card stat-card glow-pink interactive-card" data-detail-pane="urban" title="Click to view urbanization metrics">
             <div class="stat-icon-container">
-              <!-- City Skyline Icon (SVG) -->
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
                 <line x1="9" y1="22" x2="9" y2="16"/>
@@ -177,7 +173,41 @@
             <div class="stat-number-row">
               <span class="stat-value" id="count-urban" data-target="36.5" data-suffix="%">0.0%</span>
             </div>
-            <p class="stat-note">Rising urban migration • Click to explore city growth</p>
+            <p class="stat-note">Rising urban migration • Cities expanding</p>
+            <div class="card-action-hint">Explore Details &rarr;</div>
+          </div>
+
+          <!-- Stat Widget 5: Life Expectancy [NEW] -->
+          <div class="glass-card stat-card glow-cyan interactive-card" data-detail-pane="expectancy" title="Click to view life expectancy progress">
+            <div class="stat-icon-container">
+              <!-- Life Expectancy Icon (SVG Pulse heartbeat) -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <span class="stat-name">Life Expectancy</span>
+            <div class="stat-number-row">
+              <span class="stat-value" id="count-expectancy" data-target="71.8" data-suffix="y">0.0y</span>
+              <span class="stat-label">Years</span>
+            </div>
+            <p class="stat-note">Quality of life gains • Health standards rising</p>
+            <div class="card-action-hint">Explore Details &rarr;</div>
+          </div>
+
+          <!-- Stat Widget 6: Literacy Rate [NEW] -->
+          <div class="glass-card stat-card glow-gold interactive-card" data-detail-pane="literacy" title="Click to view educational metrics">
+            <div class="stat-icon-container">
+              <!-- Graduation Cap / Book Icon (SVG) -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <span class="stat-name">Literacy Rate</span>
+            <div class="stat-number-row">
+              <span class="stat-value" id="count-literacy" data-target="79.5" data-suffix="%">0.0%</span>
+            </div>
+            <p class="stat-note">Educational attainment • Gaining gender parity</p>
             <div class="card-action-hint">Explore Details &rarr;</div>
           </div>
         </div>
@@ -195,7 +225,6 @@
           <!-- Glass Chart Card -->
           <div class="glass-card chart-container">
             <div class="svg-wrapper">
-              <!-- Custom Interactive SVG Line Chart -->
               <svg viewBox="0 0 500 250" class="svg-chart-line" id="population-line-chart">
                 <line x1="40" y1="20" x2="460" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
                 <line x1="40" y1="70" x2="460" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
@@ -358,66 +387,80 @@
         </div>
       </section>
 
-      <!-- ================= SLIDE 4: DEMOGRAPHICS ================= -->
+      <!-- ================= SLIDE 4: DEMOGRAPHICS & DONUT ================= -->
       <section class="presentation-slide" id="slide-demographics">
         <div class="slide-header">
           <span class="slide-meta">Age Bracket Distribution</span>
           <h1 class="slide-title">The Demographic Dividend (2026)</h1>
-          <p class="slide-desc">India holds one of the youngest populations globally. Click each age cohort to understand its size, economic impact, and future challenges.</p>
+          <p class="slide-desc">India holds one of the youngest populations globally. Click each age cohort or interactive donut segment to explore.</p>
         </div>
 
-        <div class="interactive-grid-sectors">
-          <div class="glass-card sector-card" data-sector="youth" data-color="#ff9933">
-            <div class="sector-badge" style="background-color: #ff9933;">25% Share</div>
-            <h2>Youth Cohort</h2>
-            <p class="sector-tag">Ages 0 to 14 years</p>
-            <div class="sector-radial-container">
-              <svg viewBox="0 0 36 36" class="circular-chart-svg">
-                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
-                <path class="circle" stroke="#ff9933" stroke-width="2.5" stroke-dasharray="25, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
-                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">25%</text>
+        <div class="demographics-split-layout">
+          <!-- Left: Central Interactive SVG Donut Chart -->
+          <div class="glass-card donut-chart-container">
+            <h2>Cohort Share Distribution</h2>
+            <div class="donut-svg-wrapper">
+              <svg viewBox="0 0 200 200" id="age-donut-chart">
+                <!-- Base empty spacer ring -->
+                <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"/>
+                
+                <!-- Working Age (68%) - Circumference = 439.82. Dash length = 299.08. Offset = 0 -->
+                <circle cx="100" cy="100" r="70" class="donut-slice slice-working" stroke="var(--cobalt-blue)" stroke-width="20" stroke-dasharray="299.08 140.74" stroke-dashoffset="0" fill="none" data-sector="working"/>
+
+                <!-- Youth (25%) - Dash length = 109.96. Offset = -299.08 -->
+                <circle cx="100" cy="100" r="70" class="donut-slice slice-youth" stroke="var(--saffron-orange)" stroke-width="20" stroke-dasharray="109.96 329.86" stroke-dashoffset="-299.08" fill="none" data-sector="youth"/>
+
+                <!-- Seniors (7%) - Dash length = 30.79. Offset = -409.04 -->
+                <circle cx="100" cy="100" r="70" class="donut-slice slice-seniors" stroke="var(--orchid-purple)" stroke-width="20" stroke-dasharray="30.79 409.03" stroke-dashoffset="-409.04" fill="none" data-sector="seniors"/>
+
+                <!-- Hollow Hole in Middle with Dynamic Label -->
+                <circle cx="100" cy="100" r="58" class="donut-center-hole" fill="none"/>
+                <text x="100" y="96" class="donut-center-title" text-anchor="middle">WORKING</text>
+                <text x="100" y="118" class="donut-center-value" text-anchor="middle">68%</text>
               </svg>
+            </div>
+            <div class="donut-legend">
+              <span class="legend-item" data-sector="youth"><span class="legend-dot" style="background:var(--saffron-orange);"></span> Youth (25%)</span>
+              <span class="legend-item active-legend-item" data-sector="working"><span class="legend-dot" style="background:var(--cobalt-blue);"></span> Working (68%)</span>
+              <span class="legend-item" data-sector="seniors"><span class="legend-dot" style="background:var(--orchid-purple);"></span> Seniors (7%)</span>
             </div>
           </div>
 
-          <div class="glass-card sector-card active-sector-card" data-sector="working" data-color="#00f2fe">
-            <div class="sector-badge" style="background-color: #00f2fe; color: #12141a;">68% Share</div>
-            <h2>Working Age Base</h2>
-            <p class="sector-tag">Ages 15 to 64 years</p>
-            <div class="sector-radial-container">
-              <svg viewBox="0 0 36 36" class="circular-chart-svg">
-                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
-                <path class="circle" stroke="#00f2fe" stroke-width="2.5" stroke-dasharray="68, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
-                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">68%</text>
-              </svg>
-            </div>
-          </div>
+          <!-- Right: Selector Grid Cards + Details display -->
+          <div class="demographics-cards-column">
+            <div class="interactive-grid-sectors mini-grid">
+              <div class="glass-card sector-card" data-sector="youth" data-color="var(--saffron-orange)">
+                <div class="sector-badge" style="background-color: var(--saffron-orange);">25% Share</div>
+                <h2>Youth Cohort</h2>
+                <p class="sector-tag">Ages 0 to 14 years</p>
+              </div>
 
-          <div class="glass-card sector-card" data-sector="seniors" data-color="#7028e4">
-            <div class="sector-badge" style="background-color: #7028e4;">7% Share</div>
-            <h2>Senior Cohort</h2>
-            <p class="sector-tag">Ages 65 years & above</p>
-            <div class="sector-radial-container">
-              <svg viewBox="0 0 36 36" class="circular-chart-svg">
-                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
-                <path class="circle" stroke="#7028e4" stroke-width="2.5" stroke-dasharray="7, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
-                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">7%</text>
-              </svg>
-            </div>
-          </div>
-        </div>
+              <div class="glass-card sector-card active-sector-card" data-sector="working" data-color="var(--cobalt-blue)">
+                <div class="sector-badge" style="background-color: var(--cobalt-blue); color: #ffffff;">68% Share</div>
+                <h2>Working Age Base</h2>
+                <p class="sector-tag">Ages 15 to 64 years</p>
+              </div>
 
-        <!-- Dynamic Details Card -->
-        <div class="glass-card details-display-container" id="sector-details-pane">
-          <div class="details-layout-header">
-            <div class="details-left">
-              <span class="sector-detail-dot" style="background-color: #00f2fe;"></span>
-              <h2 id="detail-sector-name">Working Age Base Analysis</h2>
+              <div class="glass-card sector-card" data-sector="seniors" data-color="var(--orchid-purple)">
+                <div class="sector-badge" style="background-color: var(--orchid-purple);">7% Share</div>
+                <h2>Senior Cohort</h2>
+                <p class="sector-tag">Ages 65 years & above</p>
+              </div>
             </div>
-            <span class="details-right-growth" id="detail-sector-growth" style="color: #00f2fe;">~970 Million People</span>
+
+            <!-- Details Display Pane -->
+            <div class="glass-card details-display-container" id="sector-details-pane">
+              <div class="details-layout-header">
+                <div class="details-left">
+                  <span class="sector-detail-dot" style="background-color: var(--cobalt-blue);"></span>
+                  <h2 id="detail-sector-name">Working Age Base Analysis</h2>
+                </div>
+                <span class="details-right-growth" id="detail-sector-growth" style="color: var(--cobalt-blue);">~970 Million People</span>
+              </div>
+              <hr class="card-hr">
+              <p class="details-main-body" id="detail-sector-desc">Comprising nearly 68% of the country, India's working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.</p>
+            </div>
           </div>
-          <hr class="card-hr">
-          <p class="details-main-body" id="detail-sector-desc">Comprising nearly 68% of the country, India's working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.</p>
         </div>
       </section>
 
@@ -461,12 +504,11 @@
           </div>
           
           <h3 style="font-size: 14px; margin-top: 24px; margin-bottom: 12px; color: var(--text-secondary);">Top 3 Nations Comparison (Billion)</h3>
-          <!-- Comparative Bar Chart -->
           <div class="comparison-bars">
             <div class="comp-row">
               <span class="comp-label">India (1.442B)</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 100%; background: #007aff;"></div>
+                <div class="comp-bar comp-bar-glow" style="width: 100%; background: var(--cobalt-blue);"></div>
               </div>
             </div>
             <div class="comp-row">
@@ -536,8 +578,8 @@
             <div class="comp-row">
               <span class="comp-label">India</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 57%; background: #ff9933;"></div>
-                <span class="comp-val" style="color: #ff9933; font-weight: 700;">28.2 Years</span>
+                <div class="comp-bar comp-bar-glow" style="width: 57%; background: var(--saffron-orange);"></div>
+                <span class="comp-val" style="color: var(--saffron-orange); font-weight: 700;">28.2 Years</span>
               </div>
             </div>
           </div>
@@ -574,14 +616,14 @@
             <div class="comp-row">
               <span class="comp-label">Bihar (High Growth)</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 100%; background: #ff9933;"></div>
+                <div class="comp-bar" style="width: 100%; background: var(--saffron-orange);"></div>
                 <span class="comp-val">2.98</span>
               </div>
             </div>
             <div class="comp-row">
               <span class="comp-label">Uttar Pradesh</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 79%; background: #e2b74c;"></div>
+                <div class="comp-bar" style="width: 79%; background: var(--accent-gold);"></div>
                 <span class="comp-val">2.35</span>
               </div>
             </div>
@@ -595,15 +637,15 @@
             <div class="comp-row">
               <span class="comp-label">Kerala (Stable)</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 53%; background: #27c93f;"></div>
-                <span class="comp-val" style="color: #27c93f; font-weight:700;">1.60</span>
+                <div class="comp-bar comp-bar-glow" style="width: 53%; background: var(--emerald-green);;"></div>
+                <span class="comp-val" style="color: var(--emerald-green); font-weight:700;">1.60</span>
               </div>
             </div>
             <div class="comp-row">
               <span class="comp-label">Tamil Nadu (Stable)</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 53%; background: #27c93f;"></div>
-                <span class="comp-val" style="color: #27c93f; font-weight:700;">1.60</span>
+                <div class="comp-bar comp-bar-glow" style="width: 53%; background: var(--emerald-green);"></div>
+                <span class="comp-val" style="color: var(--emerald-green); font-weight:700;">1.60</span>
               </div>
             </div>
           </div>
@@ -654,8 +696,8 @@
             <div class="comp-row">
               <span class="comp-label">2026 Projected Share</span>
               <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 100%; background: #bc00dd;"></div>
-                <span class="comp-val" style="color: #bc00dd; font-weight: 700;">36.5%</span>
+                <div class="comp-bar comp-bar-glow" style="width: 100%; background: var(--orchid-purple);"></div>
+                <span class="comp-val" style="color: var(--orchid-purple); font-weight: 700;">36.5%</span>
               </div>
             </div>
           </div>
@@ -675,6 +717,115 @@
     </div>
   </div>
 
-  <script src="script.js?v=1.4.0"></script>
+  <!-- PANE 5: LIFE EXPECTANCY DETAIL [NEW] -->
+  <div class="personal-pane" id="pane-detail-expectancy">
+    <div class="pane-navbar">
+      <button class="pane-back-btn" data-close-pane="expectancy">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
+      </button>
+      <span class="pane-nav-title">Personal Section: Life Expectancy</span>
+    </div>
+
+    <div class="pane-content">
+      <div class="pane-split-grid">
+        <div class="glass-card pane-graphic-card">
+          <h2>Life Expectancy Progress (Years)</h2>
+          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Growth timeline in life expectancy averages over the last 10 years.</p>
+          <div class="comparison-bars">
+            <div class="comp-row">
+              <span class="comp-label">2016 Average</span>
+              <div class="comp-bar-wrapper">
+                <div class="comp-bar" style="width: 72%; background: rgba(255,255,255,0.15);"></div>
+                <span class="comp-val">68.7 Years</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">2021 Average</span>
+              <div class="comp-bar-wrapper">
+                <div class="comp-bar" style="width: 86%; background: rgba(255,255,255,0.15);"></div>
+                <span class="comp-val">70.1 Years</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">2026 Projected average</span>
+              <div class="comp-bar-wrapper">
+                <div class="comp-bar comp-bar-glow" style="width: 100%; background: #00f2fe;"></div>
+                <span class="comp-val" style="color: #00f2fe; font-weight: 700;">71.8 Years</span>
+              </div>
+            </div>
+          </div>
+          <div class="gender-split-container" style="margin-top: 20px;">
+            <p class="gender-ratio-note" style="text-align: left; font-weight: 700;">Gender Lifespan Gap:</p>
+            <p class="gender-ratio-note" style="text-align: left;">Females: 73.1 Years Average lifespan • Males: 70.6 Years Average lifespan</p>
+          </div>
+        </div>
+
+        <div class="glass-card pane-text-card">
+          <div class="pane-meta">Health Standards & Lifespans</div>
+          <h1>Public Health Triumphs</h1>
+          <hr class="card-hr">
+          <div class="deep-dive-body">
+            <p>India has recorded steady, satisfying gains in life expectancy over the last decade, supported by structural expansions in public sanitation, maternal care networks, and vaccine availability.</p>
+            <p><strong>Rural Health Campaigns:</strong> Initiatives like the National Rural Health Mission (NRHM) and clean cooking gas connections (Ujjwala Scheme) have significantly compressed indoor air pollution and improved health baselines, especially for rural women, leading to expanded survival averages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANE 6: LITERACY RATE DETAIL [NEW] -->
+  <div class="personal-pane" id="pane-detail-literacy">
+    <div class="pane-navbar">
+      <button class="pane-back-btn" data-close-pane="literacy">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
+      </button>
+      <span class="pane-nav-title">Personal Section: Literacy Rates</span>
+    </div>
+
+    <div class="pane-content">
+      <div class="pane-split-grid">
+        <div class="glass-card pane-graphic-card">
+          <h2>Education & Literacy Breakdown (FY26)</h2>
+          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Comparing national literacy averages and gender gaps.</p>
+          <div class="comparison-bars">
+            <div class="comp-row">
+              <span class="comp-label">National Average</span>
+              <div class="comp-bar-wrapper">
+                <div class="comp-bar" style="width: 79.5%; background: var(--accent-gold);"></div>
+                <span class="comp-val">79.5%</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">Male Literacy</span>
+              <div class="comp-bar-wrapper">
+                <div class="comp-bar" style="width: 86.5%; background: rgba(255,255,255,0.25);"></div>
+                <span class="comp-val">86.5%</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-label">Female Literacy</span>
+              <div class="comp-bar-wrapper">
+                <div class="comp-bar comp-bar-glow" style="width: 72.3%; background: var(--orchid-purple);"></div>
+                <span class="comp-val" style="color: var(--orchid-purple); font-weight: 700;">72.3%</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 11px; color: var(--text-secondary); margin-top: 16px; line-height: 1.4;">State highlights: Kerala holds the highest literacy rate at 96.2%, while Bihar is rapidly scaling upward from 61.8% in the previous census to over 70.9% currently.</p>
+        </div>
+
+        <div class="glass-card pane-text-card">
+          <div class="pane-meta">Educational Attainment</div>
+          <h1>Bridging the Literacy Gap</h1>
+          <hr class="card-hr">
+          <div class="deep-dive-body">
+            <p>India's overall literacy rate has climbed to 79.5%. A primary driver has been the massive scale-up of female education, compressing the traditional historical literacy gender gap.</p>
+            <p><strong>Primary School Integration:</strong> Under free education campaigns and local mid-day meal programs, girl-child retention rates in schools have set records, creating a new generation of literate, formally integrated workers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=1.5.0"></script>
 </body>
 </html>

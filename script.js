@@ -18,19 +18,25 @@ const sectorData = {
   youth: {
     name: 'Youth Cohort Analysis (0-14 Years)',
     growth: '~360 Million People',
-    color: '#ff9933',
+    color: 'var(--saffron-orange)',
+    label: 'YOUTH',
+    valText: '25%',
     desc: 'Comprising 25% of the total population, the youth bracket (0–14 years) represents the future working base of India. While this cohort size is starting to shrink in percentage terms due to falling fertility rates, it still demands massive education, nutrition, and childhood healthcare capital to prepare them for future economic participation.'
   },
   working: {
     name: 'Working Age Base Analysis (15-64 Years)',
     growth: '~970 Million People',
-    color: '#00f2fe',
+    color: 'var(--cobalt-blue)',
+    label: 'WORKING',
+    valText: '68%',
     desc: 'Comprising nearly 68% of the country, India\'s working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.'
   },
   seniors: {
     name: 'Senior Cohort Analysis (65+ Years)',
     growth: '~100 Million People',
-    color: '#7028e4',
+    color: 'var(--orchid-purple)',
+    label: 'SENIORS',
+    valText: '7%',
     desc: 'Currently representing 7% of the population, the senior bracket (65+ years) is the fastest-growing cohort in percentage terms as life expectancy increases. Over the next few decades, India will need to establish robust social security, geriatric medical care, and pension networks to support this aging group.'
   }
 };
@@ -72,7 +78,6 @@ function nextSlide() {
   goToSlide(currentSlideIndex + 1);
 }
 
-// Function to go to previous slide
 function prevSlide() {
   goToSlide(currentSlideIndex - 1);
 }
@@ -88,7 +93,6 @@ function triggerSlideAnimations(slideId) {
       path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
     }
   } else if (slideId === 'deceleration') {
-    // Animate annual growth rate bars
     const bars = document.querySelectorAll('#slide-deceleration .animated-bar');
     bars.forEach(bar => {
       bar.style.width = '0%';
@@ -108,6 +112,8 @@ function startOverviewCounters() {
   animateValue('count-age', 0, 28.2, 1200, '', 'y');
   animateValue('count-fertility', 0, 2.0, 1200, '', '');
   animateValue('count-urban', 0, 36.5, 1500, '', '%');
+  animateValue('count-expectancy', 0, 71.8, 1400, '', 'y');
+  animateValue('count-literacy', 0, 79.5, 1500, '', '%');
 }
 
 function animateValue(elementId, start, end, duration, prefix = '', suffix = '') {
@@ -119,14 +125,12 @@ function animateValue(elementId, start, end, duration, prefix = '', suffix = '')
     if (!startTimestamp) startTimestamp = timestamp;
     const progress = Math.min((timestamp - startTimestamp) / duration, 1);
     
-    // Interpolate value
     const currentVal = progress * (end - start) + start;
     
-    // Decimal formatting
     if (end % 1 === 0) {
       obj.innerText = `${prefix}${Math.floor(currentVal)}${suffix}`;
     } else {
-      // 3 decimals for population (Billion high resolution)
+      // 3 decimals for population
       const decimals = elementId === 'count-population' ? 3 : 1;
       obj.innerText = `${prefix}${currentVal.toFixed(decimals)}${suffix}`;
     }
@@ -159,7 +163,6 @@ function initChartTooltips() {
       tooltip.querySelector('.tooltip-yr').innerText = yr;
       tooltip.querySelector('.tooltip-val').innerText = val;
 
-      // Position tooltip matching nodes SVG coordinates
       const chartWrapper = node.closest('.svg-wrapper');
       const rect = chartWrapper.getBoundingClientRect();
       
@@ -174,40 +177,101 @@ function initChartTooltips() {
 }
 
 // ==========================================
-// Interactive Sector Cards Details Selector
+// Interactive Donut Chart & Cohort Selector
 // ==========================================
 function initSectorCards() {
   const cards = document.querySelectorAll('#slide-demographics .sector-card');
-  
+  const slices = document.querySelectorAll('.donut-slice');
+  const legendItems = document.querySelectorAll('.legend-item');
+
+  // Trigger details panel update
+  function updateDetailsDisplay(sectorKey) {
+    const data = sectorData[sectorKey];
+    if (!data) return;
+
+    const pane = document.getElementById('sector-details-pane');
+    pane.style.opacity = '0.3';
+    pane.style.transform = 'translateY(5px)';
+
+    setTimeout(() => {
+      document.getElementById('detail-sector-name').innerText = data.name;
+      document.getElementById('detail-sector-growth').innerText = data.growth;
+      document.getElementById('detail-sector-desc').innerText = data.desc;
+      
+      const dot = pane.querySelector('.sector-detail-dot');
+      dot.style.backgroundColor = data.color;
+
+      const growthText = document.getElementById('detail-sector-growth');
+      growthText.style.color = data.color;
+
+      pane.style.opacity = '1';
+      pane.style.transform = 'translateY(0)';
+    }, 200);
+  }
+
+  // Update SVG donut center text and highlights
+  function updateDonutHighlights(sectorKey) {
+    const data = sectorData[sectorKey];
+    if (!data) return;
+
+    // Center text label updates
+    const centerTitle = document.querySelector('.donut-center-title');
+    const centerVal = document.querySelector('.donut-center-value');
+    if (centerTitle && centerVal) {
+      centerTitle.innerText = data.label;
+      centerVal.innerText = data.valText;
+      centerVal.style.fill = data.color;
+    }
+
+    // Donut slice highlights
+    slices.forEach(slice => {
+      slice.classList.remove('active-slice');
+      if (slice.getAttribute('data-sector') === sectorKey) {
+        slice.classList.add('active-slice');
+      }
+    });
+
+    // Legend items highlights
+    legendItems.forEach(item => {
+      item.classList.remove('active-legend-item');
+      if (item.getAttribute('data-sector') === sectorKey) {
+        item.classList.add('active-legend-item');
+      }
+    });
+
+    // Sector card highlights
+    cards.forEach(card => {
+      card.classList.remove('active-sector-card');
+      if (card.getAttribute('data-sector') === sectorKey) {
+        card.classList.add('active-sector-card');
+      }
+    });
+  }
+
+  // Bind slice clicks
+  slices.forEach(slice => {
+    slice.addEventListener('click', () => {
+      const sectorKey = slice.getAttribute('data-sector');
+      updateDonutHighlights(sectorKey);
+      updateDetailsDisplay(sectorKey);
+    });
+  });
+
+  // Bind legend clicks
+  legendItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const sectorKey = item.getAttribute('data-sector');
+      updateDonutHighlights(sectorKey);
+      updateDetailsDisplay(sectorKey);
+    });
+  });
+
+  // Bind cohort card clicks
   cards.forEach(card => {
     card.addEventListener('click', () => {
-      cards.forEach(c => c.classList.remove('active-sector-card'));
-      card.classList.add('active-sector-card');
-
       const sectorKey = card.getAttribute('data-sector');
-      const data = sectorData[sectorKey];
-
-      if (data) {
-        // Apply fade transition
-        const pane = document.getElementById('sector-details-pane');
-        pane.style.opacity = '0.3';
-        pane.style.transform = 'translateY(5px)';
-
-        setTimeout(() => {
-          document.getElementById('detail-sector-name').innerText = data.name;
-          document.getElementById('detail-sector-growth').innerText = data.growth;
-          document.getElementById('detail-sector-desc').innerText = data.desc;
-          
-          const dot = pane.querySelector('.sector-detail-dot');
-          dot.style.backgroundColor = data.color;
-
-          const growthText = document.getElementById('detail-sector-growth');
-          growthText.style.color = data.color;
-
-          pane.style.opacity = '1';
-          pane.style.transform = 'translateY(0)';
-        }, 200);
-      }
+      updateDonutHighlights(sectorKey);
+      updateDetailsDisplay(sectorKey);
     });
   });
 }
@@ -340,7 +404,6 @@ function initPersonalPanes() {
   // Open Pane
   cards.forEach(card => {
     card.addEventListener('click', () => {
-      // Pause slideshow autoplay explicitly
       pauseAutoplayExplicitly();
 
       const paneKey = card.getAttribute('data-detail-pane');
