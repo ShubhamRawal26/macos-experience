@@ -1,558 +1,300 @@
 // ==========================================
-// Product Configurator States & Pricing Data
+// Slide System State
 // ==========================================
+const slideIds = ['overview', 'gdp', 'profit-loss', 'sectors'];
+let currentSlideIndex = 0;
 
-const productStates = {
-  macbook: {
-    color: 'space-black',
-    colorName: 'Space Black',
-    colorHex: '#2c2d30',
-    chip: 'm3-pro',
-    chipName: 'Apple M3 Pro Chip',
-    memory: '18gb',
-    memoryName: '18GB Unified Memory',
-    basePrice: 1999,
-    price: 1999
+// Auto-Play Timer variables
+let autoplayInterval = null;
+let autoplayTimer = null;
+const slideDuration = 8000; // 8 seconds per slide
+let isAutoplayActive = false;
+let progressRingOffset = 62.83; // 2 * pi * r (r=10)
+
+// ==========================================
+// Virtual Sector Details Database
+// ==========================================
+const sectorData = {
+  services: {
+    name: 'Services Sector Analysis',
+    growth: '+7.9% Growth YoY',
+    color: '#007aff',
+    desc: 'The services sector remains India\'s primary economic driver, comprising IT services, software development, consulting, financial services, tourism, and telecommunications. It contributes 54% of India\'s total GDP output and accounts for over $340 Billion in export revenues. Urban centers like Bengaluru, Hyderabad, and Pune drive this output.'
   },
-  iphone: {
-    color: 'desert',
-    colorName: 'Desert Titanium',
-    colorHex: '#e2d4c9',
-    storage: '128gb',
-    storageName: '128GB Storage',
-    basePrice: 999,
-    price: 999
+  manufacturing: {
+    name: 'Manufacturing & Industry Analysis',
+    growth: '+6.5% Growth YoY',
+    color: '#bc00dd',
+    desc: 'Manufacturing and heavy industries comprise 28% of the national GDP. Boosted by national initiatives such as "Make in India" and Production Linked Incentive (PLI) schemes, massive growth has occurred in electronics assembly, automotive parts, pharmaceuticals, and steel manufacturing. It remains a key focus area to absorb labor.'
   },
-  ipad: {
-    color: 'space-black',
-    colorName: 'Space Black',
-    colorHex: '#2a2b2e',
-    size: '11-inch',
-    sizeName: '11-inch Display',
-    basePrice: 999,
-    price: 999
-  },
-  watch: {
-    color: 'satin-black',
-    colorName: 'Satin Black Titanium',
-    colorHex: '#252629',
-    band: 'trail',
-    bandName: 'Orange/Black Trail Loop',
-    bandColor: '#f4633a',
-    basePrice: 799,
-    price: 799
+  agriculture: {
+    name: 'Agriculture & Allied Sector Analysis',
+    growth: '+3.2% Growth YoY',
+    color: '#27c93f',
+    desc: 'Agriculture remains the social and employment backbone of India, supporting over 45% of the total population despite comprising 18% of the financial GDP size. Performance is heavily influenced by monsoon cycles, and current policy focus is aimed at increasing storage infrastructure, drone-based surveying, and direct cash transfers to farmers.'
   }
 };
 
 // ==========================================
-// E-Commerce Shopping Cart State
+// Presentation Slider Navigation Logic
 // ==========================================
-let cart = [];
+function goToSlide(index) {
+  // Clear autoplay progress ring
+  resetAutoplayProgress();
 
-function initCart() {
-  const cartToggle = document.getElementById('cart-toggle');
-  const cartClose = document.getElementById('cart-close-btn');
-  const cartDrawer = document.getElementById('cart-drawer');
-  const checkoutBtn = document.getElementById('checkout-action');
-  const addToBagBtns = document.querySelectorAll('.add-to-bag-action');
+  // Deactivate current slide
+  const currentSlide = document.querySelector('.presentation-slide.active-slide');
+  if (currentSlide) currentSlide.classList.remove('active-slide');
 
-  // Toggle drawer open
-  cartToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    cartDrawer.classList.toggle('closed');
-  });
+  // Deactivate current nav tab
+  const tabs = document.querySelectorAll('.nav-tab, .nav-slide');
+  tabs.forEach(tab => tab.classList.remove('active-tab'));
 
-  // Toggle drawer closed
-  cartClose.addEventListener('click', () => {
-    cartDrawer.classList.add('closed');
-  });
+  // Update index
+  currentSlideIndex = (index + slideIds.length) % slideIds.length;
+  const slideId = slideIds[currentSlideIndex];
 
-  // Close cart when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!cartDrawer.contains(e.target) && !cartToggle.contains(e.target) && !e.target.closest('#cart-toggle')) {
-      cartDrawer.classList.add('closed');
+  // Activate new slide and tab
+  document.getElementById(`slide-${slideId}`).classList.add('active-slide');
+  
+  // Find matching nav tab to highlight
+  const targetTab = Array.from(tabs).find(tab => tab.getAttribute('data-slide') === slideId);
+  if (targetTab) targetTab.classList.add('active-tab');
+
+  // Update presenter slide number indicator
+  document.getElementById('current-slide-num').innerText = currentSlideIndex + 1;
+
+  // Trigger animations specific to current slide
+  triggerSlideAnimations(slideId);
+}
+
+function nextSlide() {
+  goToSlide(currentSlideIndex + 1);
+}
+
+function prevSlide() {
+  goToSlide(currentSlideIndex - 1);
+}
+
+function triggerSlideAnimations(slideId) {
+  if (slideId === 'overview') {
+    // Reset and trigger stats counter numbers
+    startOverviewCounters();
+  } else if (slideId === 'gdp') {
+    // Reset SVG Line chart stroke animation by re-assigning stroke-dashoffset
+    const path = document.querySelector('.chart-line-stroke');
+    if (path) {
+      path.style.animation = 'none';
+      path.offsetHeight; // Trigger reflow
+      path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
     }
-  });
-
-  // Add to Bag action mapping
-  addToBagBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const type = btn.getAttribute('data-type');
-      addItemToCart(type);
+  } else if (slideId === 'profit-loss') {
+    // Animate fiscal bar chart bars
+    const bars = document.querySelectorAll('.animated-bar');
+    bars.forEach(bar => {
+      bar.style.width = '0%';
+      const targetWidth = bar.getAttribute('data-width');
+      setTimeout(() => {
+        bar.style.width = targetWidth;
+      }, 100);
     });
-  });
-
-  // Checkout Pay trigger
-  checkoutBtn.addEventListener('click', () => {
-    if (cart.length === 0) {
-      alert('Your Bag is empty!');
-      return;
-    }
-    alert('Thank you for your purchase! Simulated payment checkout complete.');
-    cart = [];
-    updateCartUI();
-    cartDrawer.classList.add('closed');
-  });
-}
-
-function addItemToCart(productType) {
-  const state = productStates[productType];
-  let itemName = '';
-  let itemDesc = '';
-  
-  if (productType === 'macbook') {
-    itemName = 'MacBook Pro 14"';
-    itemDesc = `${state.colorName}, ${state.chipName}, ${state.memoryName}`;
-  } else if (productType === 'iphone') {
-    itemName = 'iPhone 16 Pro';
-    itemDesc = `${state.colorName}, ${state.storageName}`;
-  } else if (productType === 'ipad') {
-    itemName = 'iPad Pro M4';
-    itemDesc = `${state.colorName}, ${state.sizeName}`;
-  } else if (productType === 'watch') {
-    itemName = 'Apple Watch Ultra 2';
-    itemDesc = `${state.colorName}, ${state.bandName}`;
   }
-
-  const cartItem = {
-    id: Date.now() + Math.random(),
-    productType,
-    name: itemName,
-    desc: itemDesc,
-    price: state.price,
-    icon: productType === 'macbook' ? '💻' : productType === 'iphone' ? '📱' : productType === 'ipad' ? '平板' : '⌚'
-  };
-
-  // Convert ipad logo emoji to tablet icon
-  if (productType === 'ipad') cartItem.icon = '📟';
-
-  cart.push(cartItem);
-  updateCartUI();
-
-  // Highlight cart icon visually
-  const cartIcon = document.getElementById('cart-toggle');
-  cartIcon.style.transform = 'scale(1.2)';
-  setTimeout(() => {
-    cartIcon.style.transform = 'scale(1)';
-  }, 300);
-
-  // Auto open cart drawer to verify
-  document.getElementById('cart-drawer').classList.remove('closed');
 }
 
-function removeItemFromCart(itemId) {
-  cart = cart.filter(item => item.id !== itemId);
-  updateCartUI();
+// ==========================================
+// Dynamic Counter Increment Animation
+// ==========================================
+function startOverviewCounters() {
+  animateValue('count-gdp', 0, 3.94, 1500, '$', 'T');
+  animateValue('count-growth', 0, 7.2, 1200, '', '%');
+  animateValue('count-deficit', 0, 5.1, 1200, '', '%');
+  animateValue('count-exports', 0, 777, 1500, '$', 'B');
 }
 
-function updateCartUI() {
-  const countBadge = document.getElementById('cart-count');
-  const itemsContainer = document.getElementById('cart-items-container');
-  const subtotalEl = document.getElementById('cart-subtotal');
-
-  countBadge.innerText = cart.length;
-  itemsContainer.innerHTML = '';
-
-  if (cart.length === 0) {
-    itemsContainer.innerHTML = `<div class="empty-cart-message">Your Bag is empty.</div>`;
-    subtotalEl.innerText = '$0.00';
-    return;
-  }
-
-  let subtotal = 0;
+function animateValue(elementId, start, end, duration, prefix = '', suffix = '') {
+  const obj = document.getElementById(elementId);
+  if (!obj) return;
   
-  cart.forEach(item => {
-    subtotal += item.price;
+  let startTimestamp = null;
+  const step = (timestamp) => {
+    if (!startTimestamp) startTimestamp = timestamp;
+    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
     
-    const itemRow = document.createElement('div');
-    itemRow.className = 'cart-item';
-    itemRow.innerHTML = `
-      <div class="cart-item-logo">${item.icon}</div>
-      <div class="cart-item-info">
-        <span class="cart-item-name">${item.name}</span>
-        <span class="cart-item-desc">${item.desc}</span>
-        <span class="cart-item-price">$${item.price.toLocaleString()}.00</span>
-        <button class="cart-item-remove" data-id="${item.id}">Remove</button>
-      </div>
-    `;
-
-    // Bind remove action
-    itemRow.querySelector('.cart-item-remove').addEventListener('click', () => {
-      removeItemFromCart(item.id);
-    });
-
-    itemsContainer.appendChild(itemRow);
-  });
-
-  subtotalEl.innerText = `$${subtotal.toLocaleString()}.00`;
+    // Interpolate value
+    const currentVal = progress * (end - start) + start;
+    
+    // Check decimal format
+    if (end % 1 === 0) {
+      obj.innerText = `${prefix}${Math.floor(currentVal)}${suffix}`;
+    } else {
+      obj.innerText = `${prefix}${currentVal.toFixed(2)}${suffix}`;
+    }
+    
+    if (progress < 1) {
+      window.requestAnimationFrame(step);
+    }
+  };
+  window.requestAnimationFrame(step);
 }
 
 // ==========================================
-// Product Switching Navigation Tabs
+// SVG Chart Tooltip Engine
 // ==========================================
-function initProductTabs() {
-  const tabs = document.querySelectorAll('.nav-tab');
-  
-  tabs.forEach(tab => {
-    tab.addEventListener('click', (e) => {
-      e.preventDefault();
-      tabs.forEach(t => t.classList.remove('active-tab'));
-      tab.classList.add('active-tab');
+function initChartTooltips() {
+  const nodes = document.querySelectorAll('.chart-node');
+  const tooltip = document.getElementById('gdp-tooltip');
 
-      const product = tab.getAttribute('data-product');
-      const targetPane = document.getElementById(`pane-${product}`);
+  nodes.forEach(node => {
+    node.addEventListener('mouseover', () => {
+      nodes.forEach(n => n.classList.remove('active-node'));
+      node.classList.add('active-node');
+
+      const val = node.getAttribute('data-val');
+      const yr = node.getAttribute('data-yr');
+      const x = parseFloat(node.getAttribute('data-x'));
+      const y = parseFloat(node.getAttribute('data-y'));
+
+      // Update tooltip HTML content
+      tooltip.querySelector('.tooltip-yr').innerText = yr;
+      tooltip.querySelector('.tooltip-val').innerText = `${val} GDP Growth`;
+
+      // Position tooltip matching nodes SVG coordinates
+      const chartWrapper = node.closest('.svg-wrapper');
+      const rect = chartWrapper.getBoundingClientRect();
       
-      const panes = document.querySelectorAll('.product-showcase-pane');
-      panes.forEach(pane => {
-        pane.classList.remove('active-pane');
-      });
+      // Calculate relative percentage position
+      const posX = (x / 500) * rect.width;
+      const posY = (y / 250) * rect.height;
 
-      if (targetPane) {
-        targetPane.classList.add('active-pane');
-        // Update ambient glow main accent based on current product view
-        updateAmbientBlobColors(product);
+      tooltip.style.left = `${posX - 70}px`;
+      tooltip.style.top = `${posY - 60}px`;
+      tooltip.style.opacity = '1';
+    });
+  });
+}
+
+// ==========================================
+// Interactive Sector Cards Details Selector
+// ==========================================
+function initSectorCards() {
+  const cards = document.querySelectorAll('.sector-card');
+  
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      cards.forEach(c => c.classList.remove('active-sector-card'));
+      card.classList.add('active-sector-card');
+
+      const sectorKey = card.getAttribute('data-sector');
+      const data = sectorData[sectorKey];
+
+      if (data) {
+        // Apply fade transition
+        const pane = document.getElementById('sector-details-pane');
+        pane.style.opacity = '0.3';
+        pane.style.transform = 'translateY(5px)';
+
+        setTimeout(() => {
+          document.getElementById('detail-sector-name').innerText = data.name;
+          document.getElementById('detail-sector-growth').innerText = data.growth;
+          document.getElementById('detail-sector-desc').innerText = data.desc;
+          
+          const dot = pane.querySelector('.sector-detail-dot');
+          dot.style.backgroundColor = data.color;
+
+          pane.style.opacity = '1';
+          pane.style.transform = 'translateY(0)';
+        }, 200);
       }
     });
   });
 }
 
-function updateAmbientBlobColors(product) {
-  const root = document.documentElement;
-  if (product === 'macbook') {
-    root.style.setProperty('--product-glow', '#a259ff');
-  } else if (product === 'iphone') {
-    root.style.setProperty('--product-glow', '#e2d4c9');
-  } else if (product === 'ipad') {
-    root.style.setProperty('--product-glow', '#00f2fe');
-  } else if (product === 'watch') {
-    root.style.setProperty('--product-glow', '#ff453a');
+// ==========================================
+// Auto-Play Presentation Slides System
+// ==========================================
+function initAutoplay() {
+  const autoplayBtn = document.getElementById('btn-autoplay');
+  const circle = document.querySelector('.progress-ring-circle');
+  
+  // Set stroke attributes of progress ring circle
+  circle.style.strokeDasharray = `${progressRingOffset} ${progressRingOffset}`;
+  circle.style.strokeDashoffset = progressRingOffset;
+
+  autoplayBtn.addEventListener('click', () => {
+    isAutoplayActive = !isAutoplayActive;
+
+    if (isAutoplayActive) {
+      autoplayBtn.classList.add('active-autoplay');
+      autoplayBtn.innerHTML = `<span class="play-icon">⏸</span> Pause Auto-Play`;
+      startAutoplayLoop();
+    } else {
+      autoplayBtn.classList.remove('active-autoplay');
+      autoplayBtn.innerHTML = `<span class="play-icon">▶</span> Auto-Play Presentation`;
+      stopAutoplayLoop();
+    }
+  });
+}
+
+function startAutoplayLoop() {
+  const circle = document.querySelector('.progress-ring-circle');
+  let startTime = Date.now();
+
+  // Reset offset
+  circle.style.strokeDashoffset = progressRingOffset;
+
+  // Frame based progress ring update (runs at 60fps)
+  autoplayInterval = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    const progress = Math.min(elapsed / slideDuration, 1);
+    
+    // Decrement dashoffset from max to 0
+    circle.style.strokeDashoffset = progressRingOffset - (progress * progressRingOffset);
+    
+    if (progress >= 1) {
+      nextSlide();
+      startTime = Date.now(); // Reset time for next slide
+    }
+  }, 30);
+}
+
+function stopAutoplayLoop() {
+  clearInterval(autoplayInterval);
+  resetAutoplayProgress();
+}
+
+function resetAutoplayProgress() {
+  const circle = document.querySelector('.progress-ring-circle');
+  if (circle) {
+    circle.style.strokeDashoffset = progressRingOffset;
   }
 }
 
 // ==========================================
-// Product Spec Configurators Logic
+// Theme Toggling (Dark / Light Glass)
 // ==========================================
-
-// --- MACBOOK PRO CONFIG ---
-function initMacbookConfig() {
-  const colors = document.querySelectorAll('#macbook-colors .swatch');
-  const chips = document.querySelectorAll('#macbook-chips .option-row');
-  const memories = document.querySelectorAll('#macbook-memory .grid-option');
+function initThemeToggler() {
+  const toggleBtn = document.getElementById('theme-toggle-btn');
   
-  colors.forEach(swatch => {
-    swatch.addEventListener('click', () => {
-      colors.forEach(c => c.classList.remove('active-swatch'));
-      swatch.classList.add('active-swatch');
-      
-      const val = swatch.getAttribute('data-color');
-      const hex = swatch.getAttribute('data-hex');
-      const name = swatch.getAttribute('title');
-
-      productStates.macbook.color = val;
-      productStates.macbook.colorName = name;
-      productStates.macbook.colorHex = hex;
-
-      // Update color text in layout
-      const textLabel = swatch.closest('.config-card').previousElementSibling.querySelector('.color-info-text');
-      textLabel.innerText = `Finish: ${name}`;
-
-      // Update screen SVG wallpaper gradient stop colors based on finish selection
-      const wpStop1 = document.querySelector('#mac-wp stop:nth-child(1)');
-      const wpStop3 = document.querySelector('#mac-wp stop:nth-child(3)');
-      if (val === 'silver') {
-        wpStop1.setAttribute('stop-color', '#dedede');
-        wpStop3.setAttribute('stop-color', '#8e8e93');
-      } else {
-        wpStop1.setAttribute('stop-color', '#ff377f');
-        wpStop3.setAttribute('stop-color', '#007aff');
-      }
-    });
-  });
-
-  chips.forEach(row => {
-    row.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active-option'));
-      row.classList.add('active-option');
-
-      const chip = row.getAttribute('data-chip');
-      const name = row.querySelector('.option-name').innerText;
-      
-      productStates.macbook.chip = chip;
-      productStates.macbook.chipName = name;
-
-      recalculateMacbookPrice();
-    });
-  });
-
-  memories.forEach(opt => {
-    opt.addEventListener('click', () => {
-      memories.forEach(m => m.classList.remove('active-option'));
-      opt.classList.add('active-option');
-
-      const size = opt.getAttribute('data-memory');
-      productStates.macbook.memory = size;
-      productStates.macbook.memoryName = `${size.toUpperCase()} Unified Memory`;
-
-      recalculateMacbookPrice();
-    });
-  });
-}
-
-function recalculateMacbookPrice() {
-  const state = productStates.macbook;
-  const chipRow = document.querySelector('#macbook-chips .active-option');
-  const memOpt = document.querySelector('#macbook-memory .active-option');
-
-  const chipPrice = parseInt(chipRow.getAttribute('data-price') || 0);
-  const memPrice = parseInt(memOpt.getAttribute('data-price') || 0);
-
-  state.price = state.basePrice + chipPrice + memPrice;
-  
-  document.getElementById('macbook-price').innerText = `$${state.price.toLocaleString()}.00`;
-}
-
-// --- IPHONE 16 PRO CONFIG ---
-function initIphoneConfig() {
-  const colors = document.querySelectorAll('#iphone-colors .swatch');
-  const storages = document.querySelectorAll('#iphone-storage .option-row');
-
-  colors.forEach(swatch => {
-    swatch.addEventListener('click', () => {
-      colors.forEach(c => c.classList.remove('active-swatch'));
-      swatch.classList.add('active-swatch');
-
-      const val = swatch.getAttribute('data-color');
-      const name = swatch.getAttribute('title');
-      const hex = swatch.getAttribute('data-hex');
-
-      productStates.iphone.color = val;
-      productStates.iphone.colorName = name;
-      productStates.iphone.colorHex = hex;
-
-      // Update text in layout
-      document.getElementById('iphone-color-title').innerText = `Finish: ${name}`;
-
-      // Update screen background color stop and chassis color on SVG phone representation
-      const screenGrad1 = document.querySelector('#iphone-wp stop:nth-child(1)');
-      const screenGrad3 = document.querySelector('#iphone-wp stop:nth-child(3)');
-      const chassisBorder = document.querySelector('.iphone-outer-border');
-
-      if (val === 'desert') {
-        screenGrad1.setAttribute('stop-color', '#e2d4c9');
-        screenGrad3.setAttribute('stop-color', '#322b27');
-        chassisBorder.setAttribute('stroke', '#e2d4c9');
-      } else if (val === 'natural') {
-        screenGrad1.setAttribute('stop-color', '#b1b2b5');
-        screenGrad3.setAttribute('stop-color', '#222325');
-        chassisBorder.setAttribute('stroke', '#b1b2b5');
-      } else if (val === 'white') {
-        screenGrad1.setAttribute('stop-color', '#f2f3f5');
-        screenGrad3.setAttribute('stop-color', '#333436');
-        chassisBorder.setAttribute('stroke', '#dedee0');
-      } else if (val === 'black') {
-        screenGrad1.setAttribute('stop-color', '#3c3d42');
-        screenGrad3.setAttribute('stop-color', '#090a0c');
-        chassisBorder.setAttribute('stroke', '#3c3d42');
-      }
-    });
-  });
-
-  storages.forEach(row => {
-    row.addEventListener('click', () => {
-      storages.forEach(s => s.classList.remove('active-option'));
-      row.classList.add('active-option');
-
-      const storage = row.getAttribute('data-storage');
-      const name = row.querySelector('.option-name').innerText;
-
-      productStates.iphone.storage = storage;
-      productStates.iphone.storageName = name;
-
-      recalculateIphonePrice();
-    });
-  });
-}
-
-function recalculateIphonePrice() {
-  const state = productStates.iphone;
-  const storageRow = document.querySelector('#iphone-storage .active-option');
-  const storagePrice = parseInt(storageRow.getAttribute('data-price') || 0);
-
-  state.price = state.basePrice + storagePrice;
-  document.getElementById('iphone-price').innerText = `$${state.price.toLocaleString()}.00`;
-}
-
-// --- IPAD PRO CONFIG ---
-function initIpadConfig() {
-  const colors = document.querySelectorAll('#ipad-colors .swatch');
-  const sizes = document.querySelectorAll('#ipad-screen-size .option-row');
-
-  colors.forEach(swatch => {
-    swatch.addEventListener('click', () => {
-      colors.forEach(c => c.classList.remove('active-swatch'));
-      swatch.classList.add('active-swatch');
-
-      const val = swatch.getAttribute('data-color');
-      const name = swatch.getAttribute('title');
-
-      productStates.ipad.color = val;
-      productStates.ipad.colorName = name;
-
-      // Update text in layout
-      const textLabel = swatch.closest('.config-card').previousElementSibling.querySelector('.color-info-text');
-      textLabel.innerText = `Finish: ${name}`;
-
-      // Update SVG wallpaper gradient stops
-      const wpStop1 = document.querySelector('#ipad-wp stop:nth-child(1)');
-      if (val === 'silver') {
-        wpStop1.setAttribute('stop-color', '#dedede');
-      } else {
-        wpStop1.setAttribute('stop-color', '#00f2fe');
-      }
-    });
-  });
-
-  sizes.forEach(row => {
-    row.addEventListener('click', () => {
-      sizes.forEach(s => s.classList.remove('active-option'));
-      row.classList.add('active-option');
-
-      const size = row.getAttribute('data-size');
-      const name = row.querySelector('.option-name').innerText;
-
-      productStates.ipad.size = size;
-      productStates.ipad.sizeName = name;
-
-      recalculateIpadPrice();
-    });
-  });
-}
-
-function recalculateIpadPrice() {
-  const state = productStates.ipad;
-  const sizeRow = document.querySelector('#ipad-screen-size .active-option');
-  const sizePrice = parseInt(sizeRow.getAttribute('data-price') || 0);
-
-  state.price = state.basePrice + sizePrice;
-  document.getElementById('ipad-price').innerText = `$${state.price.toLocaleString()}.00`;
-}
-
-// --- APPLE WATCH ULTRA CONFIG ---
-function initWatchConfig() {
-  const colors = document.querySelectorAll('#watch-colors .swatch');
-  const bands = document.querySelectorAll('#watch-bands .option-row');
-
-  colors.forEach(swatch => {
-    swatch.addEventListener('click', () => {
-      colors.forEach(c => c.classList.remove('active-swatch'));
-      swatch.classList.add('active-swatch');
-
-      const val = swatch.getAttribute('data-color');
-      const name = swatch.getAttribute('title');
-      const hex = swatch.getAttribute('data-hex');
-
-      productStates.watch.color = val;
-      productStates.watch.colorName = name;
-      productStates.watch.colorHex = hex;
-
-      updateWatchDisplayLabel();
-
-      // Update watch body bezel stroke on SVG
-      const borderEl = document.querySelector('.watch-body-border');
-      borderEl.setAttribute('stroke', val === 'natural' ? '#cac3ba' : '#555');
-    });
-  });
-
-  bands.forEach(row => {
-    row.addEventListener('click', () => {
-      bands.forEach(b => b.classList.remove('active-option'));
-      row.classList.add('active-option');
-
-      const band = row.getAttribute('data-band');
-      const name = row.querySelector('.option-name').innerText;
-      const color = row.getAttribute('data-bandcolor');
-
-      productStates.watch.band = band;
-      productStates.watch.bandName = name;
-      productStates.watch.bandColor = color;
-
-      updateWatchDisplayLabel();
-
-      // Update band fill color on SVG watch representation
-      const bandsSvg = document.querySelectorAll('.watch-band');
-      bandsSvg.forEach(b => b.setAttribute('fill', color));
-
-      recalculateWatchPrice();
-    });
-  });
-}
-
-function updateWatchDisplayLabel() {
-  const state = productStates.watch;
-  document.getElementById('watch-color-title').innerText = `Finish: ${state.colorName} (${state.bandName.split(' ')[0]})`;
-}
-
-function recalculateWatchPrice() {
-  const state = productStates.watch;
-  const bandRow = document.querySelector('#watch-bands .active-option');
-  const bandPrice = parseInt(bandRow.getAttribute('data-price') || 0);
-
-  state.price = state.basePrice + bandPrice;
-  document.getElementById('watch-price').innerText = `$${state.price.toLocaleString()}.00`;
-}
-
-// ==========================================
-// Control Center Logic & Brightness/Blur Adjustments
-// ==========================================
-function initControlCenter() {
-  const ccToggle = document.getElementById('cc-toggle');
-  const ccPanel = document.getElementById('control-center-panel');
-  const lightBtn = document.getElementById('theme-light-btn');
-  const darkBtn = document.getElementById('theme-dark-btn');
-  const blurSlider = document.getElementById('blur-slider');
-  const blurValue = document.getElementById('blur-value');
-  const brightnessSlider = document.getElementById('brightness-slider');
-
-  // Toggle open
-  ccToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    ccPanel.classList.toggle('hidden-cc');
-  });
-
-  // Close click outside
-  document.addEventListener('click', (e) => {
-    if (!ccPanel.contains(e.target) && !ccToggle.contains(e.target) && !e.target.closest('#cc-toggle')) {
-      ccPanel.classList.add('hidden-cc');
+  toggleBtn.addEventListener('click', () => {
+    const isDark = document.body.classList.contains('dark-glass-mode');
+    
+    if (isDark) {
+      document.body.classList.remove('dark-glass-mode');
+      document.body.classList.add('light-glass-mode');
+      toggleBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.9 4.5a1 1 0 1 0-1.4 1.4l1.4 1.4A1 1 0 0 0 7.3 5.9L5.9 4.5zm10.8 10.8a1 1 0 1 0-1.4 1.4l1.4 1.4a1 1 0 0 0 1.4-1.4l-1.4-1.4zM5.9 19.5l1.4-1.4a1 1 0 0 0-1.4-1.4l-1.4 1.4a1 1 0 0 0 1.4 1.4zm12.2-15a1 1 0 0 0-1.4 0l-1.4 1.4a1 1 0 0 0 1.4 1.4l1.4-1.4a1 1 0 0 0 0-1.4z"/>
+        </svg>
+      `;
+    } else {
+      document.body.classList.remove('light-glass-mode');
+      document.body.classList.add('dark-glass-mode');
+      toggleBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.4A6.75 6.75 0 0 1 12.4 3.4a10.2 10.2 0 0 0-.4-.4z"/>
+        </svg>
+      `;
     }
-  });
-
-  // Theme controls
-  lightBtn.addEventListener('click', () => {
-    document.body.classList.remove('dark-glass-mode');
-    document.body.classList.add('light-glass-mode');
-    darkBtn.classList.remove('active');
-    lightBtn.classList.add('active');
-  });
-
-  darkBtn.addEventListener('click', () => {
-    document.body.classList.remove('light-glass-mode');
-    document.body.classList.add('dark-glass-mode');
-    lightBtn.classList.remove('active');
-    darkBtn.classList.add('active');
-  });
-
-  // Blur scale
-  blurSlider.addEventListener('input', () => {
-    const val = blurSlider.value;
-    blurValue.innerText = `${val}px`;
-    document.documentElement.style.setProperty('--glass-blur', `blur(${val}px)`);
-  });
-
-  // Ambient Glow opacity brightness slider
-  brightnessSlider.addEventListener('input', () => {
-    const val = brightnessSlider.value;
-    const glow = document.querySelector('.ambient-glow');
-    glow.style.opacity = val / 100;
   });
 }
 
@@ -560,15 +302,30 @@ function initControlCenter() {
 // Initialization Core
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-  initProductTabs();
-  initCart();
-  
-  // App Configs
-  initMacbookConfig();
-  initIphoneConfig();
-  initIpadConfig();
-  initWatchConfig();
+  // Navigation mapping
+  const tabs = document.querySelectorAll('.nav-tab, .nav-slide');
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Calculate matching slide index
+      const slideId = tab.getAttribute('data-slide');
+      const sIndex = slideIds.indexOf(slideId);
+      if (sIndex > -1) {
+        goToSlide(sIndex);
+      }
+    });
+  });
 
-  // Control Center Setup
-  initControlCenter();
+  // Slide Toolbar Controls
+  document.getElementById('btn-prev').addEventListener('click', prevSlide);
+  document.getElementById('btn-next').addEventListener('click', nextSlide);
+
+  // App Initializations
+  initChartTooltips();
+  initSectorCards();
+  initAutoplay();
+  initThemeToggler();
+
+  // Run start animations on page load
+  triggerSlideAnimations('overview');
 });
