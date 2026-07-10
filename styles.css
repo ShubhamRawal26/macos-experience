@@ -242,7 +242,7 @@ body {
 }
 
 /* ==========================================
-   Floating Glass Navbar
+   Floating Glass Navbar & View selectors
    ========================================== */
 
 #glass-navbar {
@@ -250,12 +250,12 @@ body {
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  width: 90%;
-  max-width: 950px;
-  height: 48px;
+  width: 95%;
+  max-width: 1050px;
+  height: 52px;
   background: var(--navbar-bg);
   border: 1px solid var(--navbar-border);
-  border-radius: 24px;
+  border-radius: 26px;
   box-shadow: var(--glass-shadow);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -283,19 +283,59 @@ body {
 }
 
 .brand-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.8px;
   color: var(--text-primary);
 }
 
+/* View Mode Selector (Navbar Pill) */
+.view-mode-selector {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 2px;
+  height: 34px;
+}
+
+.light-glass-mode .view-mode-selector {
+  background: rgba(0,0,0,0.03);
+  border-color: rgba(0,0,0,0.06);
+}
+
+.view-mode-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.view-mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.view-mode-btn.active-view {
+  background: var(--accent-gold);
+  color: #10121d;
+  box-shadow: 0 2px 8px rgba(241, 196, 15, 0.25);
+}
+
 .nav-links {
   display: flex;
-  gap: 26px;
+  gap: 20px;
 }
 
 .nav-tab, .nav-slide {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   color: var(--text-secondary);
@@ -417,68 +457,66 @@ body {
 }
 
 /* ==========================================
-   Slides Portal Layout
+   Multi-View Visibility Rules (Toggling Modes)
    ========================================== */
 
-#showcase-portal {
-  flex: 1;
+#main-view-portals {
   width: 100%;
-  padding-top: 85px; /* Navbar gap */
-  padding-bottom: 90px; /* Toolbar gap */
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
-.presentation-slide {
-  display: none;
+/* 1. SLIDES MODE DEFAULT */
+.view-slides-mode #view-table-portal { display: none !important; }
+.view-slides-mode #teleprompter-script-panel { display: none !important; }
+
+/* 2. UNIFIED DASHBOARD MODE */
+.view-dashboard-mode #presenter-toolbar { display: none !important; }
+.view-dashboard-mode #view-table-portal { display: none !important; }
+.view-dashboard-mode #teleprompter-script-panel { display: none !important; }
+.view-dashboard-mode .hide-on-dashboard { display: none !important; }
+
+.view-dashboard-mode #showcase-portal {
+  display: flex !important;
   flex-direction: column;
+  gap: 50px;
+  padding-top: 95px;
+  padding-bottom: 50px;
   width: 90%;
   max-width: 950px;
-  gap: 28px;
-  animation: slide-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  margin: 0 auto;
 }
 
-.presentation-slide.active-slide {
-  display: flex;
+.view-dashboard-mode .presentation-slide {
+  display: flex !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
 }
 
-@keyframes slide-fade-in {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+/* 3. RAW DATA TABLE MODE */
+.view-table-mode #presenter-toolbar { display: none !important; }
+.view-table-mode #showcase-portal { display: none !important; }
+.view-table-mode #teleprompter-script-panel { display: none !important; }
+.view-table-mode .hide-on-dashboard { display: none !important; }
+.view-table-mode #view-table-portal { display: flex !important; }
+
+/* 4. TELEPROMPTER VIEW MODE */
+.view-teleprompter-mode #view-table-portal { display: none !important; }
+.view-teleprompter-mode #split-presenter-container {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  width: 95%;
+  max-width: 1250px;
+  margin: 0 auto;
+  gap: 24px;
 }
 
-/* Slide Titles */
-.slide-header {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+.view-teleprompter-mode #showcase-portal {
+  width: 100%;
+  max-width: none;
 }
 
-.slide-meta {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-}
-
-.slide-title {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--text-primary) 30%, var(--text-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.slide-desc {
-  font-size: 14px;
-  color: var(--text-secondary);
-  max-width: 650px;
-  line-height: 1.45;
+.view-teleprompter-mode #teleprompter-script-panel {
+  display: flex !important;
 }
 
 /* ==========================================
@@ -1106,6 +1144,217 @@ body {
 }
 
 /* ==========================================
+   2. RAW DATA TABLE VIEW MODE STYLING
+   ========================================== */
+
+#view-table-portal {
+  display: none; /* Controlled via view modes toggler */
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 1050px;
+  margin: 95px auto 40px auto;
+  gap: 28px;
+  animation: slide-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.table-scroller {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: rgba(0,0,0,0.08);
+  font-size: 13px;
+}
+
+.light-glass-mode .glass-table {
+  background: rgba(255,255,255,0.08);
+}
+
+.glass-table th, .glass-table td {
+  padding: 16px 20px;
+}
+
+.glass-table th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--accent-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border-bottom: 1.5px solid var(--glass-border);
+}
+
+.light-glass-mode .glass-table th {
+  background: rgba(0,0,0,0.02);
+}
+
+.glass-table tbody tr {
+  border-bottom: 0.5px solid var(--hr-color);
+  transition: var(--transition-smooth);
+}
+
+.glass-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.glass-table tbody tr:hover {
+  background: var(--option-hover-bg);
+}
+
+.glass-table td {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   4. CREATOR TELEPROMPTER VIEW MODE STYLING
+   ========================================== */
+
+#teleprompter-script-panel {
+  display: none; /* Controlled via view modes */
+  flex-direction: column;
+  height: calc(100vh - 120px);
+  margin-top: 85px;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 20px;
+  overflow: hidden;
+  animation: slide-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tele-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hr-color);
+}
+
+.tele-logo {
+  color: var(--accent-gold);
+  filter: drop-shadow(0 0 6px var(--saffron-glow));
+}
+
+.tele-header-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tele-live-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  border: 1.5px solid var(--accent-gold);
+  border-radius: 8px;
+  padding: 1px 6px;
+  background: rgba(241, 196, 15, 0.1);
+  margin-left: auto;
+  animation: pulse-tele 2s infinite alternate;
+}
+
+@keyframes pulse-tele {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+.tele-content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 4px 40px 4px;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for Teleprompter */
+.tele-content-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.tele-content-scroll::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 2px;
+}
+
+.tele-card {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 0.3;
+  transition: var(--transition-smooth);
+}
+
+.light-glass-mode .tele-card {
+  background: rgba(0,0,0,0.01);
+}
+
+.tele-card.active-tele-card {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(241, 196, 15, 0.3);
+  box-shadow: 0 8px 24px rgba(241, 196, 15, 0.05);
+}
+
+.light-glass-mode .tele-card.active-tele-card {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.tele-card-meta {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.tele-card h3 {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.cue-bullet {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+}
+
+.script-text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-style: italic;
+  background: rgba(255,255,255,0.02);
+  border-left: 3.5px solid var(--accent-gold);
+  padding-left: 10px;
+  margin-bottom: 8px;
+}
+
+.light-glass-mode .script-text {
+  background: rgba(0,0,0,0.02);
+}
+
+/* ==========================================
    PERSONAL DETAILED PANES (Next Screen Overlays)
    ========================================== */
 
@@ -1317,7 +1566,6 @@ body {
 .comp-bar {
   height: 14px;
   border-radius: 7px;
-  /* Animate via JS width triggers */
   width: 0%;
   transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1364,6 +1612,23 @@ body {
   #glass-navbar {
     width: 95%;
     top: 10px;
+    height: auto;
+    padding: 8px 0;
+  }
+  
+  .nav-content {
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  
+  .view-mode-selector {
+    height: auto;
+  }
+  
+  .view-mode-btn {
+    padding: 4px 8px;
+    font-size: 10px;
   }
   
   .nav-links {
@@ -1391,7 +1656,20 @@ body {
   }
   
   #showcase-portal {
-    padding-top: 75px;
+    padding-top: 130px; /* Shift for stacked mobile navbar */
+  }
+  
+  #view-table-portal {
+    margin-top: 140px;
+  }
+  
+  #teleprompter-script-panel {
+    margin-top: 130px;
+    height: auto;
+  }
+  
+  .view-teleprompter-mode #split-presenter-container {
+    grid-template-columns: 1fr;
   }
   
   #presenter-toolbar {

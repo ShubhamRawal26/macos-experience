@@ -72,6 +72,9 @@ function goToSlide(index) {
 
   // Trigger animations specific to current slide
   triggerSlideAnimations(slideId);
+
+  // Synchronize creator teleprompter scroll
+  syncTeleprompterToActiveSlide(slideId);
 }
 
 function nextSlide() {
@@ -93,7 +96,7 @@ function triggerSlideAnimations(slideId) {
       path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
     }
   } else if (slideId === 'deceleration') {
-    const bars = document.querySelectorAll('#slide-deceleration .animated-bar');
+    const bars = document.querySelectorAll('.animated-bar');
     bars.forEach(bar => {
       bar.style.width = '0%';
       const targetWidth = bar.getAttribute('data-width');
@@ -130,7 +133,6 @@ function animateValue(elementId, start, end, duration, prefix = '', suffix = '')
     if (end % 1 === 0) {
       obj.innerText = `${prefix}${Math.floor(currentVal)}${suffix}`;
     } else {
-      // 3 decimals for population
       const decimals = elementId === 'count-population' ? 3 : 1;
       obj.innerText = `${prefix}${currentVal.toFixed(decimals)}${suffix}`;
     }
@@ -184,7 +186,6 @@ function initSectorCards() {
   const slices = document.querySelectorAll('.donut-slice');
   const legendItems = document.querySelectorAll('.legend-item');
 
-  // Trigger details panel update
   function updateDetailsDisplay(sectorKey) {
     const data = sectorData[sectorKey];
     if (!data) return;
@@ -209,12 +210,10 @@ function initSectorCards() {
     }, 200);
   }
 
-  // Update SVG donut center text and highlights
   function updateDonutHighlights(sectorKey) {
     const data = sectorData[sectorKey];
     if (!data) return;
 
-    // Center text label updates
     const centerTitle = document.querySelector('.donut-center-title');
     const centerVal = document.querySelector('.donut-center-value');
     if (centerTitle && centerVal) {
@@ -223,7 +222,6 @@ function initSectorCards() {
       centerVal.style.fill = data.color;
     }
 
-    // Donut slice highlights
     slices.forEach(slice => {
       slice.classList.remove('active-slice');
       if (slice.getAttribute('data-sector') === sectorKey) {
@@ -231,7 +229,6 @@ function initSectorCards() {
       }
     });
 
-    // Legend items highlights
     legendItems.forEach(item => {
       item.classList.remove('active-legend-item');
       if (item.getAttribute('data-sector') === sectorKey) {
@@ -239,7 +236,6 @@ function initSectorCards() {
       }
     });
 
-    // Sector card highlights
     cards.forEach(card => {
       card.classList.remove('active-sector-card');
       if (card.getAttribute('data-sector') === sectorKey) {
@@ -248,7 +244,6 @@ function initSectorCards() {
     });
   }
 
-  // Bind slice clicks
   slices.forEach(slice => {
     slice.addEventListener('click', () => {
       const sectorKey = slice.getAttribute('data-sector');
@@ -257,7 +252,6 @@ function initSectorCards() {
     });
   });
 
-  // Bind legend clicks
   legendItems.forEach(item => {
     item.addEventListener('click', () => {
       const sectorKey = item.getAttribute('data-sector');
@@ -266,7 +260,6 @@ function initSectorCards() {
     });
   });
 
-  // Bind cohort card clicks
   cards.forEach(card => {
     card.addEventListener('click', () => {
       const sectorKey = card.getAttribute('data-sector');
@@ -394,14 +387,12 @@ function initPersonalPanes() {
   const closeBtns = document.querySelectorAll('.pane-back-btn');
   const compBars = document.querySelectorAll('.comp-bar');
 
-  // Pre-load original widths to animate dynamically
   compBars.forEach(bar => {
     const originalWidth = bar.style.width || '0%';
     bar.setAttribute('data-target-width', originalWidth);
-    bar.style.width = '0%'; // Reset to zero initially
+    bar.style.width = '0%';
   });
 
-  // Open Pane
   cards.forEach(card => {
     card.addEventListener('click', () => {
       pauseAutoplayExplicitly();
@@ -411,7 +402,6 @@ function initPersonalPanes() {
       if (pane) {
         pane.classList.add('active-pane');
         
-        // Animate comparative bars inside the opened panel
         const paneBars = pane.querySelectorAll('.comp-bar');
         paneBars.forEach(bar => {
           bar.style.width = '0%';
@@ -424,7 +414,6 @@ function initPersonalPanes() {
     });
   });
 
-  // Close Pane
   closeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const paneKey = btn.getAttribute('data-close-pane');
@@ -432,7 +421,6 @@ function initPersonalPanes() {
       if (pane) {
         pane.classList.remove('active-pane');
         
-        // Reset bars to zero so they animate again on next open
         const paneBars = pane.querySelectorAll('.comp-bar');
         paneBars.forEach(bar => {
           bar.style.width = '0%';
@@ -441,7 +429,6 @@ function initPersonalPanes() {
     });
   });
 
-  // Bind Escape key to dismiss any active panel
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const activePane = document.querySelector('.personal-pane.active-pane');
@@ -453,6 +440,64 @@ function initPersonalPanes() {
           bar.style.width = '0%';
         });
       }
+    }
+  });
+}
+
+// ==========================================
+// Presentation Method Switcher Controllers
+// ==========================================
+function initViewModeSwitcher() {
+  const btns = document.querySelectorAll('.view-mode-btn');
+  
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove active states
+      btns.forEach(b => b.classList.remove('active-view'));
+      btn.classList.add('active-view');
+
+      const targetView = btn.getAttribute('data-view');
+      
+      // Update body classes
+      document.body.classList.remove('view-slides-mode', 'view-dashboard-mode', 'view-table-mode', 'view-teleprompter-mode');
+      document.body.classList.add(`view-${targetView}-mode`);
+
+      // Handle specific mode initialization
+      if (targetView === 'dashboard') {
+        pauseAutoplayExplicitly();
+        // Trigger all slide chart animations together
+        triggerSlideAnimations('overview');
+        triggerSlideAnimations('growth-curve');
+        triggerSlideAnimations('deceleration');
+      } else if (targetView === 'slides' || targetView === 'teleprompter') {
+        // Restore slide transition view
+        goToSlide(currentSlideIndex);
+      } else if (targetView === 'table') {
+        pauseAutoplayExplicitly();
+      }
+    });
+  });
+}
+
+// ==========================================
+// Creator Teleprompter Synchronization
+// ==========================================
+function syncTeleprompterToActiveSlide(slideId) {
+  const teleCards = document.querySelectorAll('.tele-card');
+  const scrollContainer = document.getElementById('teleprompter-scroll');
+  
+  if (!scrollContainer) return;
+
+  teleCards.forEach(card => {
+    card.classList.remove('active-tele-card');
+    
+    if (card.getAttribute('data-script-slide') === slideId) {
+      card.classList.add('active-tele-card');
+      
+      // Smoothly scroll to active cue card
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      }, 100);
     }
   });
 }
@@ -484,6 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAutoplay();
   initThemeToggler();
   initPersonalPanes();
+  initViewModeSwitcher();
 
   // Run start animations on page load
   triggerSlideAnimations('overview');

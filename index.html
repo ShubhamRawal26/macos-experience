@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.5.0">
 </head>
-<body class="dark-glass-mode">
+<body class="dark-glass-mode view-slides-mode">
   <!-- Shifting Flag Gradients (Vibrant) -->
   <div class="ambient-glow">
     <div class="blob blob-saffron"></div>
@@ -49,7 +49,16 @@
           </svg>
           <span class="brand-title">INDIA DEMOGRAPHICS WATCH</span>
         </div>
-        <div class="nav-links">
+        
+        <!-- Interactive Presentation Method Selector -->
+        <div class="view-mode-selector">
+          <button class="view-mode-btn active-view" data-view="slides">Slides</button>
+          <button class="view-mode-btn" data-view="dashboard">Dashboard</button>
+          <button class="view-mode-btn" data-view="table">Table</button>
+          <button class="view-mode-btn" data-view="teleprompter">Prompter</button>
+        </div>
+
+        <div class="nav-links hide-on-dashboard">
           <a href="#" class="nav-tab active-tab" data-slide="overview">Overview</a>
           <a href="#" class="nav-tab" data-slide="growth-curve">Population Curve</a>
           <a href="#" class="nav-slide" data-slide="deceleration">Growth Rate</a>
@@ -95,376 +104,511 @@
       </div>
     </div>
 
-    <!-- MAIN SLIDES PORTAL -->
-    <main id="showcase-portal">
+    <!-- MAIN VIEW PORTALS -->
+    <div id="main-view-portals">
+      
+      <!-- 1. SLIDES / TELEPROMPTER SPLIT WRAPPER -->
+      <div id="split-presenter-container">
+        
+        <!-- Left: Slide Portal -->
+        <main id="showcase-portal">
 
-      <!-- ================= SLIDE 1: OVERVIEW ================= -->
-      <section class="presentation-slide active-slide" id="slide-overview">
-        <div class="slide-header">
-          <span class="slide-meta">Demographics Report (2016-2026)</span>
-          <h1 class="slide-title">India's Population Snapshot</h1>
-          <p class="slide-desc">An interactive analysis tracing India's demographic parameters. <strong>Click any card to open its personal detail screen.</strong></p>
-        </div>
-
-        <div class="stats-overview-grid six-grid">
-          <!-- Stat Widget 1: Total Population -->
-          <div class="glass-card stat-card glow-blue interactive-card" data-detail-pane="population" title="Click to view detailed population metrics">
-            <div class="stat-icon-container">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
+          <!-- ================= SLIDE 1: OVERVIEW ================= -->
+          <section class="presentation-slide active-slide" id="slide-overview">
+            <div class="slide-header">
+              <span class="slide-meta">Demographics Report (2016-2026)</span>
+              <h1 class="slide-title">India's Population Snapshot</h1>
+              <p class="slide-desc">An interactive analysis tracing India's demographic parameters. <strong>Click any card to open its personal detail screen.</strong></p>
             </div>
-            <span class="stat-name">Total Population</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-population" data-target="1.442" data-suffix="B">0.000</span>
-              <span class="stat-label">Billion</span>
-            </div>
-            <p class="stat-note">Global rank: #1 • Overtook China in 2023</p>
-            <div class="card-action-hint">Explore Details &rarr;</div>
-          </div>
 
-          <!-- Stat Widget 2: Median Age -->
-          <div class="glass-card stat-card glow-saffron interactive-card" data-detail-pane="age" title="Click to view demographic dividend metrics">
-            <div class="stat-icon-container">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-            <span class="stat-name">Median Age</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-age" data-target="28.2" data-suffix="y">0.0y</span>
-              <span class="stat-label">Years</span>
-            </div>
-            <p class="stat-note">Demographic Dividend • Young workforce pool</p>
-            <div class="card-action-hint">Explore Details &rarr;</div>
-          </div>
-
-          <!-- Stat Widget 3: Fertility Rate -->
-          <div class="glass-card stat-card glow-green interactive-card" data-detail-pane="fertility" title="Click to view fertility rate variations">
-            <div class="stat-icon-container">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/>
-              </svg>
-            </div>
-            <span class="stat-name">Fertility Rate (TFR)</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-fertility" data-target="2.0" data-suffix="">0.0</span>
-            </div>
-            <p class="stat-note">Stabilizing population • Below replacement 2.1</p>
-            <div class="card-action-hint">Explore Details &rarr;</div>
-          </div>
-
-          <!-- Stat Widget 4: Urban Ratio -->
-          <div class="glass-card stat-card glow-pink interactive-card" data-detail-pane="urban" title="Click to view urbanization metrics">
-            <div class="stat-icon-container">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
-                <line x1="9" y1="22" x2="9" y2="16"/>
-                <line x1="15" y1="22" x2="15" y2="16"/>
-                <line x1="9" y1="16" x2="15" y2="16"/>
-                <path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 14h.01"/><path d="M15 14h.01"/><path d="M9 6h.01"/><path d="M15 6h.01"/>
-              </svg>
-            </div>
-            <span class="stat-name">Urbanization Ratio</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-urban" data-target="36.5" data-suffix="%">0.0%</span>
-            </div>
-            <p class="stat-note">Rising urban migration • Cities expanding</p>
-            <div class="card-action-hint">Explore Details &rarr;</div>
-          </div>
-
-          <!-- Stat Widget 5: Life Expectancy [NEW] -->
-          <div class="glass-card stat-card glow-cyan interactive-card" data-detail-pane="expectancy" title="Click to view life expectancy progress">
-            <div class="stat-icon-container">
-              <!-- Life Expectancy Icon (SVG Pulse heartbeat) -->
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-              </svg>
-            </div>
-            <span class="stat-name">Life Expectancy</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-expectancy" data-target="71.8" data-suffix="y">0.0y</span>
-              <span class="stat-label">Years</span>
-            </div>
-            <p class="stat-note">Quality of life gains • Health standards rising</p>
-            <div class="card-action-hint">Explore Details &rarr;</div>
-          </div>
-
-          <!-- Stat Widget 6: Literacy Rate [NEW] -->
-          <div class="glass-card stat-card glow-gold interactive-card" data-detail-pane="literacy" title="Click to view educational metrics">
-            <div class="stat-icon-container">
-              <!-- Graduation Cap / Book Icon (SVG) -->
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-            </div>
-            <span class="stat-name">Literacy Rate</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-literacy" data-target="79.5" data-suffix="%">0.0%</span>
-            </div>
-            <p class="stat-note">Educational attainment • Gaining gender parity</p>
-            <div class="card-action-hint">Explore Details &rarr;</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 2: POPULATION CURVE ================= -->
-      <section class="presentation-slide" id="slide-growth-curve">
-        <div class="slide-header">
-          <span class="slide-meta">Ten-Year Population Trend</span>
-          <h1 class="slide-title">National Population Expansion (2016-2026)</h1>
-          <p class="slide-desc">Tracing the cumulative population growth from 1.32 Billion in 2016 to 1.44 Billion in 2026, showing steady, continuous expansion.</p>
-        </div>
-
-        <div class="chart-split-layout">
-          <!-- Glass Chart Card -->
-          <div class="glass-card chart-container">
-            <div class="svg-wrapper">
-              <svg viewBox="0 0 500 250" class="svg-chart-line" id="population-line-chart">
-                <line x1="40" y1="20" x2="460" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
-                <line x1="40" y1="70" x2="460" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
-                <line x1="40" y1="120" x2="460" y2="120" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
-                <line x1="40" y1="170" x2="460" y2="170" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
-                <line x1="40" y1="220" x2="460" y2="220" stroke="rgba(255,255,255,0.1)"/>
-                
-                <!-- Y-Axis Labels -->
-                <text x="30" y="24" class="chart-axis-text" text-anchor="end">1.45B</text>
-                <text x="30" y="74" class="chart-axis-text" text-anchor="end">1.40B</text>
-                <text x="30" y="124" class="chart-axis-text" text-anchor="end">1.35B</text>
-                <text x="30" y="174" class="chart-axis-text" text-anchor="end">1.30B</text>
-                <text x="30" y="224" class="chart-axis-text" text-anchor="end">1.25B</text>
-
-                <!-- X-Axis Labels -->
-                <text x="70" y="240" class="chart-axis-text" text-anchor="middle">2016</text>
-                <text x="148" y="240" class="chart-axis-text" text-anchor="middle">2018</text>
-                <text x="226" y="240" class="chart-axis-text" text-anchor="middle">2020</text>
-                <text x="304" y="240" class="chart-axis-text" text-anchor="middle">2022</text>
-                <text x="382" y="240" class="chart-axis-text" text-anchor="middle">2024</text>
-                <text x="460" y="240" class="chart-axis-text" text-anchor="middle">2026</text>
-
-                <path d="M70,160 L148,135 L226,108 L304,80 L382,53 L460,25 L460,220 L70,220 Z" fill="url(#pop-area-glow)" class="chart-path-fill"/>
-                <path d="M70,160 L148,135 L226,108 L304,80 L382,53 L460,25" fill="none" stroke="var(--accent-gold)" stroke-width="4.5" stroke-linecap="round" class="chart-line-stroke"/>
-
-                <g class="chart-nodes">
-                  <circle cx="70" cy="160" r="6" class="chart-node" data-val="1.324 Billion" data-yr="2016 (Annual Growth: 1.10%)" data-x="70" data-y="160"></circle>
-                  <circle cx="148" cy="135" r="6" class="chart-node" data-val="1.353 Billion" data-yr="2018 (Annual Growth: 1.04%)" data-x="148" data-y="135"></circle>
-                  <circle cx="226" cy="108" r="6" class="chart-node" data-val="1.380 Billion" data-yr="2020 (Annual Growth: 0.96%)" data-x="226" data-y="108"></circle>
-                  <circle cx="304" cy="80" r="6" class="chart-node" data-val="1.408 Billion" data-yr="2022 (Annual Growth: 0.88%)" data-x="304" data-y="80"></circle>
-                  <circle cx="382" cy="53" r="6" class="chart-node" data-val="1.425 Billion" data-yr="2024 (Annual Growth: 0.83%)" data-x="382" data-y="53"></circle>
-                  <circle cx="460" cy="25" r="6" class="chart-node active-node" data-val="1.442 Billion" data-yr="2026 (Annual Growth: 0.81%)" data-x="460" data-y="25"></circle>
-                </g>
-
-                <defs>
-                  <linearGradient id="pop-area-glow" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.3"/>
-                    <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div class="chart-tooltip" id="pop-tooltip" style="top: 10px; left: 340px; opacity: 1;">
-                <span class="tooltip-yr">2026 (Projected)</span>
-                <span class="tooltip-val">1.442 Billion People</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Glass Editorial Card -->
-          <div class="glass-card stats-explanation-card">
-            <h2>The Growth Dynamics</h2>
-            <hr class="card-hr">
-            <div class="editorial-list">
-              <div class="editorial-item">
-                <div class="ed-icon-container">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-                    <polyline points="17 6 23 6 23 12"/>
+            <div class="stats-overview-grid six-grid">
+              <!-- Stat Widget 1: Total Population -->
+              <div class="glass-card stat-card glow-blue interactive-card" data-detail-pane="population" title="Click to view detailed population metrics">
+                <div class="stat-icon-container">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                   </svg>
                 </div>
-                <div class="ed-info">
-                  <h3>Life Expectancy Gains</h3>
-                  <p>Advancements in public health, lower infant mortality, and improved sanitation have pushed life expectancy upward, expanding population totals.</p>
+                <span class="stat-name">Total Population</span>
+                <div class="stat-number-row">
+                  <span class="stat-value" id="count-population" data-target="1.442" data-suffix="B">0.000</span>
+                  <span class="stat-label">Billion</span>
                 </div>
+                <p class="stat-note">Global rank: #1 • Overtook China in 2023</p>
+                <div class="card-action-hint">Explore Details &rarr;</div>
               </div>
-              <div class="editorial-item">
-                <div class="ed-icon-container">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Stat Widget 2: Median Age -->
+              <div class="glass-card stat-card glow-saffron interactive-card" data-detail-pane="age" title="Click to view demographic dividend metrics">
+                <div class="stat-icon-container">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
-                    <line x1="2" y1="12" x2="22" y2="12"/>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    <polyline points="12 6 12 12 16 14"/>
                   </svg>
                 </div>
-                <div class="ed-info">
-                  <h3>Global Demographics Shift</h3>
-                  <p>With China's population entering contraction, India represents the primary growth engine for global labor markets and consumer bases.</p>
+                <span class="stat-name">Median Age</span>
+                <div class="stat-number-row">
+                  <span class="stat-value" id="count-age" data-target="28.2" data-suffix="y">0.0y</span>
+                  <span class="stat-label">Years</span>
+                </div>
+                <p class="stat-note">Demographic Dividend • Young workforce pool</p>
+                <div class="card-action-hint">Explore Details &rarr;</div>
+              </div>
+
+              <!-- Stat Widget 3: Fertility Rate -->
+              <div class="glass-card stat-card glow-green interactive-card" data-detail-pane="fertility" title="Click to view fertility rate variations">
+                <div class="stat-icon-container">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/>
+                  </svg>
+                </div>
+                <span class="stat-name">Fertility Rate (TFR)</span>
+                <div class="stat-number-row">
+                  <span class="stat-value" id="count-fertility" data-target="2.0" data-suffix="">0.0</span>
+                </div>
+                <p class="stat-note">Stabilizing population • Below replacement 2.1</p>
+                <div class="card-action-hint">Explore Details &rarr;</div>
+              </div>
+
+              <!-- Stat Widget 4: Urban Ratio -->
+              <div class="glass-card stat-card glow-pink interactive-card" data-detail-pane="urban" title="Click to view urbanization metrics">
+                <div class="stat-icon-container">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
+                    <line x1="9" y1="22" x2="9" y2="16"/>
+                    <line x1="15" y1="22" x2="15" y2="16"/>
+                    <line x1="9" y1="16" x2="15" y2="16"/>
+                    <path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 14h.01"/><path d="M15 14h.01"/><path d="M9 6h.01"/><path d="M15 6h.01"/>
+                  </svg>
+                </div>
+                <span class="stat-name">Urbanization Ratio</span>
+                <div class="stat-number-row">
+                  <span class="stat-value" id="count-urban" data-target="36.5" data-suffix="%">0.0%</span>
+                </div>
+                <p class="stat-note">Rising urban migration • Cities expanding</p>
+                <div class="card-action-hint">Explore Details &rarr;</div>
+              </div>
+
+              <!-- Stat Widget 5: Life Expectancy -->
+              <div class="glass-card stat-card glow-cyan interactive-card" data-detail-pane="expectancy" title="Click to view life expectancy progress">
+                <div class="stat-icon-container">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                  </svg>
+                </div>
+                <span class="stat-name">Life Expectancy</span>
+                <div class="stat-number-row">
+                  <span class="stat-value" id="count-expectancy" data-target="71.8" data-suffix="y">0.0y</span>
+                  <span class="stat-label">Years</span>
+                </div>
+                <p class="stat-note">Quality of life gains • Health standards rising</p>
+                <div class="card-action-hint">Explore Details &rarr;</div>
+              </div>
+
+              <!-- Stat Widget 6: Literacy Rate -->
+              <div class="glass-card stat-card glow-gold interactive-card" data-detail-pane="literacy" title="Click to view educational metrics">
+                <div class="stat-icon-container">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </div>
+                <span class="stat-name">Literacy Rate</span>
+                <div class="stat-number-row">
+                  <span class="stat-value" id="count-literacy" data-target="79.5" data-suffix="%">0.0%</span>
+                </div>
+                <p class="stat-note">Educational attainment • Gaining gender parity</p>
+                <div class="card-action-hint">Explore Details &rarr;</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SLIDE 2: POPULATION CURVE ================= -->
+          <section class="presentation-slide" id="slide-growth-curve">
+            <div class="slide-header">
+              <span class="slide-meta">Ten-Year Population Trend</span>
+              <h1 class="slide-title">National Population Expansion</h1>
+              <p class="slide-desc">Tracing the cumulative population growth from 1.32 Billion in 2016 to 1.44 Billion in 2026, showing steady, continuous expansion.</p>
+            </div>
+
+            <div class="chart-split-layout">
+              <div class="glass-card chart-container">
+                <div class="svg-wrapper">
+                  <svg viewBox="0 0 500 250" class="svg-chart-line" id="population-line-chart">
+                    <line x1="40" y1="20" x2="460" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
+                    <line x1="40" y1="70" x2="460" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
+                    <line x1="40" y1="120" x2="460" y2="120" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
+                    <line x1="40" y1="170" x2="460" y2="170" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
+                    <line x1="40" y1="220" x2="460" y2="220" stroke="rgba(255,255,255,0.1)"/>
+                    
+                    <!-- Y-Axis Labels -->
+                    <text x="30" y="24" class="chart-axis-text" text-anchor="end">1.45B</text>
+                    <text x="30" y="74" class="chart-axis-text" text-anchor="end">1.40B</text>
+                    <text x="30" y="124" class="chart-axis-text" text-anchor="end">1.35B</text>
+                    <text x="30" y="174" class="chart-axis-text" text-anchor="end">1.30B</text>
+                    <text x="30" y="224" class="chart-axis-text" text-anchor="end">1.25B</text>
+
+                    <!-- X-Axis Labels -->
+                    <text x="70" y="240" class="chart-axis-text" text-anchor="middle">2016</text>
+                    <text x="148" y="240" class="chart-axis-text" text-anchor="middle">2018</text>
+                    <text x="226" y="240" class="chart-axis-text" text-anchor="middle">2020</text>
+                    <text x="304" y="240" class="chart-axis-text" text-anchor="middle">2022</text>
+                    <text x="382" y="240" class="chart-axis-text" text-anchor="middle">2024</text>
+                    <text x="460" y="240" class="chart-axis-text" text-anchor="middle">2026</text>
+
+                    <path d="M70,160 L148,135 L226,108 L304,80 L382,53 L460,25 L460,220 L70,220 Z" fill="url(#pop-area-glow)" class="chart-path-fill"/>
+                    <path d="M70,160 L148,135 L226,108 L304,80 L382,53 L460,25" fill="none" stroke="var(--accent-gold)" stroke-width="4.5" stroke-linecap="round" class="chart-line-stroke"/>
+
+                    <g class="chart-nodes">
+                      <circle cx="70" cy="160" r="6" class="chart-node" data-val="1.324 Billion" data-yr="2016 (Annual Growth: 1.10%)" data-x="70" data-y="160"></circle>
+                      <circle cx="148" cy="135" r="6" class="chart-node" data-val="1.353 Billion" data-yr="2018 (Annual Growth: 1.04%)" data-x="148" data-y="135"></circle>
+                      <circle cx="226" cy="108" r="6" class="chart-node" data-val="1.380 Billion" data-yr="2020 (Annual Growth: 0.96%)" data-x="226" data-y="108"></circle>
+                      <circle cx="304" cy="80" r="6" class="chart-node" data-val="1.408 Billion" data-yr="2022 (Annual Growth: 0.88%)" data-x="304" data-y="80"></circle>
+                      <circle cx="382" cy="53" r="6" class="chart-node" data-val="1.425 Billion" data-yr="2024 (Annual Growth: 0.83%)" data-x="382" data-y="53"></circle>
+                      <circle cx="460" cy="25" r="6" class="chart-node active-node" data-val="1.442 Billion" data-yr="2026 (Annual Growth: 0.81%)" data-x="460" data-y="25"></circle>
+                    </g>
+
+                    <defs>
+                      <linearGradient id="pop-area-glow" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="chart-tooltip" id="pop-tooltip" style="top: 10px; left: 340px; opacity: 1;">
+                    <span class="tooltip-yr">2026 (Projected)</span>
+                    <span class="tooltip-val">1.442 Billion People</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Glass Editorial Card -->
+              <div class="glass-card stats-explanation-card">
+                <h2>The Growth Dynamics</h2>
+                <hr class="card-hr">
+                <div class="editorial-list">
+                  <div class="editorial-item">
+                    <div class="ed-icon-container">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        <polyline points="17 6 23 6 23 12"/>
+                      </svg>
+                    </div>
+                    <div class="ed-info">
+                      <h3>Life Expectancy Gains</h3>
+                      <p>Advancements in public health, lower infant mortality, and improved sanitation have pushed life expectancy upward, expanding population totals.</p>
+                    </div>
+                  </div>
+                  <div class="editorial-item">
+                    <div class="ed-icon-container">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                      </svg>
+                    </div>
+                    <div class="ed-info">
+                      <h3>Global Demographics Shift</h3>
+                      <p>With China's population entering contraction, India represents the primary growth engine for global labor markets and consumer bases.</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- ================= SLIDE 3: DECELERATION ================= -->
-      <section class="presentation-slide" id="slide-deceleration">
+          <!-- ================= SLIDE 3: DECELERATION ================= -->
+          <section class="presentation-slide" id="slide-deceleration">
+            <div class="slide-header">
+              <span class="slide-meta">The Deceleration Paradox</span>
+              <h1 class="slide-title">Rapid Decline in Growth Rate</h1>
+              <p class="slide-desc">While total numbers expand, the *rate* of growth is falling rapidly. India's population growth is decelerating towards stabilization.</p>
+            </div>
+
+            <div class="chart-split-layout">
+              <!-- Glass Chart Card -->
+              <div class="glass-card chart-container">
+                <h2>Annual Growth Rate (%)</h2>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px;">Horizontal bars illustrate the decelerating annual growth percentages.</p>
+                <div class="bar-chart-y-axis">
+                  <div class="bar-chart-row">
+                    <span class="bar-label">2016 (Annual Growth Rate)</span>
+                    <div class="bar-wrapper">
+                      <div class="bar bar-loss animated-bar" data-width="90%" style="width: 0%;"></div>
+                      <span class="bar-value-text">1.10%</span>
+                    </div>
+                  </div>
+                  <div class="bar-chart-row">
+                    <span class="bar-label">2018 (Annual Growth Rate)</span>
+                    <div class="bar-wrapper">
+                      <div class="bar bar-loss animated-bar" data-width="84%" style="width: 0%;"></div>
+                      <span class="bar-value-text">1.04%</span>
+                    </div>
+                  </div>
+                  <div class="bar-chart-row">
+                    <span class="bar-label">2020 (Annual Growth Rate)</span>
+                    <div class="bar-wrapper">
+                      <div class="bar bar-loss animated-bar" data-width="75%" style="width: 0%;"></div>
+                      <span class="bar-value-text">0.96%</span>
+                    </div>
+                  </div>
+                  <div class="bar-chart-row">
+                    <span class="bar-label">2022 (Annual Growth Rate)</span>
+                    <div class="bar-wrapper">
+                      <div class="bar bar-loss animated-bar" data-width="66%" style="width: 0%;"></div>
+                      <span class="bar-value-text">0.88%</span>
+                    </div>
+                  </div>
+                  <div class="bar-chart-row">
+                    <span class="bar-label">2024 (Annual Growth Rate)</span>
+                    <div class="bar-wrapper">
+                      <div class="bar bar-loss animated-bar" data-width="60%" style="width: 0%;"></div>
+                      <span class="bar-value-text">0.83%</span>
+                    </div>
+                  </div>
+                  <div class="bar-chart-row">
+                    <span class="bar-label">2026 (Annual Growth Rate)</span>
+                    <div class="bar-wrapper">
+                      <div class="bar bar-loss animated-bar" data-width="57%" style="width: 0%;"></div>
+                      <span class="bar-value-text">0.81%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Glass Editorial Card -->
+              <div class="glass-card stats-explanation-card">
+                <h2>Fertility and Deceleration Analysis</h2>
+                <hr class="card-hr">
+                <div class="ledger-analysis">
+                  <div class="ledger-block gain-block">
+                    <div class="ledger-badge-gain" style="background-color: rgba(39, 201, 63, 0.15); color: #27c93f;">TFR Transition</div>
+                    <h3>Fertility Rate Drops Below Replacement</h3>
+                    <p>Urbanization, rising education levels for women, and access to healthcare have driven the Total Fertility Rate (TFR) down to 2.0, below the replacement benchmark of 2.1.</p>
+                  </div>
+                  <div class="ledger-block loss-block">
+                    <div class="ledger-badge-loss" style="background-color: rgba(255, 153, 51, 0.15); color: #ff9933;">Future Projection</div>
+                    <h3>Population Stabilization Horizon</h3>
+                    <p>Demographic estimates suggest India's total population will peak at roughly 1.7 Billion around 2060, after which it will enter a gradual structural contraction.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SLIDE 4: DEMOGRAPHICS & DONUT ================= -->
+          <section class="presentation-slide" id="slide-demographics">
+            <div class="slide-header">
+              <span class="slide-meta">Age Bracket Distribution</span>
+              <h1 class="slide-title">The Demographic Dividend (2026)</h1>
+              <p class="slide-desc">India holds one of the youngest populations globally. Click each age cohort or interactive donut segment to explore.</p>
+            </div>
+
+            <div class="demographics-split-layout">
+              <!-- Left: Central Interactive SVG Donut Chart -->
+              <div class="glass-card donut-chart-container">
+                <h2>Cohort Share Distribution</h2>
+                <div class="donut-svg-wrapper">
+                  <svg viewBox="0 0 200 200" id="age-donut-chart">
+                    <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"/>
+                    
+                    <circle cx="100" cy="100" r="70" class="donut-slice slice-working" stroke="var(--cobalt-blue)" stroke-width="20" stroke-dasharray="299.08 140.74" stroke-dashoffset="0" fill="none" data-sector="working"/>
+
+                    <circle cx="100" cy="100" r="70" class="donut-slice slice-youth" stroke="var(--saffron-orange)" stroke-width="20" stroke-dasharray="109.96 329.86" stroke-dashoffset="-299.08" fill="none" data-sector="youth"/>
+
+                    <circle cx="100" cy="100" r="70" class="donut-slice slice-seniors" stroke="var(--orchid-purple)" stroke-width="20" stroke-dasharray="30.79 409.03" stroke-dashoffset="-409.04" fill="none" data-sector="seniors"/>
+
+                    <circle cx="100" cy="100" r="58" class="donut-center-hole" fill="none"/>
+                    <text x="100" y="96" class="donut-center-title" text-anchor="middle">WORKING</text>
+                    <text x="100" y="118" class="donut-center-value" text-anchor="middle">68%</text>
+                  </svg>
+                </div>
+                <div class="donut-legend">
+                  <span class="legend-item" data-sector="youth"><span class="legend-dot" style="background:var(--saffron-orange);"></span> Youth (25%)</span>
+                  <span class="legend-item active-legend-item" data-sector="working"><span class="legend-dot" style="background:var(--cobalt-blue);"></span> Working (68%)</span>
+                  <span class="legend-item" data-sector="seniors"><span class="legend-dot" style="background:var(--orchid-purple);"></span> Seniors (7%)</span>
+                </div>
+              </div>
+
+              <!-- Right: Selector Grid Cards + Details display -->
+              <div class="demographics-cards-column">
+                <div class="interactive-grid-sectors mini-grid">
+                  <div class="glass-card sector-card" data-sector="youth" data-color="var(--saffron-orange)">
+                    <div class="sector-badge" style="background-color: var(--saffron-orange);">25% Share</div>
+                    <h2>Youth Cohort</h2>
+                    <p class="sector-tag">Ages 0 to 14 years</p>
+                  </div>
+
+                  <div class="glass-card sector-card active-sector-card" data-sector="working" data-color="var(--cobalt-blue)">
+                    <div class="sector-badge" style="background-color: var(--cobalt-blue); color: #ffffff;">68% Share</div>
+                    <h2>Working Age Base</h2>
+                    <p class="sector-tag">Ages 15 to 64 years</p>
+                  </div>
+
+                  <div class="glass-card sector-card" data-sector="seniors" data-color="var(--orchid-purple)">
+                    <div class="sector-badge" style="background-color: var(--orchid-purple);">7% Share</div>
+                    <h2>Senior Cohort</h2>
+                    <p class="sector-tag">Ages 65 years & above</p>
+                  </div>
+                </div>
+
+                <!-- Details Display Pane -->
+                <div class="glass-card details-display-container" id="sector-details-pane">
+                  <div class="details-layout-header">
+                    <div class="details-left">
+                      <span class="sector-detail-dot" style="background-color: var(--cobalt-blue);"></span>
+                      <h2 id="detail-sector-name">Working Age Base Analysis</h2>
+                    </div>
+                    <span class="details-right-growth" id="detail-sector-growth" style="color: var(--cobalt-blue);">~970 Million People</span>
+                  </div>
+                  <hr class="card-hr">
+                  <p class="details-main-body" id="detail-sector-desc">Comprising nearly 68% of the country, India's working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Right Side: Creator Teleprompter Pane -->
+        <aside id="teleprompter-script-panel">
+          <div class="tele-header">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="tele-logo">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+            <span class="tele-header-title">Creator Teleprompter</span>
+            <span class="tele-live-badge">SYNC ACTIVE</span>
+          </div>
+          <div class="tele-content-scroll" id="teleprompter-scroll">
+            
+            <!-- Script Segment 1 (Overview) -->
+            <div class="tele-card active-tele-card" data-script-slide="overview">
+              <div class="tele-card-meta">SLIDE 1 CUES • OVERVIEW</div>
+              <h3>Introduction & Key Indicators</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Open with a high energy greeting. Introduce India as the newly crowned most populous country on earth.</p>
+              <p class="script-text">"Welcome back, everyone! Today we are looking at India's demographic transition over the last ten years. As you can see on the dashboard, India has officially reached a population of 1.44 Billion. But the real story isn't just the sheer size—it's the median age of 28.2 years, making us one of the youngest global workforces. Notice how the fertility rate has dropped to 2.0—below replacement level—meaning stabilization is already underway."</p>
+              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Click on the 'Median Age' card to show viewers the comparison with other aging economies like Japan.</p>
+            </div>
+
+            <!-- Script Segment 2 (Curve) -->
+            <div class="tele-card" data-script-slide="growth-curve">
+              <div class="tele-card-meta">SLIDE 2 CUES • POPULATION CURVE</div>
+              <h3>Ten-Year Curve Explanation</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Point to the upward slope of the population trend. Emphasize the gains in overall lifespans.</p>
+              <p class="script-text">"Moving on to Slide 2: Let's trace the curve from 2016. Ten years ago, the population sat at 1.32 Billion. We have added roughly 120 million people in a single decade. This growth is driven by massive gains in life expectancy—reaching 71.8 years. Better rural clinics, cooking gas connections, and sanitations are allowing people to live longer, healthier lives."</p>
+              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Hover over the node for '2020' to explain how the annual growth rate was starting to dip even before the pandemic normalization.</p>
+            </div>
+
+            <!-- Script Segment 3 (Deceleration) -->
+            <div class="tele-card" data-script-slide="deceleration">
+              <div class="tele-card-meta">SLIDE 3 CUES • GROWTH DECELERATION</div>
+              <h3>Deceleration & Stabilization</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Sound surprised. This is the main talking point—growth is slowing down!</p>
+              <p class="script-text">"Now, this is where the paradox lies—Slide 3. Most creators talk about India's population exploding, but look at the growth rate! It has decelerated from 1.10% in 2016 down to just 0.81% in 2026. This is a rapid drop. Education for girls and urban family planning mean we are growing, but at a much slower, safer pace. We will peak at 1.7 Billion by 2060 and then contract."</p>
+              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Highlight the 'TFR Transition' box. Show that Southern states like Kerala are already at an aging index of 1.6.</p>
+            </div>
+
+            <!-- Script Segment 4 (Demographics) -->
+            <div class="tele-card" data-script-slide="demographics">
+              <div class="tele-card-meta">SLIDE 4 CUES • DEMOGRAPHIC DIVIDEND</div>
+              <h3>Donut Chart & Workforce dividend</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Highlight the blue section of the donut chart (68%) representing the working-age group.</p>
+              <p class="script-text">"Finally, Slide 4 reveals the demographic dividend. An incredible 68% of India's population—nearly 970 million people—fall within the working-age bracket of 15 to 64 years. This is the largest talent base on the planet. If we can provide high-quality employment, manufacturing jobs, and digital exports, this dividend will fuel our growth for the next thirty years."</p>
+              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Click on the 'Senior Cohort' slice on the donut chart. Remind viewers that aging social security will become a major issue after 2050.</p>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- 2. RAW STATISTICAL TABLE VIEW -->
+      <section id="view-table-portal" class="glass-card">
         <div class="slide-header">
-          <span class="slide-meta">The Deceleration Paradox</span>
-          <h1 class="slide-title">Rapid Decline in Growth Rate</h1>
-          <p class="slide-desc">While total numbers expand, the *rate* of growth is falling rapidly. India's population growth is decelerating towards stabilization.</p>
+          <span class="slide-meta">Statistical Database</span>
+          <h1 class="slide-title">India Demographics Database (2016-2026)</h1>
+          <p class="slide-desc">A premium tabular overview of India's demographic variables, capturing values, growth indices, and healthcare results over the last ten years.</p>
         </div>
-
-        <div class="chart-split-layout">
-          <!-- Glass Chart Card -->
-          <div class="glass-card chart-container">
-            <h2>Annual Growth Rate (%)</h2>
-            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px;">Horizontal bars illustrate the decelerating annual growth percentages.</p>
-            <div class="bar-chart-y-axis">
-              <div class="bar-chart-row">
-                <span class="bar-label">2016 (Annual Growth Rate)</span>
-                <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="90%" style="width: 0%;"></div>
-                  <span class="bar-value-text">1.10%</span>
-                </div>
-              </div>
-              <div class="bar-chart-row">
-                <span class="bar-label">2018 (Annual Growth Rate)</span>
-                <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="84%" style="width: 0%;"></div>
-                  <span class="bar-value-text">1.04%</span>
-                </div>
-              </div>
-              <div class="bar-chart-row">
-                <span class="bar-label">2020 (Annual Growth Rate)</span>
-                <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="75%" style="width: 0%;"></div>
-                  <span class="bar-value-text">0.96%</span>
-                </div>
-              </div>
-              <div class="bar-chart-row">
-                <span class="bar-label">2022 (Annual Growth Rate)</span>
-                <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="66%" style="width: 0%;"></div>
-                  <span class="bar-value-text">0.88%</span>
-                </div>
-              </div>
-              <div class="bar-chart-row">
-                <span class="bar-label">2024 (Annual Growth Rate)</span>
-                <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="60%" style="width: 0%;"></div>
-                  <span class="bar-value-text">0.83%</span>
-                </div>
-              </div>
-              <div class="bar-chart-row">
-                <span class="bar-label">2026 (Annual Growth Rate)</span>
-                <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="57%" style="width: 0%;"></div>
-                  <span class="bar-value-text">0.81%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Glass Editorial Card -->
-          <div class="glass-card stats-explanation-card">
-            <h2>Fertility and Deceleration Analysis</h2>
-            <hr class="card-hr">
-            <div class="ledger-analysis">
-              <div class="ledger-block gain-block">
-                <div class="ledger-badge-gain" style="background-color: rgba(39, 201, 63, 0.15); color: #27c93f;">TFR Transition</div>
-                <h3>Fertility Rate Drops Below Replacement</h3>
-                <p>Urbanization, rising education levels for women, and access to healthcare have driven the Total Fertility Rate (TFR) down to 2.0, below the replacement benchmark of 2.1.</p>
-              </div>
-              <div class="ledger-block loss-block">
-                <div class="ledger-badge-loss" style="background-color: rgba(255, 153, 51, 0.15); color: #ff9933;">Future Projection</div>
-                <h3>Population Stabilization Horizon</h3>
-                <p>Demographic estimates suggest India's total population will peak at roughly 1.7 Billion around 2060, after which it will enter a gradual structural contraction.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 4: DEMOGRAPHICS & DONUT ================= -->
-      <section class="presentation-slide" id="slide-demographics">
-        <div class="slide-header">
-          <span class="slide-meta">Age Bracket Distribution</span>
-          <h1 class="slide-title">The Demographic Dividend (2026)</h1>
-          <p class="slide-desc">India holds one of the youngest populations globally. Click each age cohort or interactive donut segment to explore.</p>
-        </div>
-
-        <div class="demographics-split-layout">
-          <!-- Left: Central Interactive SVG Donut Chart -->
-          <div class="glass-card donut-chart-container">
-            <h2>Cohort Share Distribution</h2>
-            <div class="donut-svg-wrapper">
-              <svg viewBox="0 0 200 200" id="age-donut-chart">
-                <!-- Base empty spacer ring -->
-                <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"/>
-                
-                <!-- Working Age (68%) - Circumference = 439.82. Dash length = 299.08. Offset = 0 -->
-                <circle cx="100" cy="100" r="70" class="donut-slice slice-working" stroke="var(--cobalt-blue)" stroke-width="20" stroke-dasharray="299.08 140.74" stroke-dashoffset="0" fill="none" data-sector="working"/>
-
-                <!-- Youth (25%) - Dash length = 109.96. Offset = -299.08 -->
-                <circle cx="100" cy="100" r="70" class="donut-slice slice-youth" stroke="var(--saffron-orange)" stroke-width="20" stroke-dasharray="109.96 329.86" stroke-dashoffset="-299.08" fill="none" data-sector="youth"/>
-
-                <!-- Seniors (7%) - Dash length = 30.79. Offset = -409.04 -->
-                <circle cx="100" cy="100" r="70" class="donut-slice slice-seniors" stroke="var(--orchid-purple)" stroke-width="20" stroke-dasharray="30.79 409.03" stroke-dashoffset="-409.04" fill="none" data-sector="seniors"/>
-
-                <!-- Hollow Hole in Middle with Dynamic Label -->
-                <circle cx="100" cy="100" r="58" class="donut-center-hole" fill="none"/>
-                <text x="100" y="96" class="donut-center-title" text-anchor="middle">WORKING</text>
-                <text x="100" y="118" class="donut-center-value" text-anchor="middle">68%</text>
-              </svg>
-            </div>
-            <div class="donut-legend">
-              <span class="legend-item" data-sector="youth"><span class="legend-dot" style="background:var(--saffron-orange);"></span> Youth (25%)</span>
-              <span class="legend-item active-legend-item" data-sector="working"><span class="legend-dot" style="background:var(--cobalt-blue);"></span> Working (68%)</span>
-              <span class="legend-item" data-sector="seniors"><span class="legend-dot" style="background:var(--orchid-purple);"></span> Seniors (7%)</span>
-            </div>
-          </div>
-
-          <!-- Right: Selector Grid Cards + Details display -->
-          <div class="demographics-cards-column">
-            <div class="interactive-grid-sectors mini-grid">
-              <div class="glass-card sector-card" data-sector="youth" data-color="var(--saffron-orange)">
-                <div class="sector-badge" style="background-color: var(--saffron-orange);">25% Share</div>
-                <h2>Youth Cohort</h2>
-                <p class="sector-tag">Ages 0 to 14 years</p>
-              </div>
-
-              <div class="glass-card sector-card active-sector-card" data-sector="working" data-color="var(--cobalt-blue)">
-                <div class="sector-badge" style="background-color: var(--cobalt-blue); color: #ffffff;">68% Share</div>
-                <h2>Working Age Base</h2>
-                <p class="sector-tag">Ages 15 to 64 years</p>
-              </div>
-
-              <div class="glass-card sector-card" data-sector="seniors" data-color="var(--orchid-purple)">
-                <div class="sector-badge" style="background-color: var(--orchid-purple);">7% Share</div>
-                <h2>Senior Cohort</h2>
-                <p class="sector-tag">Ages 65 years & above</p>
-              </div>
-            </div>
-
-            <!-- Details Display Pane -->
-            <div class="glass-card details-display-container" id="sector-details-pane">
-              <div class="details-layout-header">
-                <div class="details-left">
-                  <span class="sector-detail-dot" style="background-color: var(--cobalt-blue);"></span>
-                  <h2 id="detail-sector-name">Working Age Base Analysis</h2>
-                </div>
-                <span class="details-right-growth" id="detail-sector-growth" style="color: var(--cobalt-blue);">~970 Million People</span>
-              </div>
-              <hr class="card-hr">
-              <p class="details-main-body" id="detail-sector-desc">Comprising nearly 68% of the country, India's working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.</p>
-            </div>
-          </div>
+        
+        <div class="table-scroller">
+          <table class="glass-table">
+            <thead>
+              <tr>
+                <th>Fiscal Year</th>
+                <th>Total Population (Billion)</th>
+                <th>Annual Growth Rate (%)</th>
+                <th>Fertility Rate (TFR)</th>
+                <th>Urbanization Share (%)</th>
+                <th>Life Expectancy (Years)</th>
+                <th>Literacy Rate (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2016</td>
+                <td style="color: var(--cobalt-blue); font-weight: 700;">1.324 B</td>
+                <td style="color: var(--saffron-orange);">1.10%</td>
+                <td>2.24</td>
+                <td>33.0%</td>
+                <td>68.7 Years</td>
+                <td>74.0%</td>
+              </tr>
+              <tr>
+                <td>2018</td>
+                <td style="color: var(--cobalt-blue); font-weight: 700;">1.353 B</td>
+                <td style="color: var(--saffron-orange);">1.04%</td>
+                <td>2.18</td>
+                <td>33.8%</td>
+                <td>69.3 Years</td>
+                <td>75.2%</td>
+              </tr>
+              <tr>
+                <td>2020</td>
+                <td style="color: var(--cobalt-blue); font-weight: 700;">1.380 B</td>
+                <td style="color: var(--saffron-orange);">0.96%</td>
+                <td>2.11</td>
+                <td>34.5%</td>
+                <td>69.8 Years</td>
+                <td>76.5%</td>
+              </tr>
+              <tr>
+                <td>2022</td>
+                <td style="color: var(--cobalt-blue); font-weight: 700;">1.408 B</td>
+                <td style="color: var(--saffron-orange);">0.88%</td>
+                <td>2.05</td>
+                <td>35.3%</td>
+                <td>70.4 Years</td>
+                <td>77.6%</td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td style="color: var(--cobalt-blue); font-weight: 700;">1.425 B</td>
+                <td style="color: var(--saffron-orange);">0.83%</td>
+                <td>2.02</td>
+                <td>35.9%</td>
+                <td>71.1 Years</td>
+                <td>78.7%</td>
+              </tr>
+              <tr>
+                <td>2026 (P)</td>
+                <td style="color: var(--cobalt-blue); font-weight: 700; text-shadow: 0 0 10px var(--cobalt-glow);">1.442 B</td>
+                <td style="color: var(--saffron-orange); text-shadow: 0 0 10px var(--saffron-glow);">0.81%</td>
+                <td style="color: var(--emerald-green); text-shadow: 0 0 10px var(--emerald-glow);">2.00</td>
+                <td style="color: var(--orchid-purple); text-shadow: 0 0 10px var(--orchid-glow);">36.5%</td>
+                <td style="color: var(--cyan-blue); text-shadow: 0 0 10px var(--cyan-glow);">71.8 Years</td>
+                <td style="color: var(--accent-gold); text-shadow: 0 0 10px rgba(241, 196, 15, 0.25);">79.5%</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-    </main>
+    </div>
 
     <!-- Glass Footer -->
     <footer id="glass-footer">
@@ -717,7 +861,7 @@
     </div>
   </div>
 
-  <!-- PANE 5: LIFE EXPECTANCY DETAIL [NEW] -->
+  <!-- PANE 5: LIFE EXPECTANCY DETAIL -->
   <div class="personal-pane" id="pane-detail-expectancy">
     <div class="pane-navbar">
       <button class="pane-back-btn" data-close-pane="expectancy">
@@ -773,7 +917,7 @@
     </div>
   </div>
 
-  <!-- PANE 6: LITERACY RATE DETAIL [NEW] -->
+  <!-- PANE 6: LITERACY RATE DETAIL -->
   <div class="personal-pane" id="pane-detail-literacy">
     <div class="pane-navbar">
       <button class="pane-back-btn" data-close-pane="literacy">
