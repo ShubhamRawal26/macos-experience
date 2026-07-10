@@ -1,7 +1,7 @@
 // ==========================================
 // Slide System State
 // ==========================================
-const slideIds = ['overview', 'gdp', 'profit-loss', 'sectors'];
+const slideIds = ['overview', 'growth-curve', 'deceleration', 'demographics'];
 let currentSlideIndex = 0;
 
 // Auto-Play Timer variables
@@ -12,26 +12,26 @@ let isAutoplayActive = false;
 let progressRingOffset = 62.83; // 2 * pi * r (r=10)
 
 // ==========================================
-// Virtual Sector Details Database
+// Demographic Cohorts Details Database
 // ==========================================
 const sectorData = {
-  services: {
-    name: 'Services Sector Analysis',
-    growth: '+7.9% Growth YoY',
-    color: '#007aff',
-    desc: 'The services sector remains India\'s primary economic driver, comprising IT services, software development, consulting, financial services, tourism, and telecommunications. It contributes 54% of India\'s total GDP output and accounts for over $340 Billion in export revenues. Urban centers like Bengaluru, Hyderabad, and Pune drive this output.'
+  youth: {
+    name: 'Youth Cohort Analysis (0-14 Years)',
+    growth: '~360 Million People',
+    color: '#ff9933',
+    desc: 'Comprising 25% of the total population, the youth bracket (0–14 years) represents the future working base of India. While this cohort size is starting to shrink in percentage terms due to falling fertility rates, it still demands massive education, nutrition, and childhood healthcare capital to prepare them for future economic participation.'
   },
-  manufacturing: {
-    name: 'Manufacturing & Industry Analysis',
-    growth: '+6.5% Growth YoY',
-    color: '#bc00dd',
-    desc: 'Manufacturing and heavy industries comprise 28% of the national GDP. Boosted by national initiatives such as "Make in India" and Production Linked Incentive (PLI) schemes, massive growth has occurred in electronics assembly, automotive parts, pharmaceuticals, and steel manufacturing. It remains a key focus area to absorb labor.'
+  working: {
+    name: 'Working Age Base Analysis (15-64 Years)',
+    growth: '~970 Million People',
+    color: '#00f2fe',
+    desc: 'Comprising nearly 68% of the country, India\'s working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.'
   },
-  agriculture: {
-    name: 'Agriculture & Allied Sector Analysis',
-    growth: '+3.2% Growth YoY',
-    color: '#27c93f',
-    desc: 'Agriculture remains the social and employment backbone of India, supporting over 45% of the total population despite comprising 18% of the financial GDP size. Performance is heavily influenced by monsoon cycles, and current policy focus is aimed at increasing storage infrastructure, drone-based surveying, and direct cash transfers to farmers.'
+  seniors: {
+    name: 'Senior Cohort Analysis (65+ Years)',
+    growth: '~100 Million People',
+    color: '#7028e4',
+    desc: 'Currently representing 7% of the population, the senior bracket (65+ years) is the fastest-growing cohort in percentage terms as life expectancy increases. Over the next few decades, India will need to establish robust social security, geriatric medical care, and pension networks to support this aging group.'
   }
 };
 
@@ -80,16 +80,16 @@ function triggerSlideAnimations(slideId) {
   if (slideId === 'overview') {
     // Reset and trigger stats counter numbers
     startOverviewCounters();
-  } else if (slideId === 'gdp') {
-    // Reset SVG Line chart stroke animation by re-assigning stroke-dashoffset
+  } else if (slideId === 'growth-curve') {
+    // Reset SVG Line chart stroke animation
     const path = document.querySelector('.chart-line-stroke');
     if (path) {
       path.style.animation = 'none';
       path.offsetHeight; // Trigger reflow
       path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
     }
-  } else if (slideId === 'profit-loss') {
-    // Animate fiscal bar chart bars
+  } else if (slideId === 'deceleration') {
+    // Animate bar chart bars
     const bars = document.querySelectorAll('.animated-bar');
     bars.forEach(bar => {
       bar.style.width = '0%';
@@ -105,10 +105,10 @@ function triggerSlideAnimations(slideId) {
 // Dynamic Counter Increment Animation
 // ==========================================
 function startOverviewCounters() {
-  animateValue('count-gdp', 0, 3.94, 1500, '$', 'T');
-  animateValue('count-growth', 0, 7.2, 1200, '', '%');
-  animateValue('count-deficit', 0, 5.1, 1200, '', '%');
-  animateValue('count-exports', 0, 777, 1500, '$', 'B');
+  animateValue('count-population', 0, 1.44, 1500, '', 'B');
+  animateValue('count-age', 0, 28.2, 1200, '', 'y');
+  animateValue('count-fertility', 0, 2.0, 1200, '', '');
+  animateValue('count-urban', 0, 36.5, 1500, '', '%');
 }
 
 function animateValue(elementId, start, end, duration, prefix = '', suffix = '') {
@@ -123,7 +123,7 @@ function animateValue(elementId, start, end, duration, prefix = '', suffix = '')
     // Interpolate value
     const currentVal = progress * (end - start) + start;
     
-    // Check decimal format
+    // Decimal formatting
     if (end % 1 === 0) {
       obj.innerText = `${prefix}${Math.floor(currentVal)}${suffix}`;
     } else {
@@ -142,7 +142,7 @@ function animateValue(elementId, start, end, duration, prefix = '', suffix = '')
 // ==========================================
 function initChartTooltips() {
   const nodes = document.querySelectorAll('.chart-node');
-  const tooltip = document.getElementById('gdp-tooltip');
+  const tooltip = document.getElementById('pop-tooltip');
 
   nodes.forEach(node => {
     node.addEventListener('mouseover', () => {
@@ -156,13 +156,12 @@ function initChartTooltips() {
 
       // Update tooltip HTML content
       tooltip.querySelector('.tooltip-yr').innerText = yr;
-      tooltip.querySelector('.tooltip-val').innerText = `${val} GDP Growth`;
+      tooltip.querySelector('.tooltip-val').innerText = val;
 
       // Position tooltip matching nodes SVG coordinates
       const chartWrapper = node.closest('.svg-wrapper');
       const rect = chartWrapper.getBoundingClientRect();
       
-      // Calculate relative percentage position
       const posX = (x / 500) * rect.width;
       const posY = (y / 250) * rect.height;
 
@@ -201,6 +200,9 @@ function initSectorCards() {
           const dot = pane.querySelector('.sector-detail-dot');
           dot.style.backgroundColor = data.color;
 
+          const growthText = document.getElementById('detail-sector-growth');
+          growthText.style.color = data.color;
+
           pane.style.opacity = '1';
           pane.style.transform = 'translateY(0)';
         }, 200);
@@ -214,6 +216,7 @@ function initSectorCards() {
 // ==========================================
 function initAutoplay() {
   const autoplayBtn = document.getElementById('btn-autoplay');
+  const btnText = document.getElementById('play-btn-text');
   const circle = document.querySelector('.progress-ring-circle');
   
   // Set stroke attributes of progress ring circle
@@ -225,11 +228,20 @@ function initAutoplay() {
 
     if (isAutoplayActive) {
       autoplayBtn.classList.add('active-autoplay');
-      autoplayBtn.innerHTML = `<span class="play-icon">⏸</span> Pause Auto-Play`;
+      btnText.innerText = 'Pause Auto-Play';
+      
+      // Update SVG to pause icon representation
+      const playIcon = autoplayBtn.querySelector('.play-icon-svg');
+      playIcon.innerHTML = `<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>`;
+      
       startAutoplayLoop();
     } else {
       autoplayBtn.classList.remove('active-autoplay');
-      autoplayBtn.innerHTML = `<span class="play-icon">▶</span> Auto-Play Presentation`;
+      btnText.innerText = 'Auto-Play Presentation';
+      
+      const playIcon = autoplayBtn.querySelector('.play-icon-svg');
+      playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+      
       stopAutoplayLoop();
     }
   });
@@ -239,7 +251,6 @@ function startAutoplayLoop() {
   const circle = document.querySelector('.progress-ring-circle');
   let startTime = Date.now();
 
-  // Reset offset
   circle.style.strokeDashoffset = progressRingOffset;
 
   // Frame based progress ring update (runs at 60fps)
@@ -247,12 +258,11 @@ function startAutoplayLoop() {
     const elapsed = Date.now() - startTime;
     const progress = Math.min(elapsed / slideDuration, 1);
     
-    // Decrement dashoffset from max to 0
     circle.style.strokeDashoffset = progressRingOffset - (progress * progressRingOffset);
     
     if (progress >= 1) {
       nextSlide();
-      startTime = Date.now(); // Reset time for next slide
+      startTime = Date.now();
     }
   }, 30);
 }
@@ -307,7 +317,6 @@ document.addEventListener('DOMContentLoaded', () => {
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', (e) => {
       e.preventDefault();
-      // Calculate matching slide index
       const slideId = tab.getAttribute('data-slide');
       const sIndex = slideIds.indexOf(slideId);
       if (sIndex > -1) {

@@ -1,5 +1,5 @@
 /* ==========================================
-   India Financial Infographics Design System
+   India Demographics Watch Design System
    ========================================== */
 
 :root {
@@ -10,65 +10,71 @@
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-elastic: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Shared Accents */
+  /* Shared Accents (Vibrant colors) */
   --accent-gold: #e2b74c;
   --accent-gold-gradient: linear-gradient(135deg, #e2b74c 0%, #b2851a 100%);
   --gain-color: #27c93f;
   --loss-color: #ff3b30;
 }
 
-/* 1. Space Obsidian / Royal Blue (Default Dark Glass) */
+/* 1. Space Obsidian / Deep Indigo Theme (Default Dark Glass) */
 .dark-glass-mode {
-  --bg-app: #07090e;
+  --bg-app: #06080e;
   --text-primary: #f5f5f7;
-  --text-secondary: #9ea2b0;
-  --text-inverted: #12141a;
+  --text-secondary: #9aa0b0;
+  --text-inverted: #10121a;
   
   /* Glass tokens */
-  --glass-bg: rgba(12, 16, 27, 0.6);
+  --glass-bg: rgba(10, 14, 26, 0.55);
   --glass-border: rgba(226, 183, 76, 0.12); /* Subtle Gold border */
-  --glass-border-hover: rgba(226, 183, 76, 0.3);
-  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --glass-border-hover: rgba(226, 183, 76, 0.28);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
   --glass-blur: blur(28px);
 
   /* Navbar / Cards */
-  --navbar-bg: rgba(10, 14, 24, 0.55);
-  --navbar-border: rgba(226, 183, 76, 0.08);
-  --card-bg: rgba(13, 18, 32, 0.65);
+  --navbar-bg: rgba(8, 12, 22, 0.55);
+  --navbar-border: rgba(255, 255, 255, 0.05);
+  --card-bg: rgba(12, 16, 28, 0.65);
   
-  --option-hover-bg: rgba(255, 255, 255, 0.04);
+  --option-hover-bg: rgba(255, 255, 255, 0.05);
   --option-active-bg: rgba(255, 255, 255, 0.08);
   --hr-color: rgba(255, 255, 255, 0.08);
 
   --btn-primary-bg: #e2b74c;
-  --btn-primary-text: #12141a;
+  --btn-primary-text: #10121a;
+  
+  --icon-bg: rgba(255, 255, 255, 0.06);
+  --icon-border: rgba(255, 255, 255, 0.1);
 }
 
 /* 2. Light Ivory Frost Theme */
 .light-glass-mode {
-  --bg-app: #f4f6f9;
-  --text-primary: #12141d;
-  --text-secondary: #60667a;
+  --bg-app: #f2f4f7;
+  --text-primary: #10121d;
+  --text-secondary: #5e6478;
   --text-inverted: #ffffff;
 
   /* Glass tokens */
   --glass-bg: rgba(255, 255, 255, 0.45);
-  --glass-border: rgba(178, 133, 26, 0.15); /* Warm Gold border */
-  --glass-border-hover: rgba(178, 133, 26, 0.35);
-  --glass-shadow: 0 10px 40px rgba(178, 133, 26, 0.06);
+  --glass-border: rgba(178, 133, 26, 0.16); /* Warm Gold border */
+  --glass-border-hover: rgba(178, 133, 26, 0.38);
+  --glass-shadow: 0 10px 40px rgba(178, 133, 26, 0.05);
   --glass-blur: blur(28px);
 
   /* Navbar / Cards */
-  --navbar-bg: rgba(255, 255, 255, 0.35);
-  --navbar-border: rgba(178, 133, 26, 0.1);
+  --navbar-bg: rgba(255, 255, 255, 0.38);
+  --navbar-border: rgba(0, 0, 0, 0.04);
   --card-bg: rgba(255, 255, 255, 0.55);
   
-  --option-hover-bg: rgba(0, 0, 0, 0.03);
+  --option-hover-bg: rgba(0, 0, 0, 0.04);
   --option-active-bg: rgba(0, 0, 0, 0.07);
   --hr-color: rgba(0, 0, 0, 0.06);
 
-  --btn-primary-bg: #12141d;
+  --btn-primary-bg: #10121d;
   --btn-primary-text: #ffffff;
+  
+  --icon-bg: rgba(0, 0, 0, 0.03);
+  --icon-border: rgba(0, 0, 0, 0.06);
 }
 
 /* ==========================================
@@ -106,7 +112,7 @@ body {
 }
 
 /* ==========================================
-   Ambient Flag Mesh Gradient (Motion Graphics)
+   Ambient flag Mesh Gradient (Motion Graphics)
    ========================================== */
 
 .ambient-glow {
@@ -118,8 +124,8 @@ body {
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
-  filter: blur(100px);
-  opacity: 0.8;
+  filter: blur(90px);
+  opacity: 0.9;
   transition: opacity 0.5s ease;
 }
 
@@ -135,48 +141,48 @@ body {
 .blob-saffron {
   top: -15%;
   left: 10%;
-  width: 55vw;
-  height: 55vw;
-  background: radial-gradient(circle, rgba(255, 153, 51, 0.45) 0%, rgba(0,0,0,0) 70%);
-  animation: float-saffron 20s infinite alternate;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(255, 153, 51, 0.55) 0%, rgba(0,0,0,0) 70%);
+  animation: float-saffron 18s infinite alternate;
 }
 
 /* White center */
 .blob-white {
-  top: 25%;
-  left: 30%;
+  top: 20%;
+  left: 25%;
   width: 45vw;
   height: 45vw;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(0,0,0,0) 70%);
-  animation: float-white 18s infinite alternate;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(0,0,0,0) 70%);
+  animation: float-white 16s infinite alternate;
 }
 
 /* Green bottom-right */
 .blob-green {
   bottom: -15%;
-  right: 10%;
+  right: 5%;
   width: 55vw;
   height: 55vw;
-  background: radial-gradient(circle, rgba(19, 136, 8, 0.4) 0%, rgba(0,0,0,0) 70%);
-  animation: float-green 22s infinite alternate;
+  background: radial-gradient(circle, rgba(19, 136, 8, 0.5) 0%, rgba(0,0,0,0) 70%);
+  animation: float-green 20s infinite alternate;
 }
 
 @keyframes float-saffron {
   0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(60px, 40px) scale(1.1); }
-  100% { transform: translate(-30px, 80px) scale(0.95); }
+  50% { transform: translate(70px, 40px) scale(1.1); }
+  100% { transform: translate(-30px, 90px) scale(0.9); }
 }
 
 @keyframes float-white {
   0% { transform: translate(0, 0) scale(0.9); }
-  50% { transform: translate(-40px, -40px) scale(1.05); }
-  100% { transform: translate(40px, 40px) scale(0.9); }
+  50% { transform: translate(-30px, -40px) scale(1.05); }
+  100% { transform: translate(30px, 30px) scale(0.9); }
 }
 
 @keyframes float-green {
   0% { transform: translate(0, 0) scale(1.05); }
-  50% { transform: translate(-80px, -50px) scale(0.9); }
-  100% { transform: translate(40px, 30px) scale(1.15); }
+  50% { transform: translate(-90px, -40px) scale(0.85); }
+  100% { transform: translate(50px, 40px) scale(1.2); }
 }
 
 /* ==========================================
@@ -186,7 +192,7 @@ body {
 .glass-card {
   background: var(--card-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
+  border-radius: 24px;
   box-shadow: var(--glass-shadow);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -205,20 +211,20 @@ body {
   border: none;
   outline: none;
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 8px 18px;
   font-size: 13px;
   font-weight: 600;
   border-radius: 20px;
   transition: var(--transition-smooth);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .tool-btn:hover {
-  transform: scale(1.03);
-  opacity: 0.9;
+  transform: scale(1.02);
+  opacity: 0.95;
 }
 
 .tool-btn:active {
@@ -226,7 +232,7 @@ body {
 }
 
 /* ==========================================
-   Floating Glass Navbar Header
+   Floating Glass Navbar
    ========================================== */
 
 #glass-navbar {
@@ -258,23 +264,24 @@ body {
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.brand-flag {
-  font-size: 18px;
+.brand-flag-svg {
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.15));
 }
 
 .brand-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
   color: var(--text-primary);
 }
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 26px;
 }
 
 .nav-tab, .nav-slide {
@@ -301,7 +308,7 @@ body {
   bottom: -4px;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 2.5px;
   background: var(--accent-gold);
   border-radius: 1px;
 }
@@ -374,19 +381,15 @@ body {
 }
 
 .play-btn {
-  background: rgba(226, 183, 76, 0.15);
+  background: rgba(226, 183, 76, 0.12);
   color: var(--accent-gold);
-  border: 1.5px solid rgba(226, 183, 76, 0.3);
+  border: 1.5px solid rgba(226, 183, 76, 0.25);
 }
 
 .play-btn.active-autoplay {
   background: var(--accent-gold);
-  color: #12141a;
+  color: #10121a;
   border-color: transparent;
-}
-
-.play-icon {
-  margin-right: 4px;
 }
 
 .progress-ring-container {
@@ -465,7 +468,7 @@ body {
   font-size: 14px;
   color: var(--text-secondary);
   max-width: 650px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* ==========================================
@@ -496,18 +499,40 @@ body {
   height: 80px;
   border-radius: 50%;
   filter: blur(25px);
-  opacity: 0.15;
+  opacity: 0.18;
   pointer-events: none;
 }
 
-.glow-gold::after { background: var(--accent-gold); }
+.glow-saffron::after { background: #ff9933; }
 .glow-green::after { background: var(--gain-color); }
-.glow-red::after { background: var(--loss-color); }
+.glow-pink::after { background: #bc00dd; }
 .glow-blue::after { background: #007aff; }
 
-.stat-icon {
-  font-size: 24px;
-  margin-bottom: 8px;
+/* Vector Icon Container replacing Emojis */
+.stat-icon-container {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--icon-bg);
+  border: 1px solid var(--icon-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  margin-bottom: 12px;
+  transition: var(--transition-smooth);
+}
+
+.stat-card:hover .stat-icon-container {
+  color: #ffffff;
+  background: var(--accent-gold);
+  border-color: transparent;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(226, 183, 76, 0.2);
+}
+
+.dark-glass-mode .stat-card:hover .stat-icon-container {
+  color: #10121a;
 }
 
 .stat-name {
@@ -530,6 +555,7 @@ body {
   font-weight: 850;
   color: var(--text-primary);
   line-height: 1.1;
+  letter-spacing: -0.5px;
 }
 
 .stat-label {
@@ -546,7 +572,7 @@ body {
 }
 
 /* ==========================================
-   Charts Shared Layout & Grid Splits
+   Charts Layout Grid
    ========================================== */
 
 .chart-split-layout {
@@ -586,7 +612,7 @@ body {
 }
 
 /* ==========================================
-   Line Chart Specific Styles
+   Line Chart Specific Styles (Population Curve)
    ========================================== */
 
 .chart-line-stroke {
@@ -682,12 +708,16 @@ body {
   align-items: flex-start;
 }
 
-.ed-icon {
-  font-size: 18px;
-  padding: 6px;
+/* Custom Editorial Icon Container replacing Emoji */
+.ed-icon-container {
+  width: 30px;
+  height: 30px;
   background: rgba(226, 183, 76, 0.1);
   border-radius: 8px;
   color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -705,11 +735,11 @@ body {
 .ed-info p {
   font-size: 11px;
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* ==========================================
-   Bar Chart Specific Styles
+   Bar Chart Specific Styles (Deceleration)
    ========================================== */
 
 .bar-chart-y-axis {
@@ -743,14 +773,9 @@ body {
   transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bar-gain {
-  background: linear-gradient(90deg, var(--gain-color) 0%, #34c759 100%);
-  box-shadow: 0 0 10px rgba(39, 201, 63, 0.2);
-}
-
 .bar-loss {
-  background: linear-gradient(90deg, var(--loss-color) 0%, #ff453a 100%);
-  box-shadow: 0 0 10px rgba(255, 59, 48, 0.2);
+  background: linear-gradient(90deg, #ff9933 0%, #ff5e3a 100%);
+  box-shadow: 0 0 10px rgba(255, 153, 51, 0.2);
 }
 
 .bar-value-text {
@@ -777,11 +802,9 @@ body {
 }
 
 .gain-block { background: rgba(39, 201, 63, 0.03); }
-.loss-block { background: rgba(255, 59, 48, 0.03); }
+.loss-block { background: rgba(255, 153, 51, 0.03); }
 
 .ledger-badge-gain {
-  background: rgba(39, 201, 63, 0.15);
-  color: var(--gain-color);
   font-size: 9px;
   font-weight: 700;
   padding: 2px 8px;
@@ -791,8 +814,6 @@ body {
 }
 
 .ledger-badge-loss {
-  background: rgba(255, 59, 48, 0.15);
-  color: var(--loss-color);
   font-size: 9px;
   font-weight: 700;
   padding: 2px 8px;
@@ -809,11 +830,11 @@ body {
 .ledger-block p {
   font-size: 11px;
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* ==========================================
-   Slide 4: Interactive Sector Shares
+   Slide 4: Interactive Sector Demographics
    ========================================== */
 
 .interactive-grid-sectors {
@@ -838,7 +859,6 @@ body {
 }
 
 .sector-badge {
-  color: #ffffff;
   font-size: 10px;
   font-weight: 700;
   padding: 3px 10px;
@@ -906,7 +926,6 @@ body {
 .details-right-growth {
   font-size: 12px;
   font-weight: 700;
-  color: var(--gain-color);
 }
 
 .details-main-body {

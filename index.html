@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>India Financial Report: GDP & Fiscal Analysis</title>
+  <title>India Demographics: 10-Year Population Dynamics</title>
   <!-- SEO Best Practices -->
-  <meta name="description" content="A premium luxury interactive infographic dashboard detailing India's GDP growth, fiscal deficit, and profit/loss accounts. Optimized for video presentation with auto-play slides.">
+  <meta name="description" content="A premium luxury interactive infographics dashboard analyzing India's population expansion, growth deceleration, fertility rates, and youth demographic dividend.">
   <!-- Google Fonts for Premium Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.2.0">
+  <link rel="stylesheet" href="styles.css?v=1.3.0">
 </head>
 <body class="dark-glass-mode">
-  <!-- Dynamic Shifting Backdrops -->
+  <!-- Shifting Flag Gradients (Vibrant) -->
   <div class="ambient-glow">
     <div class="blob blob-saffron"></div>
     <div class="blob blob-white"></div>
@@ -25,14 +25,36 @@
     <header id="glass-navbar">
       <div class="nav-content">
         <div class="nav-brand">
-          <span class="brand-flag">🇮🇳</span>
-          <span class="brand-title">INDIA ECONOMY WATCH</span>
+          <!-- Premium Vector Tricolor Flag Layout -->
+          <svg class="brand-flag-svg" viewBox="0 0 100 100" width="20" height="20">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+            <clipPath id="circle-clip">
+              <circle cx="50" cy="50" r="47"/>
+            </clipPath>
+            <g clip-path="url(#circle-clip)">
+              <!-- Saffron top -->
+              <rect x="0" y="0" width="100" height="33.3" fill="#ff9933"/>
+              <!-- White middle -->
+              <rect x="0" y="33.3" width="100" height="33.4" fill="#ffffff"/>
+              <!-- Green bottom -->
+              <rect x="0" y="66.7" width="100" height="33.3" fill="#138808"/>
+              <!-- Ashoka Chakra center -->
+              <circle cx="50" cy="50" r="10" fill="none" stroke="#000080" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="1.5" fill="#000080"/>
+              <!-- 24 Spokes (simulated via simple crossing lines for vector quality) -->
+              <line x1="50" y1="40" x2="50" y2="60" stroke="#000080" stroke-width="0.5"/>
+              <line x1="40" y1="50" x2="60" y2="50" stroke="#000080" stroke-width="0.5"/>
+              <line x1="43" y1="43" x2="57" y2="57" stroke="#000080" stroke-width="0.5"/>
+              <line x1="43" y1="57" x2="57" y2="43" stroke="#000080" stroke-width="0.5"/>
+            </g>
+          </svg>
+          <span class="brand-title">INDIA DEMOGRAPHICS WATCH</span>
         </div>
         <div class="nav-links">
           <a href="#" class="nav-tab active-tab" data-slide="overview">Overview</a>
-          <a href="#" class="nav-tab" data-slide="gdp">GDP Growth</a>
-          <a href="#" class="nav-slide" data-slide="profit-loss">Profit & Loss</a>
-          <a href="#" class="nav-slide" data-slide="sectors">Sector Share</a>
+          <a href="#" class="nav-tab" data-slide="growth-curve">Population Curve</a>
+          <a href="#" class="nav-slide" data-slide="deceleration">Growth Rate</a>
+          <a href="#" class="nav-slide" data-slide="demographics">Age Dividend</a>
         </div>
         <div class="nav-actions">
           <!-- Theme Switcher -->
@@ -45,18 +67,25 @@
       </div>
     </header>
 
-    <!-- Presentation Control Toolbar (For Presenters / YouTube Videos) -->
+    <!-- Presentation Control Toolbar -->
     <div id="presenter-toolbar">
       <div class="toolbar-content">
         <div class="control-group">
-          <button class="tool-btn" id="btn-prev" title="Previous Slide">&larr; Prev</button>
+          <button class="tool-btn" id="btn-prev" title="Previous Slide">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Prev
+          </button>
           <div class="slide-indicator-text"><span id="current-slide-num">1</span> / 4</div>
-          <button class="tool-btn" id="btn-next" title="Next Slide">Next &rarr;</button>
+          <button class="tool-btn" id="btn-next" title="Next Slide">
+            Next <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
         </div>
         <div class="toolbar-divider"></div>
         <div class="control-group">
           <button class="tool-btn play-btn" id="btn-autoplay">
-            <span class="play-icon">▶</span> Auto-Play Presentation
+            <svg class="play-icon-svg" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="margin-right: 6px;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span id="play-btn-text">Auto-Play Presentation</span>
           </button>
           <div class="progress-ring-container">
             <svg class="progress-ring" width="24" height="24">
@@ -73,62 +102,90 @@
       <!-- ================= SLIDE 1: OVERVIEW ================= -->
       <section class="presentation-slide active-slide" id="slide-overview">
         <div class="slide-header">
-          <span class="slide-meta">FY2025-26 Snapshot</span>
-          <h1 class="slide-title">India's Macroeconomic Dashboard</h1>
-          <p class="slide-desc">A premium high-fidelity view of the world's fastest-growing major economy, displaying GDP metrics and national trade volumes.</p>
+          <span class="slide-meta">Demographics Report (2016-2026)</span>
+          <h1 class="slide-title">India's Population Snapshot</h1>
+          <p class="slide-desc">An interactive analysis tracing India's transition to the world's most populous nation, demonstrating size and key growth indices.</p>
         </div>
 
         <div class="stats-overview-grid">
-          <!-- Stat Widget 1: GDP -->
-          <div class="glass-card stat-card glow-gold">
-            <span class="stat-icon">📈</span>
-            <span class="stat-name">Nominal GDP Size</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-gdp" data-target="3.94" data-suffix="T">$0.00</span>
-              <span class="stat-label">Trillion</span>
-            </div>
-            <p class="stat-note">5th Largest Globally • Targeting $5T by 2027</p>
-          </div>
-
-          <!-- Stat Widget 2: Growth -->
-          <div class="glass-card stat-card glow-green">
-            <span class="stat-icon">⚡</span>
-            <span class="stat-name">Real GDP Growth Rate</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-growth" data-target="7.2" data-suffix="%">0.0%</span>
-            </div>
-            <p class="stat-note">Global Leader • Outperforming emerging peers</p>
-          </div>
-
-          <!-- Stat Widget 3: Deficit -->
-          <div class="glass-card stat-card glow-red">
-            <span class="stat-icon">📊</span>
-            <span class="stat-name">Fiscal Deficit (FY25 Target)</span>
-            <div class="stat-number-row">
-              <span class="stat-value" id="count-deficit" data-target="5.1" data-suffix="%">0.0%</span>
-            </div>
-            <p class="stat-note">Consolidating from 5.6% • Direct Tax revenues surging</p>
-          </div>
-
-          <!-- Stat Widget 4: Exports -->
+          <!-- Stat Widget 1: Total Population -->
           <div class="glass-card stat-card glow-blue">
-            <span class="stat-icon">🚢</span>
-            <span class="stat-name">Total Exports Balance</span>
+            <div class="stat-icon-container">
+              <!-- People Icon (SVG) -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <span class="stat-name">Total Population</span>
             <div class="stat-number-row">
-              <span class="stat-value" id="count-exports" data-target="777" data-suffix="B">$0</span>
+              <span class="stat-value" id="count-population" data-target="1.44" data-suffix="B">0.00</span>
               <span class="stat-label">Billion</span>
             </div>
-            <p class="stat-note">Goods ($437B) + Services ($340B) combined</p>
+            <p class="stat-note">Global rank: #1 • Surpassed China in 2023</p>
+          </div>
+
+          <!-- Stat Widget 2: Median Age -->
+          <div class="glass-card stat-card glow-saffron">
+            <div class="stat-icon-container">
+              <!-- Calendar / Age Icon (SVG) -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <span class="stat-name">Median Age</span>
+            <div class="stat-number-row">
+              <span class="stat-value" id="count-age" data-target="28.2" data-suffix="y">0.0y</span>
+              <span class="stat-label">Years</span>
+            </div>
+            <p class="stat-note">Demographic Dividend • Resilient young working base</p>
+          </div>
+
+          <!-- Stat Widget 3: Fertility Rate -->
+          <div class="glass-card stat-card glow-green">
+            <div class="stat-icon-container">
+              <!-- Family / Growth Icon (SVG) -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/>
+              </svg>
+            </div>
+            <span class="stat-name">Fertility Rate (TFR)</span>
+            <div class="stat-number-row">
+              <span class="stat-value" id="count-fertility" data-target="2.0" data-suffix="">0.0</span>
+            </div>
+            <p class="stat-note">Below replacement level (2.1) • Stabilizing population</p>
+          </div>
+
+          <!-- Stat Widget 4: Urban Ratio -->
+          <div class="glass-card stat-card glow-pink">
+            <div class="stat-icon-container">
+              <!-- City Skyline Icon (SVG) -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
+                <line x1="9" y1="22" x2="9" y2="16"/>
+                <line x1="15" y1="22" x2="15" y2="16"/>
+                <line x1="9" y1="16" x2="15" y2="16"/>
+                <path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 14h.01"/><path d="M15 14h.01"/><path d="M9 6h.01"/><path d="M15 6h.01"/>
+              </svg>
+            </div>
+            <span class="stat-name">Urbanization Ratio</span>
+            <div class="stat-number-row">
+              <span class="stat-value" id="count-urban" data-target="36.5" data-suffix="%">0.0%</span>
+            </div>
+            <p class="stat-note">Rising urban migration • Tech corridors expanding</p>
           </div>
         </div>
       </section>
 
-      <!-- ================= SLIDE 2: GDP GROWTH ================= -->
-      <section class="presentation-slide" id="slide-gdp">
+      <!-- ================= SLIDE 2: POPULATION CURVE ================= -->
+      <section class="presentation-slide" id="slide-growth-curve">
         <div class="slide-header">
-          <span class="slide-meta">Historical & Projections</span>
-          <h1 class="slide-title">GDP Growth Trendline Analysis</h1>
-          <p class="slide-desc">Tracking real growth percentages of Indian GDP over the last six fiscal years, with resilient post-pandemic recovery curves.</p>
+          <span class="slide-meta">Ten-Year Population Trend</span>
+          <h1 class="slide-title">National Population Expansion (2016-2026)</h1>
+          <p class="slide-desc">Tracing the cumulative population growth from 1.32 Billion in 2016 to 1.44 Billion in 2026, showing steady, continuous expansion.</p>
         </div>
 
         <div class="chart-split-layout">
@@ -136,7 +193,7 @@
           <div class="glass-card chart-container">
             <div class="svg-wrapper">
               <!-- Custom Interactive SVG Line Chart -->
-              <svg viewBox="0 0 500 250" class="svg-chart-line" id="gdp-line-chart">
+              <svg viewBox="0 0 500 250" class="svg-chart-line" id="population-line-chart">
                 <!-- Grid Lines -->
                 <line x1="40" y1="20" x2="460" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
                 <line x1="40" y1="70" x2="460" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4"/>
@@ -145,75 +202,81 @@
                 <line x1="40" y1="220" x2="460" y2="220" stroke="rgba(255,255,255,0.1)"/>
                 
                 <!-- Y-Axis Labels -->
-                <text x="30" y="24" class="chart-axis-text" text-anchor="end">10%</text>
-                <text x="30" y="74" class="chart-axis-text" text-anchor="end">7.5%</text>
-                <text x="30" y="124" class="chart-axis-text" text-anchor="end">5.0%</text>
-                <text x="30" y="174" class="chart-axis-text" text-anchor="end">2.5%</text>
-                <text x="30" y="224" class="chart-axis-text" text-anchor="end">0%</text>
+                <text x="30" y="24" class="chart-axis-text" text-anchor="end">1.45B</text>
+                <text x="30" y="74" class="chart-axis-text" text-anchor="end">1.40B</text>
+                <text x="30" y="124" class="chart-axis-text" text-anchor="end">1.35B</text>
+                <text x="30" y="174" class="chart-axis-text" text-anchor="end">1.30B</text>
+                <text x="30" y="224" class="chart-axis-text" text-anchor="end">1.25B</text>
 
                 <!-- X-Axis Labels -->
-                <text x="70" y="240" class="chart-axis-text" text-anchor="middle">FY21</text>
-                <text x="140" y="240" class="chart-axis-text" text-anchor="middle">FY22</text>
-                <text x="210" y="240" class="chart-axis-text" text-anchor="middle">FY23</text>
-                <text x="280" y="240" class="chart-axis-text" text-anchor="middle">FY24</text>
-                <text x="350" y="240" class="chart-axis-text" text-anchor="middle">FY25</text>
-                <text x="420" y="240" class="chart-axis-text" text-anchor="middle">FY26 (P)</text>
+                <text x="70" y="240" class="chart-axis-text" text-anchor="middle">2016</text>
+                <text x="148" y="240" class="chart-axis-text" text-anchor="middle">2018</text>
+                <text x="226" y="240" class="chart-axis-text" text-anchor="middle">2020</text>
+                <text x="304" y="240" class="chart-axis-text" text-anchor="middle">2022</text>
+                <text x="382" y="240" class="chart-axis-text" text-anchor="middle">2024</text>
+                <text x="460" y="240" class="chart-axis-text" text-anchor="middle">2026</text>
 
-                <!-- Chart Glow Path Area -->
-                <path d="M70,220 L70,220 L140,40 L210,80 L280,60 L350,110 L420,76 L420,220 Z" fill="url(#gdp-area-glow)" class="chart-path-fill"/>
+                <!-- Area Fill Gradient -->
+                <path d="M70,160 L148,135 L226,108 L304,80 L382,53 L460,25 L460,220 L70,220 Z" fill="url(#pop-area-glow)" class="chart-path-fill"/>
 
-                <!-- Chart Line Curve -->
-                <path d="M70,220 L140,40 L210,80 L280,60 L350,110 L420,76" fill="none" stroke="var(--accent-gold)" stroke-width="4.5" stroke-linecap="round" class="chart-line-stroke"/>
+                <!-- Line Curve -->
+                <path d="M70,160 L148,135 L226,108 L304,80 L382,53 L460,25" fill="none" stroke="var(--accent-gold)" stroke-width="4.5" stroke-linecap="round" class="chart-line-stroke"/>
 
                 <!-- Data Interactive Nodes -->
                 <g class="chart-nodes">
-                  <circle cx="70" cy="220" r="6" class="chart-node" data-val="-6.6%" data-yr="FY21 (Pandemic contraction)" data-x="70" data-y="220"></circle>
-                  <circle cx="140" cy="40" r="6" class="chart-node" data-val="9.1%" data-yr="FY22 (Recovery Rebound)" data-x="140" data-y="40"></circle>
-                  <circle cx="210" cy="80" r="6" class="chart-node" data-val="7.2%" data-yr="FY23 (Stable expansion)" data-x="210" data-y="80"></circle>
-                  <circle cx="280" cy="60" r="6" class="chart-node" data-val="8.2%" data-yr="FY24 (Outperforming Peer estimates)" data-x="280" data-y="60"></circle>
-                  <circle cx="350" cy="110" r="6" class="chart-node" data-val="6.8%" data-yr="FY25 (Stable normalization)" data-x="350" data-y="110"></circle>
-                  <circle cx="420" cy="76" r="6" class="chart-node active-node" data-val="7.2%" data-yr="FY26 (Projected Budget Target)" data-x="420" data-y="76"></circle>
+                  <circle cx="70" cy="160" r="6" class="chart-node" data-val="1.324 Billion" data-yr="2016 (Annual Growth: 1.10%)" data-x="70" data-y="160"></circle>
+                  <circle cx="148" cy="135" r="6" class="chart-node" data-val="1.353 Billion" data-yr="2018 (Annual Growth: 1.04%)" data-x="148" data-y="135"></circle>
+                  <circle cx="226" cy="108" r="6" class="chart-node" data-val="1.380 Billion" data-yr="2020 (Annual Growth: 0.96%)" data-x="226" data-y="108"></circle>
+                  <circle cx="304" cy="80" r="6" class="chart-node" data-val="1.408 Billion" data-yr="2022 (Annual Growth: 0.88%)" data-x="304" data-y="80"></circle>
+                  <circle cx="382" cy="53" r="6" class="chart-node" data-val="1.425 Billion" data-yr="2024 (Annual Growth: 0.83%)" data-x="382" data-y="53"></circle>
+                  <circle cx="460" cy="25" r="6" class="chart-node active-node" data-val="1.442 Billion" data-yr="2026 (Annual Growth: 0.81%)" data-x="460" data-y="25"></circle>
                 </g>
 
                 <defs>
-                  <linearGradient id="gdp-area-glow" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="pop-area-glow" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.3"/>
                     <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
               </svg>
               <!-- Interactive Tooltip Overlay -->
-              <div class="chart-tooltip" id="gdp-tooltip" style="top: 50px; left: 390px; opacity: 1;">
-                <span class="tooltip-yr">FY26 (Projected)</span>
-                <span class="tooltip-val">7.2% Real Growth</span>
+              <div class="chart-tooltip" id="pop-tooltip" style="top: 10px; left: 340px; opacity: 1;">
+                <span class="tooltip-yr">2026 (Projected)</span>
+                <span class="tooltip-val">1.442 Billion People</span>
               </div>
             </div>
           </div>
 
           <!-- Glass Editorial Card -->
           <div class="glass-card stats-explanation-card">
-            <h2>The Growth Drivers</h2>
+            <h2>The Growth Dynamics</h2>
             <hr class="card-hr">
             <div class="editorial-list">
               <div class="editorial-item">
-                <span class="ed-icon">🏭</span>
+                <div class="ed-icon-container">
+                  <!-- Trend Up Icon (SVG) -->
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </div>
                 <div class="ed-info">
-                  <h3>Capital Expenditure (CapEx)</h3>
-                  <p>Government infrastructure investments (highways, ports, railways) rose 11% YoY, fueling physical assets.</p>
+                  <h3>Life Expectancy Gains</h3>
+                  <p>Advancements in public health, lower infant mortality, and improved sanitation have pushed life expectancy upward, expanding population totals.</p>
                 </div>
               </div>
               <div class="editorial-item">
-                <span class="ed-icon">💳</span>
-                <div class="ed-info">
-                  <h3>UPI & Credit Consumption</h3>
-                  <p>Private consumption stabilized, supported by an expanding digital retail base processing ₹117B Transactions.</p>
+                <div class="ed-icon-container">
+                  <!-- Globe Icon (SVG) -->
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
                 </div>
-              </div>
-              <div class="editorial-item">
-                <span class="ed-icon">💵</span>
                 <div class="ed-info">
-                  <h3>Direct Tax Boost</h3>
-                  <p>Corporate and income tax collections set records, showing a robust formalization of the national economy.</p>
+                  <h3>Global Demographics Shift</h3>
+                  <p>With China's population entering contraction, India represents the primary growth engine for global labor markets and consumer bases.</p>
                 </div>
               </div>
             </div>
@@ -221,66 +284,66 @@
         </div>
       </section>
 
-      <!-- ================= SLIDE 3: PROFIT & LOSS ================= -->
-      <section class="presentation-slide" id="slide-profit-loss">
+      <!-- ================= SLIDE 3: DECELERATION ================= -->
+      <section class="presentation-slide" id="slide-deceleration">
         <div class="slide-header">
-          <span class="slide-meta">Fiscal Income vs. Outflow</span>
-          <h1 class="slide-title">National Account Profit & Loss</h1>
-          <p class="slide-desc">A comparative balance sheet of major surpluses (profits) and structural liabilities (losses/outflows) in India's finances last year.</p>
+          <span class="slide-meta">The Deceleration Paradox</span>
+          <h1 class="slide-title">Rapid Decline in Growth Rate</h1>
+          <p class="slide-desc">While total numbers expand, the *rate* of growth is falling rapidly. India's population growth is decelerating towards stabilization.</p>
         </div>
 
         <div class="chart-split-layout">
           <!-- Glass Chart Card -->
           <div class="glass-card chart-container">
-            <h2>Budget Category Breakdown (₹ Lakh Cr)</h2>
-            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px;">Green bars indicate revenues/surpluses; red bars indicate spending deficits.</p>
+            <h2>Annual Growth Rate (%)</h2>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px;">Horizontal bars illustrate the decelerating annual growth percentages.</p>
             <div class="bar-chart-y-axis">
               <!-- Bar Item 1 -->
               <div class="bar-chart-row">
-                <span class="bar-label">GST Collection</span>
+                <span class="bar-label">2016 (Annual Growth Rate)</span>
                 <div class="bar-wrapper">
-                  <div class="bar bar-gain animated-bar" data-width="85%" style="width: 0%;"></div>
-                  <span class="bar-value-text">₹20.1 Cr</span>
+                  <div class="bar bar-loss animated-bar" data-width="90%" style="width: 0%;"></div>
+                  <span class="bar-value-text">1.10%</span>
                 </div>
               </div>
               <!-- Bar Item 2 -->
               <div class="bar-chart-row">
-                <span class="bar-label">Direct Taxes</span>
+                <span class="bar-label">2018 (Annual Growth Rate)</span>
                 <div class="bar-wrapper">
-                  <div class="bar bar-gain animated-bar" data-width="75%" style="width: 0%;"></div>
-                  <span class="bar-value-text">₹19.5 Cr</span>
+                  <div class="bar bar-loss animated-bar" data-width="84%" style="width: 0%;"></div>
+                  <span class="bar-value-text">1.04%</span>
                 </div>
               </div>
               <!-- Bar Item 3 -->
               <div class="bar-chart-row">
-                <span class="bar-label">Services Exports</span>
+                <span class="bar-label">2020 (Annual Growth Rate)</span>
                 <div class="bar-wrapper">
-                  <div class="bar bar-gain animated-bar" data-width="65%" style="width: 0%;"></div>
-                  <span class="bar-value-text">₹15.8 Cr</span>
+                  <div class="bar bar-loss animated-bar" data-width="75%" style="width: 0%;"></div>
+                  <span class="bar-value-text">0.96%</span>
                 </div>
               </div>
               <!-- Bar Item 4 -->
               <div class="bar-chart-row">
-                <span class="bar-label">Crude Oil Imports</span>
+                <span class="bar-label">2022 (Annual Growth Rate)</span>
                 <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="55%" style="width: 0%;"></div>
-                  <span class="bar-value-text">-₹11.2 Cr</span>
+                  <div class="bar bar-loss animated-bar" data-width="66%" style="width: 0%;"></div>
+                  <span class="bar-value-text">0.88%</span>
                 </div>
               </div>
               <!-- Bar Item 5 -->
               <div class="bar-chart-row">
-                <span class="bar-label">Interest Payments</span>
+                <span class="bar-label">2024 (Annual Growth Rate)</span>
                 <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="48%" style="width: 0%;"></div>
-                  <span class="bar-value-text">-₹10.5 Cr</span>
+                  <div class="bar bar-loss animated-bar" data-width="60%" style="width: 0%;"></div>
+                  <span class="bar-value-text">0.83%</span>
                 </div>
               </div>
               <!-- Bar Item 6 -->
               <div class="bar-chart-row">
-                <span class="bar-label">Defense & Subsidies</span>
+                <span class="bar-label">2026 (Annual Growth Rate)</span>
                 <div class="bar-wrapper">
-                  <div class="bar bar-loss animated-bar" data-width="40%" style="width: 0%;"></div>
-                  <span class="bar-value-text">-₹8.9 Cr</span>
+                  <div class="bar bar-loss animated-bar" data-width="57%" style="width: 0%;"></div>
+                  <span class="bar-value-text">0.81%</span>
                 </div>
               </div>
             </div>
@@ -288,88 +351,87 @@
 
           <!-- Glass Editorial Card -->
           <div class="glass-card stats-explanation-card">
-            <h2>Surplus & Deficit Highlights</h2>
+            <h2>Fertility and Deceleration Analysis</h2>
             <hr class="card-hr">
             <div class="ledger-analysis">
               <div class="ledger-block gain-block">
-                <span class="ledger-badge-gain">Net Profit Win</span>
-                <h3>Tax-to-GDP Ratio Surges</h3>
-                <p>Tax compliance drives direct tax collections. Average monthly GST hit ₹1.7 Lakh Crore, providing massive state capital.</p>
+                <div class="ledger-badge-gain" style="background-color: rgba(39, 201, 63, 0.15); color: #27c93f;">TFR Transition</div>
+                <h3>Fertility Rate Drops Below Replacement</h3>
+                <p>Urbanization, rising education levels for women, and access to healthcare have driven the Total Fertility Rate (TFR) down to 2.0, below the replacement benchmark of 2.1.</p>
               </div>
               <div class="ledger-block loss-block">
-                <span class="ledger-badge-loss">Structural Drain</span>
-                <h3>Energy Import Exposure</h3>
-                <p>Crude and petrochemical imports constitute the largest single currency outflow. Domestic electrification aims to compress this loss.</p>
+                <div class="ledger-badge-loss" style="background-color: rgba(255, 153, 51, 0.15); color: #ff9933;">Future Projection</div>
+                <h3>Population Stabilization Horizon</h3>
+                <p>Demographic estimates suggest India's total population will peak at roughly 1.7 Billion around 2060, after which it will enter a gradual structural contraction.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= SLIDE 4: SECTORS ================= -->
-      <section class="presentation-slide" id="slide-sectors">
+      <!-- ================= SLIDE 4: DEMOGRAPHICS ================= -->
+      <section class="presentation-slide" id="slide-demographics">
         <div class="slide-header">
-          <span class="slide-meta">Structural Sector Shares</span>
-          <h1 class="slide-title">Sector Composition of GDP</h1>
-          <p class="slide-desc">The economic pillars supporting the country's GDP output. Click on each sector to view its performance, employment, and fiscal impact.</p>
+          <span class="slide-meta">Age Bracket Distribution</span>
+          <h1 class="slide-title">The Demographic Dividend (2026)</h1>
+          <p class="slide-desc">India holds one of the youngest populations globally. Click each age cohort to understand its size, economic impact, and future challenges.</p>
         </div>
 
         <div class="interactive-grid-sectors">
-          <!-- Sector 1: Services -->
-          <div class="glass-card sector-card active-sector-card" data-sector="services" data-color="#007aff">
-            <div class="sector-badge" style="background-color: #007aff;">54% Share</div>
-            <h2>Services Sector</h2>
-            <p class="sector-tag">The dominant growth engine</p>
+          <!-- Cohort 1: Youth -->
+          <div class="glass-card sector-card" data-sector="youth" data-color="#ff9933">
+            <div class="sector-badge" style="background-color: #ff9933;">25% Share</div>
+            <h2>Youth Cohort</h2>
+            <p class="sector-tag">Ages 0 to 14 years</p>
             <div class="sector-radial-container">
-              <!-- Visual mini progress ring -->
               <svg viewBox="0 0 36 36" class="circular-chart-svg">
                 <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
-                <path class="circle" stroke="#007aff" stroke-width="2.5" stroke-dasharray="54, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
-                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">54%</text>
+                <path class="circle" stroke="#ff9933" stroke-width="2.5" stroke-dasharray="25, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
+                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">25%</text>
               </svg>
             </div>
           </div>
 
-          <!-- Sector 2: Manufacturing -->
-          <div class="glass-card sector-card" data-sector="manufacturing" data-color="#bc00dd">
-            <div class="sector-badge" style="background-color: #bc00dd;">28% Share</div>
-            <h2>Manufacturing & Industry</h2>
-            <p class="sector-tag">Scale-up and industrialization</p>
+          <!-- Cohort 2: Working Age -->
+          <div class="glass-card sector-card active-sector-card" data-sector="working" data-color="#00f2fe">
+            <div class="sector-badge" style="background-color: #00f2fe; color: #12141a;">68% Share</div>
+            <h2>Working Age Base</h2>
+            <p class="sector-tag">Ages 15 to 64 years</p>
             <div class="sector-radial-container">
               <svg viewBox="0 0 36 36" class="circular-chart-svg">
                 <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
-                <path class="circle" stroke="#bc00dd" stroke-width="2.5" stroke-dasharray="28, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
-                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">28%</text>
+                <path class="circle" stroke="#00f2fe" stroke-width="2.5" stroke-dasharray="68, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
+                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">68%</text>
               </svg>
             </div>
           </div>
 
-          <!-- Sector 3: Agriculture -->
-          <div class="glass-card sector-card" data-sector="agriculture" data-color="#27c93f">
-            <div class="sector-badge" style="background-color: #27c93f;">18% Share</div>
-            <h2>Agriculture & Allied</h2>
-            <p class="sector-tag">Crucial employment bedrock</p>
+          <!-- Cohort 3: Seniors -->
+          <div class="glass-card sector-card" data-sector="seniors" data-color="#7028e4">
+            <div class="sector-badge" style="background-color: #7028e4;">7% Share</div>
+            <h2>Senior Cohort</h2>
+            <p class="sector-tag">Ages 65 years & above</p>
             <div class="sector-radial-container">
               <svg viewBox="0 0 36 36" class="circular-chart-svg">
                 <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
-                <path class="circle" stroke="#27c93f" stroke-width="2.5" stroke-dasharray="18, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
-                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">18%</text>
+                <path class="circle" stroke="#7028e4" stroke-width="2.5" stroke-dasharray="7, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round"/>
+                <text x="18" y="20.35" class="circle-text" fill="var(--text-primary)" font-size="8" font-weight="700" text-anchor="middle">7%</text>
               </svg>
             </div>
           </div>
         </div>
 
-        <!-- Dynamic Details Card updating based on selected sector card above -->
+        <!-- Dynamic Details Card -->
         <div class="glass-card details-display-container" id="sector-details-pane">
           <div class="details-layout-header">
             <div class="details-left">
-              <span class="sector-detail-dot" style="background-color: #007aff;"></span>
-              <h2 id="detail-sector-name">Services Sector Analysis</h2>
+              <span class="sector-detail-dot" style="background-color: #00f2fe;"></span>
+              <h2 id="detail-sector-name">Working Age Base Analysis</h2>
             </div>
-            <span class="details-right-growth" id="detail-sector-growth">+7.9% Growth YoY</span>
+            <span class="details-right-growth" id="detail-sector-growth" style="color: #00f2fe;">~970 Million People</span>
           </div>
           <hr class="card-hr">
-          <p class="details-main-body" id="detail-sector-desc">The services sector remains India's core global competitive advantage, comprising IT services, software development, consulting, financial services, and telecommunications. It brings in significant foreign currency profits through tech consulting exports, which reached $340 Billion last year.</p>
+          <p class="details-main-body" id="detail-sector-desc">Comprising nearly 68% of the country, India's working-age demographic (15–64) represents one of the largest talent and consumer pools globally. This demographic window offers a unique opportunity for industrial expansion, manufacturing growth, and digital services exports, provided employment scaling keeps pace.</p>
         </div>
       </section>
 
@@ -378,11 +440,11 @@
     <!-- Glass Footer -->
     <footer id="glass-footer">
       <div class="footer-content">
-        <p>&copy; 2026 India Fiscal Report Showcase. Designed by Antigravity. Ambient interactive infographics simulation.</p>
+        <p>&copy; 2026 India Demographics Report Showcase. Designed by Antigravity under absolute glassmorphism design specifications. All rights reserved.</p>
       </div>
     </footer>
   </div>
 
-  <script src="script.js?v=1.2.0"></script>
+  <script src="script.js?v=1.3.0"></script>
 </body>
 </html>
