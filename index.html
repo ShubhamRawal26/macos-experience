@@ -3,515 +3,527 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>macOS Experience</title>
+  <title>Apple Glassmorphism Experience</title>
   <!-- SEO Best Practices -->
-  <meta name="description" content="An interactive, high-fidelity macOS desktop replica featuring responsive windows, real-time widgets, a dynamic dock, terminal, text editor, finder, and settings.">
-  <!-- Google Fonts for Apple-like Typography -->
+  <meta name="description" content="A premium luxury showcase of Apple products featuring a state-of-the-art Glassmorphism design system, smooth motion graphics, responsive configurators, and an interactive shopping cart.">
+  <!-- Google Fonts for Apple Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="light-mode">
-  <div id="desktop-container">
-    <!-- Top Menu Bar -->
-    <header id="menu-bar">
-      <div class="menu-left">
-        <div class="menu-item apple-menu" id="menu-apple">
-          <svg viewBox="0 0 170 170" width="16" height="16" fill="currentColor">
+<body class="dark-glass-mode">
+  <!-- Ambient Shifting Mesh Gradient Blobs -->
+  <div class="ambient-glow">
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-pink"></div>
+  </div>
+
+  <div id="app-container">
+    <!-- Floating Glass Navigation Bar -->
+    <nav id="glass-navbar">
+      <div class="nav-content">
+        <a href="#" class="nav-logo" id="nav-logo-apple">
+          <svg viewBox="0 0 170 170" width="18" height="18" fill="currentColor">
             <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.37.13-9.13-1.9-14.3-6.08-3.48-2.82-7.37-7.46-11.68-13.93-7.98-11.9-14-25.72-18.06-41.48-4.06-15.76-6.1-30.01-6.1-42.77 0-16.21 3.75-29.24 11.25-39.11 7.5-9.87 17.02-14.88 28.56-15.02 5.58 0 11.58 1.62 18.02 4.88 6.44 3.24 10.47 4.87 12.09 4.87 1.36 0 5.66-1.74 12.89-5.23 7.24-3.48 13.5-5.06 18.79-4.73 14.54.97 25.68 6.43 33.44 16.37-11.51 6.97-17.15 16.83-16.92 29.6 0 10.42 3.82 19.14 11.45 26.16 7.64 7.02 17.15 10.86 28.53 11.52-2.14 6.33-4.79 12.51-7.95 18.53zm-32.96-104.9c0-8.32 2.92-15.79 8.76-22.42 5.83-6.62 12.9-10.26 21.2-10.93.13 1.01.2 1.88.2 2.62 0 7.87-3.01 15.24-9.05 22.12-6.03 6.88-13.25 10.74-21.65 11.6-.26-1-.46-2-.46-3.01z"/>
           </svg>
-          <div class="dropdown-menu">
-            <a href="#" class="menu-action" data-action="about">About This Mac</a>
-            <hr>
-            <a href="#" class="menu-action" data-action="settings">System Settings...</a>
-            <hr>
-            <a href="#" class="menu-action" data-action="restart">Restart...</a>
-            <a href="#" class="menu-action" data-action="shutdown">Shut Down...</a>
-          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#" class="nav-tab active-tab" data-product="macbook">Mac</a>
+          <a href="#" class="nav-tab" data-product="iphone">iPhone</a>
+          <a href="#" class="nav-tab" data-product="ipad">iPad</a>
+          <a href="#" class="nav-tab" data-product="watch">Watch</a>
         </div>
-        <div class="menu-item active-app-name" id="menu-app-name">Finder</div>
-        <div class="menu-item app-menu-options" id="menu-file">
-          File
-          <div class="dropdown-menu">
-            <a href="#" class="menu-action" data-action="new-file">New Window</a>
-            <a href="#" class="menu-action" data-action="close-window">Close Window</a>
-          </div>
-        </div>
-        <div class="menu-item app-menu-options" id="menu-edit">
-          Edit
-          <div class="dropdown-menu">
-            <a href="#">Undo</a>
-            <a href="#">Redo</a>
-            <hr>
-            <a href="#">Cut</a>
-            <a href="#">Copy</a>
-            <a href="#">Paste</a>
-          </div>
-        </div>
-        <div class="menu-item app-menu-options" id="menu-view">View</div>
-        <div class="menu-item app-menu-options" id="menu-go">Go</div>
-        <div class="menu-item app-menu-options" id="menu-window">Window</div>
-        <div class="menu-item app-menu-options" id="menu-help">Help</div>
-      </div>
-      
-      <div class="menu-right">
-        <!-- Wi-Fi Icon -->
-        <div class="menu-icon" id="menu-wifi">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M12 21a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM4.8 11.2a10.1 10.1 0 0 1 14.4 0l-1.4 1.4a8.1 8.1 0 0 0-11.6 0zm-2.8-2.8a14.1 14.1 0 0 1 20 0l-1.4 1.4a12.1 12.1 0 0 0-17.2 0zm5.6 5.6a6.1 6.1 0 0 1 8.8 0l-1.4 1.4a4.1 4.1 0 0 0-6 0z"/>
-          </svg>
-        </div>
-        <!-- Battery Icon -->
-        <div class="menu-icon" id="menu-battery">
-          <span style="font-size: 11px; font-weight: 500; margin-right: 4px;">100%</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path d="M16 9H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zm3 2h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-1v-3z"/>
-          </svg>
-        </div>
-        <!-- Control Center Toggle -->
-        <div class="menu-icon" id="control-center-toggle">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M6 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm16-12H10a1 1 0 1 1 0-2h12a1 1 0 1 1 0 2zm0 6H10a1 1 0 1 1 0-2h12a1 1 0 1 1 0 2zm0 6H10a1 1 0 1 1 0-2h12a1 1 0 1 1 0 2z"/>
-          </svg>
-        </div>
-        <!-- Date / Time -->
-        <div class="menu-item" id="menu-clock">Fri Jul 10 12:30 PM</div>
-      </div>
-    </header>
-
-    <!-- Control Center Panel Overlay -->
-    <div id="control-center-panel" class="hidden-panel">
-      <div class="cc-row">
-        <div class="cc-tile cc-double">
-          <div class="cc-subtile" id="cc-wifi-btn">
-            <div class="cc-icon active">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 21a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM4.8 11.2a10.1 10.1 0 0 1 14.4 0l-1.4 1.4a8.1 8.1 0 0 0-11.6 0zm-2.8-2.8a14.1 14.1 0 0 1 20 0l-1.4 1.4a12.1 12.1 0 0 0-17.2 0z"/></svg>
-            </div>
-            <div class="cc-text">
-              <span class="cc-title">Wi-Fi</span>
-              <span class="cc-desc">HomeNetwork</span>
-            </div>
-          </div>
-          <div class="cc-subtile" id="cc-bluetooth-btn">
-            <div class="cc-icon active">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.7 7.7L12 2v7.8L7.7 5.5l-1.4 1.4L10.6 11l-4.3 4.1 1.4 1.4L12 12.2V22l5.7-5.7-4.3-4.3 4.3-4.3zm-3.7-2.8l2.3 2.3-2.3 2.3V4.9zm0 11.4l2.3-2.3-2.3-2.3v4.6z"/></svg>
-            </div>
-            <div class="cc-text">
-              <span class="cc-title">Bluetooth</span>
-              <span class="cc-desc">On</span>
-            </div>
-          </div>
-        </div>
-        <div class="cc-tile cc-single" id="cc-theme-toggle">
-          <div class="cc-icon">
+        <div class="nav-actions">
+          <!-- Control Center Switcher -->
+          <div class="nav-icon" id="cc-toggle" title="Control Center">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.4A6.75 6.75 0 0 1 12.4 3.4a10.2 10.2 0 0 0-.4-.4z"/>
+              <path d="M6 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm16-12H10a1 1 0 1 1 0-2h12a1 1 0 1 1 0 2zm0 6H10a1 1 0 1 1 0-2h12a1 1 0 1 1 0 2zm0 6H10a1 1 0 1 1 0-2h12a1 1 0 1 1 0 2z"/>
             </svg>
           </div>
-          <div class="cc-text-center">Dark Mode</div>
+          <!-- Shopping Bag -->
+          <div class="nav-icon" id="cart-toggle" title="Shopping Bag">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/>
+            </svg>
+            <span id="cart-count">0</span>
+          </div>
         </div>
       </div>
-      <div class="cc-tile cc-slider-container">
-        <label>Display</label>
-        <div class="slider-wrapper">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.9 4.5a1 1 0 1 0-1.4 1.4l1.4 1.4A1 1 0 0 0 7.3 5.9L5.9 4.5zm10.8 10.8a1 1 0 1 0-1.4 1.4l1.4 1.4a1 1 0 0 0 1.4-1.4l-1.4-1.4zM5.9 19.5l1.4-1.4a1 1 0 0 0-1.4-1.4l-1.4 1.4a1 1 0 0 0 1.4 1.4zm12.2-15a1 1 0 0 0-1.4 0l-1.4 1.4a1 1 0 0 0 1.4 1.4l1.4-1.4a1 1 0 0 0 0-1.4z"/></svg>
-          <input type="range" id="brightness-slider" min="30" max="100" value="100">
-        </div>
-      </div>
-      <div class="cc-tile cc-slider-container">
-        <label>Sound</label>
-        <div class="slider-wrapper">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 1.77L6.43 9H2v6h4.43L11 19V5z"/></svg>
-          <input type="range" id="volume-slider" min="0" max="100" value="80">
-        </div>
-      </div>
-      <div class="cc-now-playing">
-        <div class="music-art"></div>
-        <div class="music-info">
-          <span class="music-title">MacBook Pro Pro</span>
-          <span class="music-artist">Antigravity Design</span>
-        </div>
-        <div class="music-controls">
-          <button id="music-play-btn">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </nav>
+
+    <!-- Control Center Panel Widget Overlay -->
+    <div id="control-center-panel" class="hidden-cc">
+      <div class="cc-header">Control Center</div>
+      <hr class="cc-hr">
+      <div class="cc-section">
+        <span class="cc-section-title">Theme Selector</span>
+        <div class="cc-theme-switcher">
+          <button class="cc-theme-btn" id="theme-light-btn">
+            <span class="theme-dot light-dot"></span> Light Frost
+          </button>
+          <button class="cc-theme-btn active" id="theme-dark-btn">
+            <span class="theme-dot dark-dot"></span> Space Obsidian
           </button>
         </div>
       </div>
+      <div class="cc-section">
+        <label for="blur-slider">Backdrop Blur: <span id="blur-value">25px</span></label>
+        <input type="range" id="blur-slider" min="5" max="40" value="25">
+      </div>
+      <div class="cc-section">
+        <label for="brightness-slider">Ambient Glow Brightness</label>
+        <input type="range" id="brightness-slider" min="10" max="100" value="80">
+      </div>
     </div>
 
-    <!-- Desktop Workspace Area -->
-    <main id="desktop-area">
-      <!-- Desktop Shortcuts -->
-      <div class="desktop-shortcut" data-app="finder" style="top: 30px; right: 20px;">
-        <div class="shortcut-icon icon-finder-large"></div>
-        <span class="shortcut-label">Macintosh HD</span>
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div id="cart-drawer" class="closed">
+      <div class="cart-header">
+        <h2>Your Bag</h2>
+        <button id="cart-close-btn">&times;</button>
       </div>
-      <div class="desktop-shortcut" data-app="textedit" style="top: 130px; right: 20px;">
-        <div class="shortcut-icon icon-textedit-large"></div>
-        <span class="shortcut-label">Notes.txt</span>
+      <div class="cart-body" id="cart-items-container">
+        <!-- Rendered cart items -->
+        <div class="empty-cart-message">Your Bag is empty.</div>
       </div>
-
-      <!-- ================= APPLICATIONS WINDOWS ================= -->
-
-      <!-- FINDER WINDOW -->
-      <div class="window hidden" id="window-finder" style="width: 620px; height: 420px; top: 15%; left: 15%;">
-        <div class="window-header">
-          <div class="window-controls">
-            <button class="win-btn close" data-window="window-finder" title="Close"></button>
-            <button class="win-btn minimize" data-window="window-finder" title="Minimize"></button>
-            <button class="win-btn maximize" data-window="window-finder" title="Zoom"></button>
-          </div>
-          <div class="window-title">Finder</div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
         </div>
-        <div class="window-body finder-body">
-          <aside class="finder-sidebar">
-            <div class="sidebar-section">
-              <h3>Favorites</h3>
-              <ul>
-                <li class="sidebar-item active" data-folder="desktop">
-                  <span class="sidebar-icon">🖥️</span> Desktop
-                </li>
-                <li class="sidebar-item" data-folder="documents">
-                  <span class="sidebar-icon">📂</span> Documents
-                </li>
-                <li class="sidebar-item" data-folder="downloads">
-                  <span class="sidebar-icon">📥</span> Downloads
-                </li>
-              </ul>
-            </div>
-            <div class="sidebar-section">
-              <h3>Locations</h3>
-              <ul>
-                <li class="sidebar-item" data-folder="mac-hd">
-                  <span class="sidebar-icon">💽</span> Macintosh HD
-                </li>
-              </ul>
-            </div>
-          </aside>
-          <div class="finder-content">
-            <div class="finder-toolbar">
-              <button class="toolbar-btn back-btn" disabled>&larr;</button>
-              <button class="toolbar-btn forward-btn" disabled>&rarr;</button>
-              <span class="current-path">Desktop</span>
-            </div>
-            <div class="finder-files" id="finder-file-grid">
-              <!-- Files render dynamically -->
-            </div>
-          </div>
-        </div>
-        <!-- Resize Handles -->
-        <div class="resize-handle n"></div><div class="resize-handle e"></div>
-        <div class="resize-handle s"></div><div class="resize-handle w"></div>
-        <div class="resize-handle ne"></div><div class="resize-handle se"></div>
-        <div class="resize-handle sw"></div><div class="resize-handle nw"></div>
+        <button class="glass-btn checkout-btn" id="checkout-action">Check Out with Apple Pay</button>
       </div>
+    </div>
 
-      <!-- SAFARI WINDOW -->
-      <div class="window hidden" id="window-safari" style="width: 800px; height: 500px; top: 10%; left: 20%;">
-        <div class="window-header">
-          <div class="window-controls">
-            <button class="win-btn close" data-window="window-safari" title="Close"></button>
-            <button class="win-btn minimize" data-window="window-safari" title="Minimize"></button>
-            <button class="win-btn maximize" data-window="window-safari" title="Zoom"></button>
-          </div>
-          <div class="window-title">Safari</div>
+    <!-- MAIN INTERACTIVE DISPLAY PORTAL -->
+    <main id="showcase-portal">
+
+      <!-- ================= PRODUCT 1: MACBOOK PRO ================= -->
+      <section class="product-showcase-pane active-pane" id="pane-macbook">
+        <div class="hero-header">
+          <span class="sub-heading">MacBook Pro</span>
+          <h1 class="main-heading">Mind-blowing. Head-turning.</h1>
+          <p class="tagline">Now with the Apple M3 family of chips, rendering extreme hardware capabilities.</p>
         </div>
-        <div class="window-body safari-body">
-          <div class="safari-bar">
-            <div class="safari-nav">
-              <button class="safari-nav-btn" id="safari-back">&larr;</button>
-              <button class="safari-nav-btn" id="safari-forward">&rarr;</button>
+
+        <div class="interactive-grid">
+          <!-- Glass Product Display Widget -->
+          <div class="glass-card display-card">
+            <div class="canvas-3d-wrapper">
+              <!-- Animated custom SVG laptop representation with screen glow -->
+              <svg viewBox="0 0 400 300" class="macbook-svg-glow">
+                <!-- Screen Glow -->
+                <circle cx="200" cy="110" r="100" fill="var(--product-glow)" opacity="0.3" filter="blur(20px)" class="glow-circle"></circle>
+                <!-- Display Frame -->
+                <rect x="70" y="30" width="260" height="160" rx="10" fill="#080808" stroke="#1d1d1f" stroke-width="2"/>
+                <!-- Inner Screen -->
+                <rect x="76" y="36" width="248" height="148" rx="6" fill="#121212"/>
+                <!-- Shifting abstract display wallpaper -->
+                <rect x="80" y="40" width="240" height="140" rx="4" class="screen-wallpaper" fill="url(#mac-wp)"/>
+                <!-- Camera Notch -->
+                <rect x="185" y="30" width="30" height="8" rx="4" fill="#080808"/>
+                <!-- Base connector -->
+                <rect x="175" y="190" width="50" height="8" fill="#555"/>
+                <!-- Base Chassis -->
+                <path d="M30 198h340l10 12c0 4-4 8-8 8H38c-4 0-8-4-8-8z" fill="#3a3a3c" stroke="#1d1d1f" stroke-width="1"/>
+                <!-- Opening Groove -->
+                <rect x="180" y="198" width="40" height="4" rx="2" fill="#1c1c1e"/>
+                <!-- Base feet -->
+                <rect x="50" y="218" width="25" height="2" rx="1" fill="#121212"/>
+                <rect x="325" y="218" width="25" height="2" rx="1" fill="#121212"/>
+
+                <defs>
+                  <linearGradient id="mac-wp" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff377f"/>
+                    <stop offset="50%" stop-color="#a259ff"/>
+                    <stop offset="100%" stop-color="#007aff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
             </div>
-            <div class="safari-search">
-              <input type="text" id="safari-url" value="https://google.com">
+            <div class="color-badge-row">
+              <span class="color-info-text">Finish: Space Black</span>
             </div>
           </div>
-          <div class="safari-viewport" id="safari-content">
-            <!-- Dynamic web mockup or iframe -->
-            <div class="safari-homepage">
-              <div class="safari-hero">
-                <h1>Safari</h1>
-                <p>Explore the web beautifully</p>
-              </div>
-              <div class="safari-shortcuts">
-                <a href="#" class="safari-shortcut-item" data-url="https://google.com">
-                  <div class="shortcut-logo google-logo">G</div>
-                  <span>Google</span>
-                </a>
-                <a href="#" class="safari-shortcut-item" data-url="https://github.com">
-                  <div class="shortcut-logo github-logo">Git</div>
-                  <span>GitHub</span>
-                </a>
-                <a href="#" class="safari-shortcut-item" data-url="https://wikipedia.org">
-                  <div class="shortcut-logo wiki-logo">W</div>
-                  <span>Wikipedia</span>
-                </a>
-                <a href="#" class="safari-shortcut-item" data-url="https://apple.com">
-                  <div class="shortcut-logo apple-logo"></div>
-                  <span>Apple</span>
-                </a>
-              </div>
-              <div class="safari-search-box">
-                <input type="text" id="safari-home-search" placeholder="Search or enter website name">
+
+          <!-- Glass Configurator Widget -->
+          <div class="glass-card config-card">
+            <h2>Configure your MacBook Pro</h2>
+            
+            <div class="config-section">
+              <span class="config-label">1. Choose Finish</span>
+              <div class="swatches-row" id="macbook-colors">
+                <div class="swatch active-swatch" data-color="space-black" data-hex="#2c2d30" title="Space Black" style="background-color: #2c2d30;"></div>
+                <div class="swatch" data-color="silver" data-hex="#e3e4e5" title="Silver" style="background-color: #e3e4e5;"></div>
               </div>
             </div>
-          </div>
-        </div>
-        <!-- Resize Handles -->
-        <div class="resize-handle n"></div><div class="resize-handle e"></div>
-        <div class="resize-handle s"></div><div class="resize-handle w"></div>
-        <div class="resize-handle ne"></div><div class="resize-handle se"></div>
-        <div class="resize-handle sw"></div><div class="resize-handle nw"></div>
-      </div>
 
-      <!-- TERMINAL WINDOW -->
-      <div class="window hidden" id="window-terminal" style="width: 600px; height: 380px; top: 20%; left: 30%;">
-        <div class="window-header">
-          <div class="window-controls">
-            <button class="win-btn close" data-window="window-terminal" title="Close"></button>
-            <button class="win-btn minimize" data-window="window-terminal" title="Minimize"></button>
-            <button class="win-btn maximize" data-window="window-terminal" title="Zoom"></button>
-          </div>
-          <div class="window-title">Terminal - bash - 80x24</div>
-        </div>
-        <div class="window-body terminal-body">
-          <div class="terminal-content" id="terminal-output">
-            <div>Last login: Fri Jul 10 12:30:11 on ttys001</div>
-            <div>Welcome to macOS Terminal replica. Type 'help' to see list of commands.</div>
-            <br>
-          </div>
-          <div class="terminal-input-line">
-            <span class="terminal-prompt">macbook-pro:~ user$</span>
-            <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
-          </div>
-        </div>
-        <!-- Resize Handles -->
-        <div class="resize-handle n"></div><div class="resize-handle e"></div>
-        <div class="resize-handle s"></div><div class="resize-handle w"></div>
-        <div class="resize-handle ne"></div><div class="resize-handle se"></div>
-        <div class="resize-handle sw"></div><div class="resize-handle nw"></div>
-      </div>
-
-      <!-- CALCULATOR WINDOW -->
-      <div class="window hidden" id="window-calculator" style="width: 240px; height: 340px; top: 25%; left: 45%; min-width: 240px; min-height: 340px;">
-        <div class="window-header">
-          <div class="window-controls">
-            <button class="win-btn close" data-window="window-calculator" title="Close"></button>
-            <button class="win-btn minimize" data-window="window-calculator" title="Minimize"></button>
-            <button class="win-btn maximize" data-window="window-calculator" title="Zoom" disabled></button>
-          </div>
-          <div class="window-title">Calculator</div>
-        </div>
-        <div class="window-body calculator-body">
-          <div class="calc-display" id="calc-screen">0</div>
-          <div class="calc-keys">
-            <button class="calc-key calc-action" data-val="C">AC</button>
-            <button class="calc-key calc-action" data-val="+/-">&plusmn;</button>
-            <button class="calc-key calc-action" data-val="%">%</button>
-            <button class="calc-key calc-op" data-val="/">&divide;</button>
-
-            <button class="calc-key" data-val="7">7</button>
-            <button class="calc-key" data-val="8">8</button>
-            <button class="calc-key" data-val="9">9</button>
-            <button class="calc-key calc-op" data-val="*">&times;</button>
-
-            <button class="calc-key" data-val="4">4</button>
-            <button class="calc-key" data-val="5">5</button>
-            <button class="calc-key" data-val="6">6</button>
-            <button class="calc-key calc-op" data-val="-">&minus;</button>
-
-            <button class="calc-key" data-val="1">1</button>
-            <button class="calc-key" data-val="2">2</button>
-            <button class="calc-key" data-val="3">3</button>
-            <button class="calc-key calc-op" data-val="+">+</button>
-
-            <button class="calc-key calc-zero" data-val="0">0</button>
-            <button class="calc-key" data-val=".">.</button>
-            <button class="calc-key calc-op calc-eq" data-val="=">=</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- TEXTEDIT WINDOW -->
-      <div class="window hidden" id="window-textedit" style="width: 500px; height: 400px; top: 12%; left: 35%;">
-        <div class="window-header">
-          <div class="window-controls">
-            <button class="win-btn close" data-window="window-textedit" title="Close"></button>
-            <button class="win-btn minimize" data-window="window-textedit" title="Minimize"></button>
-            <button class="win-btn maximize" data-window="window-textedit" title="Zoom"></button>
-          </div>
-          <div class="window-title" id="textedit-title">Untitled.txt</div>
-        </div>
-        <div class="window-body textedit-body">
-          <div class="textedit-toolbar">
-            <input type="text" id="textedit-filename" value="Untitled.txt" placeholder="Filename">
-            <button class="textedit-btn" id="textedit-save">Save to Finder</button>
-          </div>
-          <textarea id="textedit-area" placeholder="Start typing your thoughts..."></textarea>
-        </div>
-        <!-- Resize Handles -->
-        <div class="resize-handle n"></div><div class="resize-handle e"></div>
-        <div class="resize-handle s"></div><div class="resize-handle w"></div>
-        <div class="resize-handle ne"></div><div class="resize-handle se"></div>
-        <div class="resize-handle sw"></div><div class="resize-handle nw"></div>
-      </div>
-
-      <!-- SYSTEM SETTINGS WINDOW -->
-      <div class="window hidden" id="window-settings" style="width: 650px; height: 450px; top: 8%; left: 22%;">
-        <div class="window-header">
-          <div class="window-controls">
-            <button class="win-btn close" data-window="window-settings" title="Close"></button>
-            <button class="win-btn minimize" data-window="window-settings" title="Minimize"></button>
-            <button class="win-btn maximize" data-window="window-settings" title="Zoom"></button>
-          </div>
-          <div class="window-title">System Settings</div>
-        </div>
-        <div class="window-body settings-body">
-          <aside class="settings-sidebar">
-            <ul>
-              <li class="settings-nav-item active" data-pane="wallpaper">Wallpaper</li>
-              <li class="settings-nav-item" data-pane="appearance">Appearance</li>
-              <li class="settings-nav-item" data-pane="about-sys">About This Mac</li>
-            </ul>
-          </aside>
-          <div class="settings-content">
-            <!-- WALLPAPER SETTINGS -->
-            <div class="settings-pane active" id="pane-wallpaper">
-              <h2>Desktop Wallpaper</h2>
-              <p>Choose a background color or premium macOS fluid gradient.</p>
-              <div class="wallpaper-grid">
-                <div class="wallpaper-card wp-default" data-wp="wp-default">
-                  <div class="wp-preview default-gradient"></div>
-                  <span>Sequoia Flow</span>
-                </div>
-                <div class="wallpaper-card wp-monterey" data-wp="wp-monterey">
-                  <div class="wp-preview monterey-gradient"></div>
-                  <span>Monterey</span>
-                </div>
-                <div class="wallpaper-card wp-aurora" data-wp="wp-aurora">
-                  <div class="wp-preview aurora-gradient"></div>
-                  <span>Aurora Light</span>
-                </div>
-                <div class="wallpaper-card wp-dark-abyss" data-wp="wp-dark-abyss">
-                  <div class="wp-preview abyss-gradient"></div>
-                  <span>Dark Abyss</span>
-                </div>
-              </div>
-            </div>
-            <!-- APPEARANCE SETTINGS -->
-            <div class="settings-pane" id="pane-appearance">
-              <h2>Appearance</h2>
-              <p>Customize the look and feel of your desktop environment.</p>
-              <div class="appearance-group">
-                <label>Theme</label>
-                <div class="theme-picker">
-                  <div class="theme-box light-box active" id="theme-light-select">
-                    <div class="theme-preview"></div>
-                    <span>Light</span>
+            <div class="config-section">
+              <span class="config-label">2. Select Chip</span>
+              <div class="options-column" id="macbook-chips">
+                <div class="option-row active-option" data-chip="m3-pro" data-price="0">
+                  <div class="option-details">
+                    <span class="option-name">Apple M3 Pro Chip</span>
+                    <span class="option-desc">12-core CPU, 18-core GPU</span>
                   </div>
-                  <div class="theme-box dark-box" id="theme-dark-select">
-                    <div class="theme-preview"></div>
-                    <span>Dark</span>
-                  </div>
+                  <span class="option-price-indicator">Included</span>
                 </div>
-              </div>
-              <hr>
-              <div class="appearance-group">
-                <label for="dock-size-input">Dock Size</label>
-                <input type="range" id="dock-size-input" min="40" max="80" value="60">
-              </div>
-              <div class="appearance-group">
-                <label for="dock-magnification-toggle">Dock Magnification</label>
-                <input type="checkbox" id="dock-magnification-toggle" checked>
+                <div class="option-row" data-chip="m3-max" data-price="1000">
+                  <div class="option-details">
+                    <span class="option-name">Apple M3 Max Chip</span>
+                    <span class="option-desc">16-core CPU, 40-core GPU</span>
+                  </div>
+                  <span class="option-price-indicator">+$1,000</span>
+                </div>
               </div>
             </div>
-            <!-- ABOUT THIS MAC -->
-            <div class="settings-pane" id="pane-about-sys">
-              <div class="about-mac-container">
-                <div class="about-mac-logo">
-                  <svg viewBox="0 0 170 170" width="80" height="80" fill="currentColor">
-                    <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.37.13-9.13-1.9-14.3-6.08-3.48-2.82-7.37-7.46-11.68-13.93-7.98-11.9-14-25.72-18.06-41.48-4.06-15.76-6.1-30.01-6.1-42.77 0-16.21 3.75-29.24 11.25-39.11 7.5-9.87 17.02-14.88 28.56-15.02 5.58 0 11.58 1.62 18.02 4.88 6.44 3.24 10.47 4.87 12.09 4.87 1.36 0 5.66-1.74 12.89-5.23 7.24-3.48 13.5-5.06 18.79-4.73 14.54.97 25.68 6.43 33.44 16.37-11.51 6.97-17.15 16.83-16.92 29.6 0 10.42 3.82 19.14 11.45 26.16 7.64 7.02 17.15 10.86 28.53 11.52-2.14 6.33-4.79 12.51-7.95 18.53zm-32.96-104.9c0-8.32 2.92-15.79 8.76-22.42 5.83-6.62 12.9-10.26 21.2-10.93.13 1.01.2 1.88.2 2.62 0 7.87-3.01 15.24-9.05 22.12-6.03 6.88-13.25 10.74-21.65 11.6-.26-1-.46-2-.46-3.01z"/>
-                  </svg>
-                </div>
-                <h2>macOS Sequoia</h2>
-                <p class="about-mac-subtitle">Version 15.0 (Beta)</p>
-                <div class="about-mac-specs">
-                  <div class="spec-row">
-                    <span class="spec-label">Chip</span>
-                    <span class="spec-value">Apple M3 Max</span>
-                  </div>
-                  <div class="spec-row">
-                    <span class="spec-label">Memory</span>
-                    <span class="spec-value">32 GB</span>
-                  </div>
-                  <div class="spec-row">
-                    <span class="spec-label">Graphics</span>
-                    <span class="spec-value">Integrated 30-Core GPU</span>
-                  </div>
-                  <div class="spec-row">
-                    <span class="spec-label">Serial Number</span>
-                    <span class="spec-value">AG983DJK981X</span>
-                  </div>
-                </div>
-                <div class="about-mac-footer">
-                  &trade; and &copy; 1983-2026 Apple Inc. All Rights Reserved.
-                </div>
+
+            <div class="config-section">
+              <span class="config-label">3. Unified Memory</span>
+              <div class="swatches-grid" id="macbook-memory">
+                <div class="grid-option active-option" data-memory="18gb" data-price="0">18GB</div>
+                <div class="grid-option" data-memory="36gb" data-price="400">36GB</div>
+                <div class="grid-option" data-memory="48gb" data-price="600">48GB</div>
               </div>
+            </div>
+
+            <div class="checkout-actions">
+              <div class="price-container">
+                <span class="price-label">Price</span>
+                <span class="price-amount" id="macbook-price">$1,999.00</span>
+              </div>
+              <button class="glass-btn primary-btn add-to-bag-action" data-type="macbook">Add to Bag</button>
             </div>
           </div>
         </div>
-        <!-- Resize Handles -->
-        <div class="resize-handle n"></div><div class="resize-handle e"></div>
-        <div class="resize-handle s"></div><div class="resize-handle w"></div>
-        <div class="resize-handle ne"></div><div class="resize-handle se"></div>
-        <div class="resize-handle sw"></div><div class="resize-handle nw"></div>
-      </div>
+
+        <!-- Specifications Summary Panels -->
+        <div class="specs-grid">
+          <div class="glass-card spec-tile">
+            <span class="spec-value">Liquid Retina XDR</span>
+            <span class="spec-label">120Hz Extreme Dynamic Range display</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">Up to 22 Hours</span>
+            <span class="spec-label">Battery life for complete workflow freedom</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">M3 Series</span>
+            <span class="spec-label">Unified architecture for heavy computing</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRODUCT 2: IPHONE 16 PRO ================= -->
+      <section class="product-showcase-pane" id="pane-iphone">
+        <div class="hero-header">
+          <span class="sub-heading">iPhone 16 Pro</span>
+          <h1 class="main-heading">Built for Apple Intelligence.</h1>
+          <p class="tagline">Forged in titanium. Featuring the groundbreaking A18 Pro chip.</p>
+        </div>
+
+        <div class="interactive-grid">
+          <!-- Glass Product Display Widget -->
+          <div class="glass-card display-card">
+            <div class="canvas-3d-wrapper">
+              <svg viewBox="0 0 400 300" class="iphone-svg-glow">
+                <circle cx="200" cy="115" r="90" fill="var(--product-glow)" opacity="0.35" filter="blur(25px)" class="glow-circle"></circle>
+                <!-- Phone Shadow Base -->
+                <rect x="135" y="32" width="130" height="240" rx="36" fill="rgba(0,0,0,0.1)" class="phone-shadow"/>
+                <!-- Phone Frame Outer -->
+                <rect x="130" y="25" width="140" height="250" rx="34" fill="#1b1c1e" stroke="#c0c0c0" stroke-width="2.5" class="iphone-outer-border"/>
+                <!-- Display Bezel -->
+                <rect x="133" y="28" width="134" height="244" rx="31" fill="#080808"/>
+                <!-- Wallpaper Screen -->
+                <rect x="137" y="32" width="126" height="236" rx="27" class="iphone-screen" fill="url(#iphone-wp)"/>
+                <!-- Dynamic Island -->
+                <rect x="180" y="42" width="40" height="12" rx="6" fill="#000000"/>
+                <circle cx="188" cy="48" r="2.5" fill="#111"/>
+
+                <defs>
+                  <linearGradient id="iphone-wp" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e2d4c9"/>
+                    <stop offset="50%" stop-color="#8c8d92"/>
+                    <stop offset="100%" stop-color="#1b1c1e"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="color-badge-row">
+              <span class="color-info-text" id="iphone-color-title">Finish: Desert Titanium</span>
+            </div>
+          </div>
+
+          <!-- Glass Configurator Widget -->
+          <div class="glass-card config-card">
+            <h2>Configure your iPhone 16 Pro</h2>
+            
+            <div class="config-section">
+              <span class="config-label">1. Choose Finish</span>
+              <div class="swatches-row" id="iphone-colors">
+                <div class="swatch active-swatch" data-color="desert" data-hex="#e2d4c9" title="Desert Titanium" style="background-color: #e2d4c9;"></div>
+                <div class="swatch" data-color="natural" data-hex="#b1b2b5" title="Natural Titanium" style="background-color: #b1b2b5;"></div>
+                <div class="swatch" data-color="white" data-hex="#f2f3f5" title="White Titanium" style="background-color: #f2f3f5;"></div>
+                <div class="swatch" data-color="black" data-hex="#3c3d42" title="Black Titanium" style="background-color: #3c3d42;"></div>
+              </div>
+            </div>
+
+            <div class="config-section">
+              <span class="config-label">2. Choose Storage Capacity</span>
+              <div class="options-column" id="iphone-storage">
+                <div class="option-row active-option" data-storage="128gb" data-price="0">
+                  <div class="option-details">
+                    <span class="option-name">128GB Storage</span>
+                    <span class="option-desc">Ideal for general apps and settings</span>
+                  </div>
+                  <span class="option-price-indicator">Included</span>
+                </div>
+                <div class="option-row" data-storage="256gb" data-price="100">
+                  <div class="option-details">
+                    <span class="option-name">256GB Storage</span>
+                    <span class="option-desc">Ample space for 4K video recording</span>
+                  </div>
+                  <span class="option-price-indicator">+$100</span>
+                </div>
+                <div class="option-row" data-storage="512gb" data-price="300">
+                  <div class="option-details">
+                    <span class="option-name">512GB Storage</span>
+                    <span class="option-desc">Perfect for photographers and videographers</span>
+                  </div>
+                  <span class="option-price-indicator">+$300</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-actions">
+              <div class="price-container">
+                <span class="price-label">Price</span>
+                <span class="price-amount" id="iphone-price">$999.00</span>
+              </div>
+              <button class="glass-btn primary-btn add-to-bag-action" data-type="iphone">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specifications grid -->
+        <div class="specs-grid">
+          <div class="glass-card spec-tile">
+            <span class="spec-value">48MP Fusion Camera</span>
+            <span class="spec-label">Pro-level details with telephoto optical control</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">A18 Pro Chip</span>
+            <span class="spec-label">Advanced neural network processing cores</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">Titanium Build</span>
+            <span class="spec-label">Grade 5 Titanium for outstanding strength</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRODUCT 3: IPAD PRO ================= -->
+      <section class="product-showcase-pane" id="pane-ipad">
+        <div class="hero-header">
+          <span class="sub-heading">iPad Pro</span>
+          <h1 class="main-heading">Thinpossible.</h1>
+          <p class="tagline">Thinness beyond imagination. Power with the paradigm-breaking M4 chip.</p>
+        </div>
+
+        <div class="interactive-grid">
+          <!-- Glass Product Display Widget -->
+          <div class="glass-card display-card">
+            <div class="canvas-3d-wrapper">
+              <svg viewBox="0 0 400 300" class="ipad-svg-glow">
+                <circle cx="200" cy="120" r="110" fill="var(--product-glow)" opacity="0.3" filter="blur(22px)" class="glow-circle"></circle>
+                <!-- iPad Outer Bezel -->
+                <rect x="60" y="30" width="280" height="190" rx="14" fill="#080808" stroke="#333" stroke-width="1.5"/>
+                <!-- Screen -->
+                <rect x="66" y="36" width="268" height="178" rx="9" fill="#121212"/>
+                <!-- Wallpaper -->
+                <rect x="70" y="40" width="260" height="170" rx="7" class="ipad-screen" fill="url(#ipad-wp)"/>
+                <!-- Camera Notch -->
+                <circle cx="320" cy="125" r="2" fill="#000000"/>
+
+                <defs>
+                  <linearGradient id="ipad-wp" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f2fe"/>
+                    <stop offset="50%" stop-color="#4facfe"/>
+                    <stop offset="100%" stop-color="#000000"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="color-badge-row">
+              <span class="color-info-text">Finish: Space Black</span>
+            </div>
+          </div>
+
+          <!-- Glass Configurator Widget -->
+          <div class="glass-card config-card">
+            <h2>Configure your iPad Pro</h2>
+            
+            <div class="config-section">
+              <span class="config-label">1. Choose Finish</span>
+              <div class="swatches-row" id="ipad-colors">
+                <div class="swatch active-swatch" data-color="space-black" data-hex="#2a2b2e" title="Space Black" style="background-color: #2a2b2e;"></div>
+                <div class="swatch" data-color="silver" data-hex="#dedee0" title="Silver" style="background-color: #dedee0;"></div>
+              </div>
+            </div>
+
+            <div class="config-section">
+              <span class="config-label">2. Select Screen Size</span>
+              <div class="options-column" id="ipad-screen-size">
+                <div class="option-row active-option" data-size="11-inch" data-price="0">
+                  <div class="option-details">
+                    <span class="option-name">11-inch display</span>
+                    <span class="option-desc">Tandem OLED Ultra Retina XDR</span>
+                  </div>
+                  <span class="option-price-indicator">Included</span>
+                </div>
+                <div class="option-row" data-size="13-inch" data-price="300">
+                  <div class="option-details">
+                    <span class="option-name">13-inch display</span>
+                    <span class="option-desc">Expansive Tandem OLED display</span>
+                  </div>
+                  <span class="option-price-indicator">+$300</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-actions">
+              <div class="price-container">
+                <span class="price-label">Price</span>
+                <span class="price-amount" id="ipad-price">$999.00</span>
+              </div>
+              <button class="glass-btn primary-btn add-to-bag-action" data-type="ipad">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specifications grid -->
+        <div class="specs-grid">
+          <div class="glass-card spec-tile">
+            <span class="spec-value">Tandem OLED</span>
+            <span class="spec-label">Double stack OLED panels for unmatched brightness</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">5.1 mm Thin</span>
+            <span class="spec-label">Thinnest Apple hardware ever produced</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">M4 Generation</span>
+            <span class="spec-label">Enormous graphics acceleration benchmarks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRODUCT 4: WATCH ULTRA ================= -->
+      <section class="product-showcase-pane" id="pane-watch">
+        <div class="hero-header">
+          <span class="sub-heading">Apple Watch Ultra 2</span>
+          <h1 class="main-heading">New finish. Never finished.</h1>
+          <p class="tagline">The ultimate sports watch. Forged in Satin Black Titanium.</p>
+        </div>
+
+        <div class="interactive-grid">
+          <!-- Glass Product Display Widget -->
+          <div class="glass-card display-card">
+            <div class="canvas-3d-wrapper">
+              <svg viewBox="0 0 400 300" class="watch-svg-glow">
+                <circle cx="200" cy="115" r="80" fill="var(--product-glow)" opacity="0.25" filter="blur(25px)" class="glow-circle"></circle>
+                <!-- Band Top -->
+                <path d="M175 20v70h50V20c-5-3-45-3-50 0z" fill="#f4633a" class="watch-band"/>
+                <!-- Band Bottom -->
+                <path d="M175 190v90h50v-90c-5 3-45 3-50 0z" fill="#f4633a" class="watch-band"/>
+                <!-- Watch Body Frame -->
+                <rect x="150" y="80" width="100" height="115" rx="20" fill="#2d2d30" stroke="#b6a297" stroke-width="3" class="watch-body-border"/>
+                <!-- Screen Bezel -->
+                <rect x="156" y="86" width="88" height="103" rx="14" fill="#000"/>
+                <!-- Screen dial display -->
+                <rect x="160" y="90" width="80" height="95" rx="10" fill="#121212"/>
+                <!-- Watch face dials -->
+                <circle cx="200" cy="138" r="30" fill="none" stroke="#f4633a" stroke-width="1.5"/>
+                <text x="200" y="142" fill="#fff" font-size="10" text-anchor="middle" font-family="monospace">00:00</text>
+                <!-- Side Crown -->
+                <rect x="250" y="115" width="6" height="24" rx="2" fill="#ff453a"/>
+                <rect x="250" y="148" width="5" height="16" rx="2.5" fill="#888"/>
+              </svg>
+            </div>
+            <div class="color-badge-row">
+              <span class="color-info-text" id="watch-color-title">Finish: Satin Black Titanium (Orange Loop)</span>
+            </div>
+          </div>
+
+          <!-- Glass Configurator Widget -->
+          <div class="glass-card config-card">
+            <h2>Configure your Watch Ultra</h2>
+            
+            <div class="config-section">
+              <span class="config-label">1. Select Case Finish</span>
+              <div class="swatches-row" id="watch-colors">
+                <div class="swatch active-swatch" data-color="satin-black" data-hex="#252629" data-band="#f4633a" title="Satin Black" style="background-color: #252629;"></div>
+                <div class="swatch" data-color="natural" data-hex="#cac3ba" data-band="#dedede" title="Natural Titanium" style="background-color: #cac3ba;"></div>
+              </div>
+            </div>
+
+            <div class="config-section">
+              <span class="config-label">2. Loop Band Style</span>
+              <div class="options-column" id="watch-bands">
+                <div class="option-row active-option" data-band="trail" data-price="0" data-bandcolor="#f4633a">
+                  <div class="option-details">
+                    <span class="option-name">Orange/Black Trail Loop</span>
+                    <span class="option-desc">Thin, light, and flexible fabric weave</span>
+                  </div>
+                  <span class="option-price-indicator">Included</span>
+                </div>
+                <div class="option-row" data-band="ocean" data-price="100" data-bandcolor="#007aff">
+                  <div class="option-details">
+                    <span class="option-name">Blue Ocean Band</span>
+                    <span class="option-desc">Elastomer with tubular geometry for water sports</span>
+                  </div>
+                  <span class="option-price-indicator">+$100</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-actions">
+              <div class="price-container">
+                <span class="price-label">Price</span>
+                <span class="price-amount" id="watch-price">$799.00</span>
+              </div>
+              <button class="glass-btn primary-btn add-to-bag-action" data-type="watch">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specifications grid -->
+        <div class="specs-grid">
+          <div class="glass-card spec-tile">
+            <span class="spec-value">3,000 Nits Display</span>
+            <span class="spec-label">Brightest Retina Display ever engineered by Apple</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">Dual-Freq GPS</span>
+            <span class="spec-label">Precision L1/L5 layout for exact routing maps</span>
+          </div>
+          <div class="glass-card spec-tile">
+            <span class="spec-value">Up to 72 hrs</span>
+            <span class="spec-label">Battery reserves in Low Power mode configs</span>
+          </div>
+        </div>
+      </section>
 
     </main>
 
-    <!-- Bottom Dock -->
-    <div id="dock-container">
-      <div id="dock">
-        <!-- Finder -->
-        <div class="dock-item" data-app="finder" id="dock-finder">
-          <div class="dock-app-icon icon-finder"></div>
-          <span class="dock-tooltip">Finder</span>
-          <div class="dock-indicator active-indicator"></div>
-        </div>
-        <!-- Safari -->
-        <div class="dock-item" data-app="safari" id="dock-safari">
-          <div class="dock-app-icon icon-safari"></div>
-          <span class="dock-tooltip">Safari</span>
-          <div class="dock-indicator"></div>
-        </div>
-        <!-- Terminal -->
-        <div class="dock-item" data-app="terminal" id="dock-terminal">
-          <div class="dock-app-icon icon-terminal"></div>
-          <span class="dock-tooltip">Terminal</span>
-          <div class="dock-indicator"></div>
-        </div>
-        <!-- Calculator -->
-        <div class="dock-item" data-app="calculator" id="dock-calculator">
-          <div class="dock-app-icon icon-calculator"></div>
-          <span class="dock-tooltip">Calculator</span>
-          <div class="dock-indicator"></div>
-        </div>
-        <!-- TextEdit -->
-        <div class="dock-item" data-app="textedit" id="dock-textedit">
-          <div class="dock-app-icon icon-textedit"></div>
-          <span class="dock-tooltip">TextEdit</span>
-          <div class="dock-indicator"></div>
-        </div>
-        <div class="dock-divider"></div>
-        <!-- Settings -->
-        <div class="dock-item" data-app="settings" id="dock-settings">
-          <div class="dock-app-icon icon-settings"></div>
-          <span class="dock-tooltip">System Settings</span>
-          <div class="dock-indicator"></div>
-        </div>
+    <!-- Glass Footer -->
+    <footer id="glass-footer">
+      <div class="footer-content">
+        <p>&copy; 2026 Apple Inc. Simulated by Antigravity under absolute glassmorphism design specifications. All rights reserved.</p>
       </div>
-    </div>
+    </footer>
   </div>
 
   <script src="script.js"></script>
