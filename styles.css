@@ -80,7 +80,12 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  user-select: none;
+}
+
+html {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  height: auto;
 }
 
 body {
@@ -88,6 +93,7 @@ body {
   background-color: var(--bg-app);
   color: var(--text-primary);
   min-height: 100vh;
+  overflow-y: auto;
   overflow-x: hidden;
   transition: background-color 0.5s ease;
 }
