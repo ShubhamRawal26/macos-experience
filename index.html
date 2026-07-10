@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.5.0">
+  <link rel="stylesheet" href="styles.css?v=1.6.0">
 </head>
 <body class="dark-glass-mode view-slides-mode">
   <!-- Shifting Flag Gradients (Vibrant) -->
@@ -60,13 +60,17 @@
 
         <div class="nav-links hide-on-dashboard">
           <a href="#" class="nav-tab active-tab" data-slide="overview">Overview</a>
-          <a href="#" class="nav-tab" data-slide="growth-curve">Population Curve</a>
-          <a href="#" class="nav-slide" data-slide="deceleration">Growth Rate</a>
-          <a href="#" class="nav-slide" data-slide="demographics">Age Dividend</a>
+          <a href="#" class="nav-tab" data-slide="population">Population</a>
+          <a href="#" class="nav-tab" data-slide="age">Median Age</a>
+          <a href="#" class="nav-tab" data-slide="fertility">Fertility</a>
+          <a href="#" class="nav-tab" data-slide="urban">Urbanization</a>
+          <a href="#" class="nav-tab" data-slide="expectancy">Expectancy</a>
+          <a href="#" class="nav-tab" data-slide="literacy">Literacy</a>
+          <a href="#" class="nav-tab" data-slide="demographics">Age Dividend</a>
         </div>
         <div class="nav-actions">
           <!-- Theme Switcher -->
-          <div class="theme-switcher-btn" id="theme-toggle-btn" title="Toggle Theme">
+          <div class="theme-toggle-btn-wrapper" id="theme-toggle-btn" title="Toggle Theme">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
               <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.4A6.75 6.75 0 0 1 12.4 3.4a10.2 10.2 0 0 0-.4-.4z"/>
             </svg>
@@ -82,7 +86,7 @@
           <button class="tool-btn" id="btn-prev" title="Previous Slide">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Prev
           </button>
-          <div class="slide-indicator-text"><span id="current-slide-num">1</span> / 4</div>
+          <div class="slide-indicator-text"><span id="current-slide-num">1</span> / 8</div>
           <button class="tool-btn" id="btn-next" title="Next Slide">
             Next <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
@@ -118,12 +122,12 @@
             <div class="slide-header">
               <span class="slide-meta">Demographics Report (2016-2026)</span>
               <h1 class="slide-title">India's Population Snapshot</h1>
-              <p class="slide-desc">An interactive analysis tracing India's demographic parameters. <strong>Click any card to open its personal detail screen.</strong></p>
+              <p class="slide-desc">An interactive analysis tracing India's demographic parameters. <strong>Click any card to jump directly to its dedicated presentation slide.</strong></p>
             </div>
 
             <div class="stats-overview-grid six-grid">
               <!-- Stat Widget 1: Total Population -->
-              <div class="glass-card stat-card glow-blue interactive-card" data-detail-pane="population" title="Click to view detailed population metrics">
+              <div class="glass-card stat-card glow-blue interactive-card" data-slide-to="population" title="Jump to Population Curve analysis">
                 <div class="stat-icon-container">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -138,11 +142,11 @@
                   <span class="stat-label">Billion</span>
                 </div>
                 <p class="stat-note">Global rank: #1 • Overtook China in 2023</p>
-                <div class="card-action-hint">Explore Details &rarr;</div>
+                <div class="card-action-hint">Jump to Slide &rarr;</div>
               </div>
 
               <!-- Stat Widget 2: Median Age -->
-              <div class="glass-card stat-card glow-saffron interactive-card" data-detail-pane="age" title="Click to view demographic dividend metrics">
+              <div class="glass-card stat-card glow-saffron interactive-card" data-slide-to="age" title="Jump to Median Age Analysis">
                 <div class="stat-icon-container">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -155,11 +159,11 @@
                   <span class="stat-label">Years</span>
                 </div>
                 <p class="stat-note">Demographic Dividend • Young workforce pool</p>
-                <div class="card-action-hint">Explore Details &rarr;</div>
+                <div class="card-action-hint">Jump to Slide &rarr;</div>
               </div>
 
               <!-- Stat Widget 3: Fertility Rate -->
-              <div class="glass-card stat-card glow-green interactive-card" data-detail-pane="fertility" title="Click to view fertility rate variations">
+              <div class="glass-card stat-card glow-green interactive-card" data-slide-to="fertility" title="Jump to Fertility stabilization trends">
                 <div class="stat-icon-container">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/>
@@ -170,11 +174,11 @@
                   <span class="stat-value" id="count-fertility" data-target="2.0" data-suffix="">0.0</span>
                 </div>
                 <p class="stat-note">Stabilizing population • Below replacement 2.1</p>
-                <div class="card-action-hint">Explore Details &rarr;</div>
+                <div class="card-action-hint">Jump to Slide &rarr;</div>
               </div>
 
               <!-- Stat Widget 4: Urban Ratio -->
-              <div class="glass-card stat-card glow-pink interactive-card" data-detail-pane="urban" title="Click to view urbanization metrics">
+              <div class="glass-card stat-card glow-pink interactive-card" data-slide-to="urban" title="Jump to Urbanization analysis">
                 <div class="stat-icon-container">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
@@ -189,11 +193,11 @@
                   <span class="stat-value" id="count-urban" data-target="36.5" data-suffix="%">0.0%</span>
                 </div>
                 <p class="stat-note">Rising urban migration • Cities expanding</p>
-                <div class="card-action-hint">Explore Details &rarr;</div>
+                <div class="card-action-hint">Jump to Slide &rarr;</div>
               </div>
 
               <!-- Stat Widget 5: Life Expectancy -->
-              <div class="glass-card stat-card glow-cyan interactive-card" data-detail-pane="expectancy" title="Click to view life expectancy progress">
+              <div class="glass-card stat-card glow-cyan interactive-card" data-slide-to="expectancy" title="Jump to Life Expectancy analysis">
                 <div class="stat-icon-container">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
@@ -205,11 +209,11 @@
                   <span class="stat-label">Years</span>
                 </div>
                 <p class="stat-note">Quality of life gains • Health standards rising</p>
-                <div class="card-action-hint">Explore Details &rarr;</div>
+                <div class="card-action-hint">Jump to Slide &rarr;</div>
               </div>
 
               <!-- Stat Widget 6: Literacy Rate -->
-              <div class="glass-card stat-card glow-gold interactive-card" data-detail-pane="literacy" title="Click to view educational metrics">
+              <div class="glass-card stat-card glow-gold interactive-card" data-slide-to="literacy" title="Jump to Educational literacy analysis">
                 <div class="stat-icon-container">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -221,16 +225,16 @@
                   <span class="stat-value" id="count-literacy" data-target="79.5" data-suffix="%">0.0%</span>
                 </div>
                 <p class="stat-note">Educational attainment • Gaining gender parity</p>
-                <div class="card-action-hint">Explore Details &rarr;</div>
+                <div class="card-action-hint">Jump to Slide &rarr;</div>
               </div>
             </div>
           </section>
 
-          <!-- ================= SLIDE 2: POPULATION CURVE ================= -->
-          <section class="presentation-slide" id="slide-growth-curve">
+          <!-- ================= SLIDE 2: POPULATION ================= -->
+          <section class="presentation-slide" id="slide-population">
             <div class="slide-header">
-              <span class="slide-meta">Ten-Year Population Trend</span>
-              <h1 class="slide-title">National Population Expansion</h1>
+              <span class="slide-meta">Slide 2: Total Population Trend</span>
+              <h1 class="slide-title">National Population Expansion (2016-2026)</h1>
               <p class="slide-desc">Tracing the cumulative population growth from 1.32 Billion in 2016 to 1.44 Billion in 2026, showing steady, continuous expansion.</p>
             </div>
 
@@ -285,34 +289,39 @@
                 </div>
               </div>
 
-              <!-- Glass Editorial Card -->
-              <div class="glass-card stats-explanation-card">
-                <h2>The Growth Dynamics</h2>
-                <hr class="card-hr">
-                <div class="editorial-list">
-                  <div class="editorial-item">
-                    <div class="ed-icon-container">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-                        <polyline points="17 6 23 6 23 12"/>
-                      </svg>
+              <!-- Graphic Side Panel -->
+              <div class="glass-card pane-graphic-card">
+                <h2>Global Comparison (Billion)</h2>
+                <div class="gender-split-container">
+                  <div class="gender-bar">
+                    <div class="gender-segment male-segment" style="width: 51.5%;">
+                      <span class="gender-label">Male (51.5%)</span>
                     </div>
-                    <div class="ed-info">
-                      <h3>Life Expectancy Gains</h3>
-                      <p>Advancements in public health, lower infant mortality, and improved sanitation have pushed life expectancy upward, expanding population totals.</p>
+                    <div class="gender-segment female-segment" style="width: 48.5%;">
+                      <span class="gender-label">Female (48.5%)</span>
                     </div>
                   </div>
-                  <div class="editorial-item">
-                    <div class="ed-icon-container">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="2" y1="12" x2="22" y2="12"/>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                      </svg>
+                  <p class="gender-ratio-note">Gender Ratio: 943 Females per 1000 Males</p>
+                </div>
+                
+                <h3 style="font-size: 13px; margin-top: 24px; margin-bottom: 12px; color: var(--text-secondary);">Top 3 Nations Comparison</h3>
+                <div class="comparison-bars">
+                  <div class="comp-row">
+                    <span class="comp-label">India (1.442B)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="100%" style="width: 0%; background: var(--cobalt-blue);"></div>
                     </div>
-                    <div class="ed-info">
-                      <h3>Global Demographics Shift</h3>
-                      <p>With China's population entering contraction, India represents the primary growth engine for global labor markets and consumer bases.</p>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">China (1.411B)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="97.8%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">United States (0.344B)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="23.8%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
                     </div>
                   </div>
                 </div>
@@ -320,95 +329,287 @@
             </div>
           </section>
 
-          <!-- ================= SLIDE 3: DECELERATION ================= -->
-          <section class="presentation-slide" id="slide-deceleration">
+          <!-- ================= SLIDE 3: MEDIAN AGE ================= -->
+          <section class="presentation-slide" id="slide-age">
             <div class="slide-header">
-              <span class="slide-meta">The Deceleration Paradox</span>
-              <h1 class="slide-title">Rapid Decline in Growth Rate</h1>
-              <p class="slide-desc">While total numbers expand, the *rate* of growth is falling rapidly. India's population growth is decelerating towards stabilization.</p>
+              <span class="slide-meta">Slide 3: Age Demographics</span>
+              <h1 class="slide-title">Median Age Advantage</h1>
+              <p class="slide-desc">India holds a highly young average population, positioning it as a key driver of human capital and economic outputs.</p>
             </div>
 
             <div class="chart-split-layout">
-              <!-- Glass Chart Card -->
-              <div class="glass-card chart-container">
-                <h2>Annual Growth Rate (%)</h2>
-                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px;">Horizontal bars illustrate the decelerating annual growth percentages.</p>
-                <div class="bar-chart-y-axis">
-                  <div class="bar-chart-row">
-                    <span class="bar-label">2016 (Annual Growth Rate)</span>
-                    <div class="bar-wrapper">
-                      <div class="bar bar-loss animated-bar" data-width="90%" style="width: 0%;"></div>
-                      <span class="bar-value-text">1.10%</span>
+              <div class="glass-card pane-graphic-card">
+                <h2>Global Median Age Comparison (Years)</h2>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Comparing the median age in India with major peer economies.</p>
+                <div class="comparison-bars">
+                  <div class="comp-row">
+                    <span class="comp-label">Japan</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="100%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">49.0 Years</span>
                     </div>
                   </div>
-                  <div class="bar-chart-row">
-                    <span class="bar-label">2018 (Annual Growth Rate)</span>
-                    <div class="bar-wrapper">
-                      <div class="bar bar-loss animated-bar" data-width="84%" style="width: 0%;"></div>
-                      <span class="bar-value-text">1.04%</span>
+                  <div class="comp-row">
+                    <span class="comp-label">Europe (EU Average)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="90%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">44.4 Years</span>
                     </div>
                   </div>
-                  <div class="bar-chart-row">
-                    <span class="bar-label">2020 (Annual Growth Rate)</span>
-                    <div class="bar-wrapper">
-                      <div class="bar bar-loss animated-bar" data-width="75%" style="width: 0%;"></div>
-                      <span class="bar-value-text">0.96%</span>
+                  <div class="comp-row">
+                    <span class="comp-label">China / United States</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="78%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">38.5 Years</span>
                     </div>
                   </div>
-                  <div class="bar-chart-row">
-                    <span class="bar-label">2022 (Annual Growth Rate)</span>
-                    <div class="bar-wrapper">
-                      <div class="bar bar-loss animated-bar" data-width="66%" style="width: 0%;"></div>
-                      <span class="bar-value-text">0.88%</span>
-                    </div>
-                  </div>
-                  <div class="bar-chart-row">
-                    <span class="bar-label">2024 (Annual Growth Rate)</span>
-                    <div class="bar-wrapper">
-                      <div class="bar bar-loss animated-bar" data-width="60%" style="width: 0%;"></div>
-                      <span class="bar-value-text">0.83%</span>
-                    </div>
-                  </div>
-                  <div class="bar-chart-row">
-                    <span class="bar-label">2026 (Annual Growth Rate)</span>
-                    <div class="bar-wrapper">
-                      <div class="bar bar-loss animated-bar" data-width="57%" style="width: 0%;"></div>
-                      <span class="bar-value-text">0.81%</span>
+                  <div class="comp-row">
+                    <span class="comp-label">India</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="57%" style="width: 0%; background: var(--saffron-orange);"></div>
+                      <span class="comp-val" style="color: var(--saffron-orange); font-weight: 700;">28.2 Years</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Glass Editorial Card -->
-              <div class="glass-card stats-explanation-card">
-                <h2>Fertility and Deceleration Analysis</h2>
+              <div class="glass-card pane-text-card">
+                <div class="pane-meta">Labor Force Advantage</div>
+                <h1>The Demographic Window</h1>
                 <hr class="card-hr">
-                <div class="ledger-analysis">
-                  <div class="ledger-block gain-block">
-                    <div class="ledger-badge-gain" style="background-color: rgba(39, 201, 63, 0.15); color: #27c93f;">TFR Transition</div>
-                    <h3>Fertility Rate Drops Below Replacement</h3>
-                    <p>Urbanization, rising education levels for women, and access to healthcare have driven the Total Fertility Rate (TFR) down to 2.0, below the replacement benchmark of 2.1.</p>
-                  </div>
-                  <div class="ledger-block loss-block">
-                    <div class="ledger-badge-loss" style="background-color: rgba(255, 153, 51, 0.15); color: #ff9933;">Future Projection</div>
-                    <h3>Population Stabilization Horizon</h3>
-                    <p>Demographic estimates suggest India's total population will peak at roughly 1.7 Billion around 2060, after which it will enter a gradual structural contraction.</p>
-                  </div>
+                <div class="deep-dive-body">
+                  <p>India is currently in a rare demographic sweet spot where the working-age population is significantly larger than the dependent population (children and seniors combined).</p>
+                  <p>With a median age of 28.2 years, India holds a huge competitive advantage in global service delivery, software engineering, and industrial manufacturing. This window is projected to last until roughly 2055, making the next 30 years critical for economic growth.</p>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- ================= SLIDE 4: DEMOGRAPHICS & DONUT ================= -->
+          <!-- ================= SLIDE 4: FERTILITY ================= -->
+          <section class="presentation-slide" id="slide-fertility">
+            <div class="slide-header">
+              <span class="slide-meta">Slide 4: Fertility Transition</span>
+              <h1 class="slide-title">Fertility Rate (TFR) Stabilization</h1>
+              <p class="slide-desc">India's overall fertility has dropped below the replacement level of 2.1, indicating that population growth is decelerating towards long-term stabilization.</p>
+            </div>
+
+            <div class="chart-split-layout">
+              <div class="glass-card pane-graphic-card">
+                <h2>State-by-State Fertility Rate (TFR)</h2>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">National replacement level benchmark: 2.1 TFR</p>
+                <div class="comparison-bars">
+                  <div class="comp-row">
+                    <span class="comp-label">Bihar (High Growth)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="100%" style="width: 0%; background: var(--saffron-orange);"></div>
+                      <span class="comp-val">2.98</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">Uttar Pradesh</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="79%" style="width: 0%; background: var(--accent-gold);"></div>
+                      <span class="comp-val">2.35</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">National Average (FY26)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="67%" style="width: 0%; background: rgba(255,255,255,0.4);"></div>
+                      <span class="comp-val">2.00</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">Kerala (Stable)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="53%" style="width: 0%; background: var(--emerald-green);"></div>
+                      <span class="comp-val" style="color: var(--emerald-green); font-weight:700;">1.60</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">Tamil Nadu (Stable)</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="53%" style="width: 0%; background: var(--emerald-green);"></div>
+                      <span class="comp-val" style="color: var(--emerald-green); font-weight:700;">1.60</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card pane-text-card">
+                <div class="pane-meta">Fertility Transition Dynamics</div>
+                <h1>The North-South Divergence</h1>
+                <hr class="card-hr">
+                <div class="deep-dive-body">
+                  <p>Urbanization, rising education levels for women, and access to healthcare have driven the Total Fertility Rate (TFR) down to 2.0, below the replacement benchmark of 2.1.</p>
+                  <p><strong>Regional Divergence:</strong> Southern and Western states are well below replacement level (around 1.6), indicating a rapidly aging local workforce. Conversely, Northern states (like Bihar and Uttar Pradesh) remain above replacement levels, driving the current national growth.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SLIDE 5: URBANIZATION ================= -->
+          <section class="presentation-slide" id="slide-urban">
+            <div class="slide-header">
+              <span class="slide-meta">Slide 5: Spatial Distribution</span>
+              <h1 class="slide-title">Urban-Rural Shift</h1>
+              <p class="slide-desc">Tracing the spatial migration of India's population into cities, creating mega-cities and tier-2 tech corridors.</p>
+            </div>
+
+            <div class="chart-split-layout">
+              <div class="glass-card pane-graphic-card">
+                <h2>Urbanization Growth Curve (% of Population)</h2>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Tracing urban population share changes from 2016 to 2026.</p>
+                <div class="comparison-bars">
+                  <div class="comp-row">
+                    <span class="comp-label">2016 Urban Share</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="66%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">33.0%</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">2021 Urban Share</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="78%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">34.8%</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">2026 Projected Share</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="100%" style="width: 0%; background: var(--orchid-purple);"></div>
+                      <span class="comp-val" style="color: var(--orchid-purple); font-weight: 700;">36.5%</span>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-top: 16px; line-height: 1.4;">Urban population has grown from ~430M in 2016 to over ~526M in 2026, representing a major transition.</p>
+              </div>
+
+              <div class="glass-card pane-text-card">
+                <div class="pane-meta">Urban Infrastructure Shift</div>
+                <h1>Mega-Cities & Tech Hubs</h1>
+                <hr class="card-hr">
+                <div class="deep-dive-body">
+                  <p>Urbanization is transforming the socio-economic landscape. Hundreds of millions of workers are migrating from agricultural backgrounds into industrial and digital services employment in cities.</p>
+                  <p>This shift drives massive housing, transit, and water infrastructure demands in tier-1 metro hubs (Delhi NCR, Mumbai, Bengaluru, Chennai) and is sparking the rapid growth of tier-2 tech cities (Pune, Ahmedabad, Kochi, Noida).</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SLIDE 6: EXPECTANCY ================= -->
+          <section class="presentation-slide" id="slide-expectancy">
+            <div class="slide-header">
+              <span class="slide-meta">Slide 6: Quality of Life</span>
+              <h1 class="slide-title">Life Expectancy Expansion</h1>
+              <p class="slide-desc">Tracking the steady gains in average lifespan across India, driven by clean sanitation and expanded rural medical networks.</p>
+            </div>
+
+            <div class="chart-split-layout">
+              <div class="glass-card pane-graphic-card">
+                <h2>Life Expectancy Progress (Years)</h2>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Growth timeline in life expectancy averages over the last 10 years.</p>
+                <div class="comparison-bars">
+                  <div class="comp-row">
+                    <span class="comp-label">2016 Average</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="72%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">68.7 Years</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">2021 Average</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="86%" style="width: 0%; background: rgba(255,255,255,0.15);"></div>
+                      <span class="comp-val">70.1 Years</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">2026 Projected average</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="100%" style="width: 0%; background: #00f2fe;"></div>
+                      <span class="comp-val" style="color: #00f2fe; font-weight: 700;">71.8 Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="gender-split-container" style="margin-top: 20px;">
+                  <p class="gender-ratio-note" style="text-align: left; font-weight: 700;">Gender Lifespan Gap:</p>
+                  <p class="gender-ratio-note" style="text-align: left;">Females: 73.1 Years Average lifespan • Males: 70.6 Years Average lifespan</p>
+                </div>
+              </div>
+
+              <div class="glass-card pane-text-card">
+                <div class="pane-meta">Health Standards & Lifespans</div>
+                <h1>Public Health Triumphs</h1>
+                <hr class="card-hr">
+                <div class="deep-dive-body">
+                  <p>India has recorded steady, satisfying gains in life expectancy over the last decade, supported by structural expansions in public sanitation, maternal care networks, and vaccine availability.</p>
+                  <p>Initiatives like the National Rural Health Mission (NRHM) and clean cooking gas connections have significantly compressed indoor air pollution and improved health baselines, leading to expanded survival averages.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SLIDE 7: LITERACY ================= -->
+          <section class="presentation-slide" id="slide-literacy">
+            <div class="slide-header">
+              <span class="slide-meta">Slide 7: Educational Progress</span>
+              <h1 class="slide-title">Literacy Rate Attainment</h1>
+              <p class="slide-desc">Tracking literacy increases and the narrowing of traditional gender educational gaps across states.</p>
+            </div>
+
+            <div class="chart-split-layout">
+              <div class="glass-card pane-graphic-card">
+                <h2>Education & Literacy Breakdown (FY26)</h2>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Comparing national literacy averages and gender gaps.</p>
+                <div class="comparison-bars">
+                  <div class="comp-row">
+                    <span class="comp-label">National Average</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="79.5%" style="width: 0%; background: var(--accent-gold);"></div>
+                      <span class="comp-val">79.5%</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">Male Literacy</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar" data-width="86.5%" style="width: 0%; background: rgba(255,255,255,0.25);"></div>
+                      <span class="comp-val">86.5%</span>
+                    </div>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-label">Female Literacy</span>
+                    <div class="comp-bar-wrapper">
+                      <div class="comp-bar comp-bar-glow" data-width="72.3%" style="width: 0%; background: var(--orchid-purple);"></div>
+                      <span class="comp-val" style="color: var(--orchid-purple); font-weight: 700;">72.3%</span>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-top: 16px; line-height: 1.4;">Kerala holds the highest literacy rate at 96.2%, while Bihar is rapidly scaling upward to over 70.9% currently.</p>
+              </div>
+
+              <div class="glass-card pane-text-card">
+                <div class="pane-meta">Educational Attainment</div>
+                <h1>Bridging the Literacy Gap</h1>
+                <hr class="card-hr">
+                <div class="deep-dive-body">
+                  <p>India's overall literacy rate has climbed to 79.5%. A primary driver has been the massive scale-up of female education, compressing the traditional historical literacy gender gap.</p>
+                  <p>Under free education campaigns and local mid-day meal programs, girl-child retention rates in schools have set records, creating a new generation of literate, formally integrated workers.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SLIDE 8: DEMOGRAPHICS (Age Dividend) ================= -->
           <section class="presentation-slide" id="slide-demographics">
             <div class="slide-header">
-              <span class="slide-meta">Age Bracket Distribution</span>
-              <h1 class="slide-title">The Demographic Dividend (2026)</h1>
+              <span class="slide-meta">Slide 8: The Demographic Dividend</span>
+              <h1 class="slide-title">Cohort Share Distribution</h1>
               <p class="slide-desc">India holds one of the youngest populations globally. Click each age cohort or interactive donut segment to explore.</p>
             </div>
 
             <div class="demographics-split-layout">
-              <!-- Left: Central Interactive SVG Donut Chart -->
               <div class="glass-card donut-chart-container">
                 <h2>Cohort Share Distribution</h2>
                 <div class="donut-svg-wrapper">
@@ -433,7 +634,6 @@
                 </div>
               </div>
 
-              <!-- Right: Selector Grid Cards + Details display -->
               <div class="demographics-cards-column">
                 <div class="interactive-grid-sectors mini-grid">
                   <div class="glass-card sector-card" data-sector="youth" data-color="var(--saffron-orange)">
@@ -455,7 +655,6 @@
                   </div>
                 </div>
 
-                <!-- Details Display Pane -->
                 <div class="glass-card details-display-container" id="sector-details-pane">
                   <div class="details-layout-header">
                     <div class="details-left">
@@ -486,40 +685,68 @@
           </div>
           <div class="tele-content-scroll" id="teleprompter-scroll">
             
-            <!-- Script Segment 1 (Overview) -->
+            <!-- Segment 1: Overview -->
             <div class="tele-card active-tele-card" data-script-slide="overview">
               <div class="tele-card-meta">SLIDE 1 CUES • OVERVIEW</div>
               <h3>Introduction & Key Indicators</h3>
               <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Open with a high energy greeting. Introduce India as the newly crowned most populous country on earth.</p>
-              <p class="script-text">"Welcome back, everyone! Today we are looking at India's demographic transition over the last ten years. As you can see on the dashboard, India has officially reached a population of 1.44 Billion. But the real story isn't just the sheer size—it's the median age of 28.2 years, making us one of the youngest global workforces. Notice how the fertility rate has dropped to 2.0—below replacement level—meaning stabilization is already underway."</p>
-              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Click on the 'Median Age' card to show viewers the comparison with other aging economies like Japan.</p>
+              <p class="script-text">"Welcome back, everyone! Today we are looking at India's demographic transition. On our main dashboard, you can see all 6 key variables: Total Population, Median Age, Fertility, Urbanization, Expectancy, and Literacy. Clicking any of these on Slide 1 jumps directly to its slide. Let's dig in!"</p>
             </div>
 
-            <!-- Script Segment 2 (Curve) -->
-            <div class="tele-card" data-script-slide="growth-curve">
-              <div class="tele-card-meta">SLIDE 2 CUES • POPULATION CURVE</div>
-              <h3>Ten-Year Curve Explanation</h3>
-              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Point to the upward slope of the population trend. Emphasize the gains in overall lifespans.</p>
-              <p class="script-text">"Moving on to Slide 2: Let's trace the curve from 2016. Ten years ago, the population sat at 1.32 Billion. We have added roughly 120 million people in a single decade. This growth is driven by massive gains in life expectancy—reaching 71.8 years. Better rural clinics, cooking gas connections, and sanitations are allowing people to live longer, healthier lives."</p>
-              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Hover over the node for '2020' to explain how the annual growth rate was starting to dip even before the pandemic normalization.</p>
+            <!-- Segment 2: Population -->
+            <div class="tele-card" data-script-slide="population">
+              <div class="tele-card-meta">SLIDE 2 CUES • POPULATION</div>
+              <h3>Total Population Curve</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Emphasize India's global position. Mention overtaking China in April 2023.</p>
+              <p class="script-text">"Moving on to Slide 2: Let's trace the curve from 2016. India is now the world's most populous nation at 1.442 Billion, with a 51.5% male to 48.5% female gender ratio. While we are larger than China, our density demands high-yield resource management."</p>
             </div>
 
-            <!-- Script Segment 3 (Deceleration) -->
-            <div class="tele-card" data-script-slide="deceleration">
-              <div class="tele-card-meta">SLIDE 3 CUES • GROWTH DECELERATION</div>
-              <h3>Deceleration & Stabilization</h3>
-              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Sound surprised. This is the main talking point—growth is slowing down!</p>
-              <p class="script-text">"Now, this is where the paradox lies—Slide 3. Most creators talk about India's population exploding, but look at the growth rate! It has decelerated from 1.10% in 2016 down to just 0.81% in 2026. This is a rapid drop. Education for girls and urban family planning mean we are growing, but at a much slower, safer pace. We will peak at 1.7 Billion by 2060 and then contract."</p>
-              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Highlight the 'TFR Transition' box. Show that Southern states like Kerala are already at an aging index of 1.6.</p>
+            <!-- Segment 3: Median Age -->
+            <div class="tele-card" data-script-slide="age">
+              <div class="tele-card-meta">SLIDE 3 CUES • MEDIAN AGE</div>
+              <h3>Median Age Comparison</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Point out India's median age: 28.2 years vs. Japan's 49 years.</p>
+              <p class="script-text">"Slide 3 focuses on our youngest advantage—the Median Age of 28.2 years. Unlike rapidly aging economies like Japan or Europe, India holds a huge competitive youth pool to support tech and manufacturing outputs until the 2050s."</p>
             </div>
 
-            <!-- Script Segment 4 (Demographics) -->
+            <!-- Segment 4: Fertility -->
+            <div class="tele-card" data-script-slide="fertility">
+              <div class="tele-card-meta">SLIDE 4 CUES • FERTILITY</div>
+              <h3>Fertility Rate Deceleration</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Highlight the stabilization rate dropping to 2.0 (below replacement 2.1).</p>
+              <p class="script-text">"Slide 4 reviews fertility. The national TFR is down to 2.0. However, we see a massive divergence: Southern states like Kerala are at 1.6, while Northern states like Bihar still hover around 2.98."</p>
+            </div>
+
+            <!-- Segment 5: Urbanization -->
+            <div class="tele-card" data-script-slide="urban">
+              <div class="tele-card-meta">SLIDE 5 CUES • URBANIZATION</div>
+              <h3>Rural-to-Urban Shifts</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Highlight the increase in urban share from 33.0% to 36.5%.</p>
+              <p class="script-text">"In Slide 5 we look at urbanization. Over 526 million people now live in urban environments. This rapid migration is placing enormous infrastructure pressure on tier-1 hubs and driving tier-2 cities."</p>
+            </div>
+
+            <!-- Segment 6: Expectancy -->
+            <div class="tele-card" data-script-slide="expectancy">
+              <div class="tele-card-meta">SLIDE 6 CUES • EXPECTANCY</div>
+              <h3>Life Expectancy Averages</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Point out the rise from 68.7y to 71.8y. Highlight clean sanitation gains.</p>
+              <p class="script-text">"Slide 6 reviews lifespans. India's life expectancy has climbed to 71.8 years. Better access to rural clinics, cooking gas, and sanitation has fueled these quality of life gains."</p>
+            </div>
+
+            <!-- Segment 7: Literacy -->
+            <div class="tele-card" data-script-slide="literacy">
+              <div class="tele-card-meta">SLIDE 7 CUES • LITERACY</div>
+              <h3>Literacy Rate Attainment</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Sound proud about female literacy improvements rising to 72.3%.</p>
+              <p class="script-text">"Moving to Slide 7: India's literacy rate is now 79.5%. A primary driver is female literacy rising to 72.3% as girl-child school retention programs show record success."</p>
+            </div>
+
+            <!-- Segment 8: Age Dividend -->
             <div class="tele-card" data-script-slide="demographics">
-              <div class="tele-card-meta">SLIDE 4 CUES • DEMOGRAPHIC DIVIDEND</div>
-              <h3>Donut Chart & Workforce dividend</h3>
-              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Highlight the blue section of the donut chart (68%) representing the working-age group.</p>
-              <p class="script-text">"Finally, Slide 4 reveals the demographic dividend. An incredible 68% of India's population—nearly 970 million people—fall within the working-age bracket of 15 to 64 years. This is the largest talent base on the planet. If we can provide high-quality employment, manufacturing jobs, and digital exports, this dividend will fuel our growth for the next thirty years."</p>
-              <p class="cue-bullet"><strong>[INTERACTIVE CUE]:</strong> Click on the 'Senior Cohort' slice on the donut chart. Remind viewers that aging social security will become a major issue after 2050.</p>
+              <div class="tele-card-meta">SLIDE 8 CUES • AGE DIVIDEND</div>
+              <h3>Donut Chart Dividend</h3>
+              <p class="cue-bullet"><strong>[VISUAL CUE]:</strong> Point at the blue Donut slice representing the 68% working-age demographic.</p>
+              <p class="script-text">"Finally, Slide 8 summarizes the demographic dividend. 68% of the nation is in the working bracket (15-64). This provides us a unique global advantage for software, services, and industrial growth."</p>
             </div>
 
           </div>
@@ -618,358 +845,6 @@
     </footer>
   </div>
 
-  <!-- ==========================================
-       PERSONAL PAGES / NEXT SCREEN OVERLAYS
-       ========================================== -->
-
-  <!-- PANE 1: POPULATION DETAIL -->
-  <div class="personal-pane" id="pane-detail-population">
-    <div class="pane-navbar">
-      <button class="pane-back-btn" data-close-pane="population">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
-      </button>
-      <span class="pane-nav-title">Personal Section: Total Population</span>
-    </div>
-
-    <div class="pane-content">
-      <div class="pane-split-grid">
-        <div class="glass-card pane-graphic-card">
-          <h2>Global Population Share</h2>
-          <div class="gender-split-container">
-            <div class="gender-bar">
-              <div class="gender-segment male-segment" style="width: 51.5%;">
-                <span class="gender-label">Male (51.5%)</span>
-              </div>
-              <div class="gender-segment female-segment" style="width: 48.5%;">
-                <span class="gender-label">Female (48.5%)</span>
-              </div>
-            </div>
-            <p class="gender-ratio-note">Gender Ratio: 943 Females per 1000 Males</p>
-          </div>
-          
-          <h3 style="font-size: 14px; margin-top: 24px; margin-bottom: 12px; color: var(--text-secondary);">Top 3 Nations Comparison (Billion)</h3>
-          <div class="comparison-bars">
-            <div class="comp-row">
-              <span class="comp-label">India (1.442B)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 100%; background: var(--cobalt-blue);"></div>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">China (1.411B)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 97.8%; background: rgba(255,255,255,0.15);"></div>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">United States (0.344B)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 23.8%; background: rgba(255,255,255,0.15);"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card pane-text-card">
-          <div class="pane-meta">Deep Dive Analysis</div>
-          <h1>India Surpasses China</h1>
-          <hr class="card-hr">
-          <div class="deep-dive-body">
-            <p>In April 2023, UN demographic estimates confirmed that India officially overtook China as the world's most populous nation. While China's population is shrinking due to a prolonged low fertility rate, India is experiencing continued expansion.</p>
-            <p><strong>Density Dynamics:</strong> India's population density sits at 435 people per square kilometer, roughly three times higher than China's. This density concentrates heavily in key fertile plains like the Indo-Gangetic basin, creating high-yield agricultural demands and massive urban corridors.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANE 2: MEDIAN AGE DETAIL -->
-  <div class="personal-pane" id="pane-detail-age">
-    <div class="pane-navbar">
-      <button class="pane-back-btn" data-close-pane="age">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
-      </button>
-      <span class="pane-nav-title">Personal Section: Demographic Age</span>
-    </div>
-
-    <div class="pane-content">
-      <div class="pane-split-grid">
-        <div class="glass-card pane-graphic-card">
-          <h2>Global Median Age Comparison (Years)</h2>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Comparing the median age in India with major peer economies.</p>
-          <div class="comparison-bars">
-            <div class="comp-row">
-              <span class="comp-label">Japan</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 100%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">49.0 Years</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">Europe (EU Average)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 90%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">44.4 Years</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">China / United States</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 78%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">38.5 Years</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">India</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 57%; background: var(--saffron-orange);"></div>
-                <span class="comp-val" style="color: var(--saffron-orange); font-weight: 700;">28.2 Years</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card pane-text-card">
-          <div class="pane-meta">Labor Force Advantage</div>
-          <h1>The Demographic Window</h1>
-          <hr class="card-hr">
-          <div class="deep-dive-body">
-            <p>India is currently in a rare demographic sweet spot where the working-age population is significantly larger than the dependent population (children and seniors combined).</p>
-            <p><strong>The Opportunity:</strong> With a median age of 28.2 years, India holds a huge competitive advantage in global service delivery, software engineering, and industrial manufacturing. This window is projected to last until roughly 2055, making the next 30 years critical for economic growth.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANE 3: FERTILITY RATE DETAIL -->
-  <div class="personal-pane" id="pane-detail-fertility">
-    <div class="pane-navbar">
-      <button class="pane-back-btn" data-close-pane="fertility">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
-      </button>
-      <span class="pane-nav-title">Personal Section: Fertility Rates</span>
-    </div>
-
-    <div class="pane-content">
-      <div class="pane-split-grid">
-        <div class="glass-card pane-graphic-card">
-          <h2>State-by-State Fertility Rate (TFR)</h2>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">National replacement level benchmark: 2.1 TFR</p>
-          <div class="comparison-bars">
-            <div class="comp-row">
-              <span class="comp-label">Bihar (High Growth)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 100%; background: var(--saffron-orange);"></div>
-                <span class="comp-val">2.98</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">Uttar Pradesh</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 79%; background: var(--accent-gold);"></div>
-                <span class="comp-val">2.35</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">National Average (FY26)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 67%; background: rgba(255,255,255,0.4);"></div>
-                <span class="comp-val">2.00</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">Kerala (Stable)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 53%; background: var(--emerald-green);;"></div>
-                <span class="comp-val" style="color: var(--emerald-green); font-weight:700;">1.60</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">Tamil Nadu (Stable)</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 53%; background: var(--emerald-green);"></div>
-                <span class="comp-val" style="color: var(--emerald-green); font-weight:700;">1.60</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card pane-text-card">
-          <div class="pane-meta">Fertility Transition Dynamics</div>
-          <h1>The North-South Divergence</h1>
-          <hr class="card-hr">
-          <div class="deep-dive-body">
-            <p>India's overall fertility rate (2.0) has dropped below the replacement level of 2.1, meaning the population is on a clear path to long-term stabilization.</p>
-            <p><strong>Regional Divergence:</strong> This stabilization occurs at highly different speeds. Southern and Western states (like Kerala, Tamil Nadu, and Maharashtra) are well below replacement level (around 1.6), indicating a rapidly aging local workforce. Conversely, Northern states (like Bihar and Uttar Pradesh) remain above replacement levels, driving the current national growth.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANE 4: URBANIZATION DETAIL -->
-  <div class="personal-pane" id="pane-detail-urban">
-    <div class="pane-navbar">
-      <button class="pane-back-btn" data-close-pane="urban">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
-      </button>
-      <span class="pane-nav-title">Personal Section: Urbanization</span>
-    </div>
-
-    <div class="pane-content">
-      <div class="pane-split-grid">
-        <div class="glass-card pane-graphic-card">
-          <h2>Urbanization Growth Curve (% of Population)</h2>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Tracing urban population share changes from 2016 to 2026.</p>
-          <div class="comparison-bars">
-            <div class="comp-row">
-              <span class="comp-label">2016 Urban Share</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 66%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">33.0%</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">2021 Urban Share</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 78%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">34.8%</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">2026 Projected Share</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 100%; background: var(--orchid-purple);"></div>
-                <span class="comp-val" style="color: var(--orchid-purple); font-weight: 700;">36.5%</span>
-              </div>
-            </div>
-          </div>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-top: 16px; line-height: 1.4;">Urban population has grown from ~430 Million in 2016 to over ~526 Million in 2026, representing one of the largest rural-to-urban shifts in human history.</p>
-        </div>
-
-        <div class="glass-card pane-text-card">
-          <div class="pane-meta">Urban Infrastructure Shift</div>
-          <h1>Mega-Cities & Tech Hubs</h1>
-          <hr class="card-hr">
-          <div class="deep-dive-body">
-            <p>Urbanization is transforming the socio-economic landscape of India. Hundreds of millions of workers are migrating from agricultural backgrounds into industrial and digital services employment in cities.</p>
-            <p><strong>Infrastructure Pressure:</strong> This shift drives massive housing, transit, and water infrastructure demands in tier-1 metro hubs (Delhi NCR, Mumbai, Bengaluru, Chennai) and is sparking the rapid growth of tier-2 tech cities (Pune, Ahmedabad, Kochi, Noida).</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANE 5: LIFE EXPECTANCY DETAIL -->
-  <div class="personal-pane" id="pane-detail-expectancy">
-    <div class="pane-navbar">
-      <button class="pane-back-btn" data-close-pane="expectancy">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
-      </button>
-      <span class="pane-nav-title">Personal Section: Life Expectancy</span>
-    </div>
-
-    <div class="pane-content">
-      <div class="pane-split-grid">
-        <div class="glass-card pane-graphic-card">
-          <h2>Life Expectancy Progress (Years)</h2>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Growth timeline in life expectancy averages over the last 10 years.</p>
-          <div class="comparison-bars">
-            <div class="comp-row">
-              <span class="comp-label">2016 Average</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 72%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">68.7 Years</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">2021 Average</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 86%; background: rgba(255,255,255,0.15);"></div>
-                <span class="comp-val">70.1 Years</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">2026 Projected average</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 100%; background: #00f2fe;"></div>
-                <span class="comp-val" style="color: #00f2fe; font-weight: 700;">71.8 Years</span>
-              </div>
-            </div>
-          </div>
-          <div class="gender-split-container" style="margin-top: 20px;">
-            <p class="gender-ratio-note" style="text-align: left; font-weight: 700;">Gender Lifespan Gap:</p>
-            <p class="gender-ratio-note" style="text-align: left;">Females: 73.1 Years Average lifespan • Males: 70.6 Years Average lifespan</p>
-          </div>
-        </div>
-
-        <div class="glass-card pane-text-card">
-          <div class="pane-meta">Health Standards & Lifespans</div>
-          <h1>Public Health Triumphs</h1>
-          <hr class="card-hr">
-          <div class="deep-dive-body">
-            <p>India has recorded steady, satisfying gains in life expectancy over the last decade, supported by structural expansions in public sanitation, maternal care networks, and vaccine availability.</p>
-            <p><strong>Rural Health Campaigns:</strong> Initiatives like the National Rural Health Mission (NRHM) and clean cooking gas connections (Ujjwala Scheme) have significantly compressed indoor air pollution and improved health baselines, especially for rural women, leading to expanded survival averages.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANE 6: LITERACY RATE DETAIL -->
-  <div class="personal-pane" id="pane-detail-literacy">
-    <div class="pane-navbar">
-      <button class="pane-back-btn" data-close-pane="literacy">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Overview
-      </button>
-      <span class="pane-nav-title">Personal Section: Literacy Rates</span>
-    </div>
-
-    <div class="pane-content">
-      <div class="pane-split-grid">
-        <div class="glass-card pane-graphic-card">
-          <h2>Education & Literacy Breakdown (FY26)</h2>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 24px;">Comparing national literacy averages and gender gaps.</p>
-          <div class="comparison-bars">
-            <div class="comp-row">
-              <span class="comp-label">National Average</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 79.5%; background: var(--accent-gold);"></div>
-                <span class="comp-val">79.5%</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">Male Literacy</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar" style="width: 86.5%; background: rgba(255,255,255,0.25);"></div>
-                <span class="comp-val">86.5%</span>
-              </div>
-            </div>
-            <div class="comp-row">
-              <span class="comp-label">Female Literacy</span>
-              <div class="comp-bar-wrapper">
-                <div class="comp-bar comp-bar-glow" style="width: 72.3%; background: var(--orchid-purple);"></div>
-                <span class="comp-val" style="color: var(--orchid-purple); font-weight: 700;">72.3%</span>
-              </div>
-            </div>
-          </div>
-          <p style="font-size: 11px; color: var(--text-secondary); margin-top: 16px; line-height: 1.4;">State highlights: Kerala holds the highest literacy rate at 96.2%, while Bihar is rapidly scaling upward from 61.8% in the previous census to over 70.9% currently.</p>
-        </div>
-
-        <div class="glass-card pane-text-card">
-          <div class="pane-meta">Educational Attainment</div>
-          <h1>Bridging the Literacy Gap</h1>
-          <hr class="card-hr">
-          <div class="deep-dive-body">
-            <p>India's overall literacy rate has climbed to 79.5%. A primary driver has been the massive scale-up of female education, compressing the traditional historical literacy gender gap.</p>
-            <p><strong>Primary School Integration:</strong> Under free education campaigns and local mid-day meal programs, girl-child retention rates in schools have set records, creating a new generation of literate, formally integrated workers.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js?v=1.5.0"></script>
+  <script src="script.js?v=1.6.0"></script>
 </body>
 </html>

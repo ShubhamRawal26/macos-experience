@@ -1,7 +1,7 @@
 // ==========================================
 // Slide System State
 // ==========================================
-const slideIds = ['overview', 'growth-curve', 'deceleration', 'demographics'];
+const slideIds = ['overview', 'population', 'age', 'fertility', 'urban', 'expectancy', 'literacy', 'demographics'];
 let currentSlideIndex = 0;
 
 // Auto-Play Timer variables
@@ -12,7 +12,7 @@ let isAutoplayActive = false;
 let progressRingOffset = 62.83; // 2 * pi * r (r=10)
 
 // ==========================================
-// Demographic Cohorts Details Database
+// Demographic Cohorts Details Database (Slide 8)
 // ==========================================
 const sectorData = {
   youth: {
@@ -53,19 +53,26 @@ function goToSlide(index) {
   if (currentSlide) currentSlide.classList.remove('active-slide');
 
   // Deactivate current nav tab
-  const tabs = document.querySelectorAll('.nav-tab, .nav-slide');
+  const tabs = document.querySelectorAll('.nav-tab');
   tabs.forEach(tab => tab.classList.remove('active-tab'));
 
   // Update index
   currentSlideIndex = (index + slideIds.length) % slideIds.length;
   const slideId = slideIds[currentSlideIndex];
 
-  // Activate new slide and tab
-  document.getElementById(`slide-${slideId}`).classList.add('active-slide');
+  // Activate new slide
+  const targetSlideEl = document.getElementById(`slide-${slideId}`);
+  if (targetSlideEl) {
+    targetSlideEl.classList.add('active-slide');
+  }
   
-  // Find matching nav tab to highlight
+  // Highlight matching nav tab
   const targetTab = Array.from(tabs).find(tab => tab.getAttribute('data-slide') === slideId);
-  if (targetTab) targetTab.classList.add('active-tab');
+  if (targetTab) {
+    targetTab.classList.add('active-tab');
+    // Scroll navbar into view on smaller viewports
+    targetTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
 
   // Update presenter slide number indicator
   document.getElementById('current-slide-num').innerText = currentSlideIndex + 1;
@@ -86,24 +93,30 @@ function prevSlide() {
 }
 
 function triggerSlideAnimations(slideId) {
-  if (slideId === 'overview') {
-    startOverviewCounters();
-  } else if (slideId === 'growth-curve') {
-    const path = document.querySelector('.chart-line-stroke');
-    if (path) {
-      path.style.animation = 'none';
-      path.offsetHeight; // Trigger reflow
-      path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
-    }
-  } else if (slideId === 'deceleration') {
-    const bars = document.querySelectorAll('.animated-bar');
-    bars.forEach(bar => {
+  const slideEl = document.getElementById(`slide-${slideId}`);
+  
+  if (slideEl) {
+    // Animate comparative progress bars within the entered slide
+    const compBars = slideEl.querySelectorAll('.comp-bar');
+    compBars.forEach(bar => {
       bar.style.width = '0%';
       const targetWidth = bar.getAttribute('data-width');
       setTimeout(() => {
         bar.style.width = targetWidth;
-      }, 100);
+      }, 80);
     });
+  }
+
+  // Specific slide visual triggers
+  if (slideId === 'overview') {
+    startOverviewCounters();
+  } else if (slideId === 'population') {
+    const path = document.querySelector('.chart-line-stroke');
+    if (path) {
+      path.style.animation = 'none';
+      path.offsetHeight; // force reflow
+      path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+    }
   }
 }
 
@@ -161,7 +174,6 @@ function initChartTooltips() {
       const x = parseFloat(node.getAttribute('data-x'));
       const y = parseFloat(node.getAttribute('data-y'));
 
-      // Update tooltip HTML content
       tooltip.querySelector('.tooltip-yr').innerText = yr;
       tooltip.querySelector('.tooltip-val').innerText = val;
 
@@ -380,71 +392,6 @@ function initThemeToggler() {
 }
 
 // ==========================================
-// Personal Detail Screen Overlays (Next Screen)
-// ==========================================
-function initPersonalPanes() {
-  const cards = document.querySelectorAll('.interactive-card');
-  const closeBtns = document.querySelectorAll('.pane-back-btn');
-  const compBars = document.querySelectorAll('.comp-bar');
-
-  compBars.forEach(bar => {
-    const originalWidth = bar.style.width || '0%';
-    bar.setAttribute('data-target-width', originalWidth);
-    bar.style.width = '0%';
-  });
-
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      pauseAutoplayExplicitly();
-
-      const paneKey = card.getAttribute('data-detail-pane');
-      const pane = document.getElementById(`pane-detail-${paneKey}`);
-      if (pane) {
-        pane.classList.add('active-pane');
-        
-        const paneBars = pane.querySelectorAll('.comp-bar');
-        paneBars.forEach(bar => {
-          bar.style.width = '0%';
-          const targetWidth = bar.getAttribute('data-target-width');
-          setTimeout(() => {
-            bar.style.width = targetWidth;
-          }, 150);
-        });
-      }
-    });
-  });
-
-  closeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const paneKey = btn.getAttribute('data-close-pane');
-      const pane = document.getElementById(`pane-detail-${paneKey}`);
-      if (pane) {
-        pane.classList.remove('active-pane');
-        
-        const paneBars = pane.querySelectorAll('.comp-bar');
-        paneBars.forEach(bar => {
-          bar.style.width = '0%';
-        });
-      }
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const activePane = document.querySelector('.personal-pane.active-pane');
-      if (activePane) {
-        activePane.classList.remove('active-pane');
-        
-        const paneBars = activePane.querySelectorAll('.comp-bar');
-        paneBars.forEach(bar => {
-          bar.style.width = '0%';
-        });
-      }
-    }
-  });
-}
-
-// ==========================================
 // Presentation Method Switcher Controllers
 // ==========================================
 function initViewModeSwitcher() {
@@ -452,25 +399,19 @@ function initViewModeSwitcher() {
   
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Remove active states
       btns.forEach(b => b.classList.remove('active-view'));
       btn.classList.add('active-view');
 
       const targetView = btn.getAttribute('data-view');
       
-      // Update body classes
       document.body.classList.remove('view-slides-mode', 'view-dashboard-mode', 'view-table-mode', 'view-teleprompter-mode');
       document.body.classList.add(`view-${targetView}-mode`);
 
-      // Handle specific mode initialization
       if (targetView === 'dashboard') {
         pauseAutoplayExplicitly();
-        // Trigger all slide chart animations together
-        triggerSlideAnimations('overview');
-        triggerSlideAnimations('growth-curve');
-        triggerSlideAnimations('deceleration');
+        // Trigger all animations simultaneously in scroll layout
+        slideIds.forEach(id => triggerSlideAnimations(id));
       } else if (targetView === 'slides' || targetView === 'teleprompter') {
-        // Restore slide transition view
         goToSlide(currentSlideIndex);
       } else if (targetView === 'table') {
         pauseAutoplayExplicitly();
@@ -503,12 +444,30 @@ function syncTeleprompterToActiveSlide(slideId) {
 }
 
 // ==========================================
+// Slide 1 Card Click Navigation Triggers
+// ==========================================
+function initOverviewCardNavigation() {
+  const cards = document.querySelectorAll('#slide-overview .interactive-card');
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const slideToKey = card.getAttribute('data-slide-to');
+      const targetIndex = slideIds.indexOf(slideToKey);
+      
+      if (targetIndex > -1) {
+        pauseAutoplayExplicitly();
+        goToSlide(targetIndex);
+      }
+    });
+  });
+}
+
+// ==========================================
 // Initialization Core
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
   // Navigation mapping
-  const tabs = document.querySelectorAll('.nav-tab, .nav-slide');
-  tabs.forEach((tab, index) => {
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach((tab) => {
     tab.addEventListener('click', (e) => {
       e.preventDefault();
       const slideId = tab.getAttribute('data-slide');
@@ -528,8 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSectorCards();
   initAutoplay();
   initThemeToggler();
-  initPersonalPanes();
   initViewModeSwitcher();
+  initOverviewCardNavigation();
 
   // Run start animations on page load
   triggerSlideAnimations('overview');
