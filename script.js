@@ -72,16 +72,15 @@ function nextSlide() {
   goToSlide(currentSlideIndex + 1);
 }
 
+// Function to go to previous slide
 function prevSlide() {
   goToSlide(currentSlideIndex - 1);
 }
 
 function triggerSlideAnimations(slideId) {
   if (slideId === 'overview') {
-    // Reset and trigger stats counter numbers
     startOverviewCounters();
   } else if (slideId === 'growth-curve') {
-    // Reset SVG Line chart stroke animation
     const path = document.querySelector('.chart-line-stroke');
     if (path) {
       path.style.animation = 'none';
@@ -89,8 +88,8 @@ function triggerSlideAnimations(slideId) {
       path.style.animation = 'draw-line 2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
     }
   } else if (slideId === 'deceleration') {
-    // Animate bar chart bars
-    const bars = document.querySelectorAll('.animated-bar');
+    // Animate annual growth rate bars
+    const bars = document.querySelectorAll('#slide-deceleration .animated-bar');
     bars.forEach(bar => {
       bar.style.width = '0%';
       const targetWidth = bar.getAttribute('data-width');
@@ -105,7 +104,7 @@ function triggerSlideAnimations(slideId) {
 // Dynamic Counter Increment Animation
 // ==========================================
 function startOverviewCounters() {
-  animateValue('count-population', 0, 1.44, 1500, '', 'B');
+  animateValue('count-population', 0, 1.442, 1500, '', 'B');
   animateValue('count-age', 0, 28.2, 1200, '', 'y');
   animateValue('count-fertility', 0, 2.0, 1200, '', '');
   animateValue('count-urban', 0, 36.5, 1500, '', '%');
@@ -127,7 +126,9 @@ function animateValue(elementId, start, end, duration, prefix = '', suffix = '')
     if (end % 1 === 0) {
       obj.innerText = `${prefix}${Math.floor(currentVal)}${suffix}`;
     } else {
-      obj.innerText = `${prefix}${currentVal.toFixed(2)}${suffix}`;
+      // 3 decimals for population (Billion high resolution)
+      const decimals = elementId === 'count-population' ? 3 : 1;
+      obj.innerText = `${prefix}${currentVal.toFixed(decimals)}${suffix}`;
     }
     
     if (progress < 1) {
@@ -176,7 +177,7 @@ function initChartTooltips() {
 // Interactive Sector Cards Details Selector
 // ==========================================
 function initSectorCards() {
-  const cards = document.querySelectorAll('.sector-card');
+  const cards = document.querySelectorAll('#slide-demographics .sector-card');
   
   cards.forEach(card => {
     card.addEventListener('click', () => {
@@ -219,7 +220,6 @@ function initAutoplay() {
   const btnText = document.getElementById('play-btn-text');
   const circle = document.querySelector('.progress-ring-circle');
   
-  // Set stroke attributes of progress ring circle
   circle.style.strokeDasharray = `${progressRingOffset} ${progressRingOffset}`;
   circle.style.strokeDashoffset = progressRingOffset;
 
@@ -230,7 +230,6 @@ function initAutoplay() {
       autoplayBtn.classList.add('active-autoplay');
       btnText.innerText = 'Pause Auto-Play';
       
-      // Update SVG to pause icon representation
       const playIcon = autoplayBtn.querySelector('.play-icon-svg');
       playIcon.innerHTML = `<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>`;
       
@@ -253,7 +252,6 @@ function startAutoplayLoop() {
 
   circle.style.strokeDashoffset = progressRingOffset;
 
-  // Frame based progress ring update (runs at 60fps)
   autoplayInterval = setInterval(() => {
     const elapsed = Date.now() - startTime;
     const progress = Math.min(elapsed / slideDuration, 1);
@@ -265,6 +263,22 @@ function startAutoplayLoop() {
       startTime = Date.now();
     }
   }, 30);
+}
+
+function pauseAutoplayExplicitly() {
+  if (isAutoplayActive) {
+    const autoplayBtn = document.getElementById('btn-autoplay');
+    const btnText = document.getElementById('play-btn-text');
+    
+    isAutoplayActive = false;
+    autoplayBtn.classList.remove('active-autoplay');
+    btnText.innerText = 'Auto-Play Presentation';
+    
+    const playIcon = autoplayBtn.querySelector('.play-icon-svg');
+    playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+    
+    stopAutoplayLoop();
+  }
 }
 
 function stopAutoplayLoop() {
@@ -309,6 +323,78 @@ function initThemeToggler() {
 }
 
 // ==========================================
+// Personal Detail Screen Overlays (Next Screen)
+// ==========================================
+function initPersonalPanes() {
+  const cards = document.querySelectorAll('.interactive-card');
+  const closeBtns = document.querySelectorAll('.pane-back-btn');
+  const compBars = document.querySelectorAll('.comp-bar');
+
+  // Pre-load original widths to animate dynamically
+  compBars.forEach(bar => {
+    const originalWidth = bar.style.width || '0%';
+    bar.setAttribute('data-target-width', originalWidth);
+    bar.style.width = '0%'; // Reset to zero initially
+  });
+
+  // Open Pane
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      // Pause slideshow autoplay explicitly
+      pauseAutoplayExplicitly();
+
+      const paneKey = card.getAttribute('data-detail-pane');
+      const pane = document.getElementById(`pane-detail-${paneKey}`);
+      if (pane) {
+        pane.classList.add('active-pane');
+        
+        // Animate comparative bars inside the opened panel
+        const paneBars = pane.querySelectorAll('.comp-bar');
+        paneBars.forEach(bar => {
+          bar.style.width = '0%';
+          const targetWidth = bar.getAttribute('data-target-width');
+          setTimeout(() => {
+            bar.style.width = targetWidth;
+          }, 150);
+        });
+      }
+    });
+  });
+
+  // Close Pane
+  closeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const paneKey = btn.getAttribute('data-close-pane');
+      const pane = document.getElementById(`pane-detail-${paneKey}`);
+      if (pane) {
+        pane.classList.remove('active-pane');
+        
+        // Reset bars to zero so they animate again on next open
+        const paneBars = pane.querySelectorAll('.comp-bar');
+        paneBars.forEach(bar => {
+          bar.style.width = '0%';
+        });
+      }
+    });
+  });
+
+  // Bind Escape key to dismiss any active panel
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const activePane = document.querySelector('.personal-pane.active-pane');
+      if (activePane) {
+        activePane.classList.remove('active-pane');
+        
+        const paneBars = activePane.querySelectorAll('.comp-bar');
+        paneBars.forEach(bar => {
+          bar.style.width = '0%';
+        });
+      }
+    }
+  });
+}
+
+// ==========================================
 // Initialization Core
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -334,6 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSectorCards();
   initAutoplay();
   initThemeToggler();
+  initPersonalPanes();
 
   // Run start animations on page load
   triggerSlideAnimations('overview');
